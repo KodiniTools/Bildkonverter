@@ -49,8 +49,10 @@ function getSupportedOutputs() {
       canonical: 'avif',
       aliases: ['avif'],
       mime: 'image/avif',
-      available: !!f.avif?.output,
-      encoder: (p) => p.avif({ quality: 50 }),
+      // sharp führt AVIF nicht als eigenes Format, sondern als Alias der HEIF-Ausgabe
+      available: !!(f.avif?.output || f.heif?.output),
+      // quality: 1–100 vom Frontend, sonst 50 (bei AVIF etwa JPEG 80)
+      encoder: (p, quality) => p.avif({ quality: quality ?? 50 }),
     },
     {
       canonical: 'heif',
@@ -298,7 +300,18 @@ router.get('/convert-image/formats', (_req, res) => {
   res.json({ outputs: formats });
 });
 
-// POST /api/convert-image  (FormData: image=<Datei>, format|to=<ziel>)
+/**
+ * Qualität aus dem Formularfeld `quality`: das Frontend sendet 0–1 (Editor) oder
+ * 1–100. Liefert 1–100 oder undefined (dann gilt der Standard des Formats).
+ */
+function parseQuality(raw) {
+  const value = Number(raw);
+  if (raw === undefined || raw === '' || !Number.isFinite(value) || value <= 0) return undefined;
+  const percent = value <= 1 ? value * 100 : value;
+  return Math.min(100, Math.max(1, Math.round(percent)));
+}
+
+// POST /api/convert-image  (FormData: image=<Datei>, format|to=<ziel>, quality=<optional>)
 router.post('/convert-image', upload.single('image'), async (req, res) => {
   try {
     if (!req.file)
@@ -354,7 +367,7 @@ router.post('/convert-image', upload.single('image'), async (req, res) => {
     }
 
     const cfg = OUTPUTS.canonicalMap.get(canonical);
-    const outBuf = await cfg.encoder(sharp(inputBuffer)).toBuffer();
+    const outBuf = await cfg.encoder(sharp(inputBuffer), parseQuality(req.body.quality)).toBuffer();
     res.setHeader('Content-Type', cfg.mime);
     res.setHeader('Content-Disposition', `attachment; filename="${base}.${cfg.canonical}"`);
     res.send(outBuf);

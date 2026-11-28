@@ -29,6 +29,8 @@ export const IMAGE_EXTENSIONS = [
   'png',
   'gif',
   'webp',
+  // Manche Systeme melden für AVIF keinen MIME-Typ; der Browser zeigt es selbst an
+  'avif',
   'bmp',
   'svg',
   ...BACKEND_PREVIEW_EXTENSIONS,

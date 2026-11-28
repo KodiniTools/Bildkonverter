@@ -25,7 +25,7 @@ describe('ConversionWidget', () => {
     wrapper = mount(ConversionWidget, { props: { pair: 'png-zu-webp', conversion }, global });
     expect(wrapper.get('.upload-formats').text()).toBe('PNG → WebP');
     expect(wrapper.get('input[type="file"]').attributes('accept')).toBe(
-      'image/*,.tiff,.tif,.heic,.heif'
+      'image/*,.avif,.tiff,.tif,.heic,.heif'
     );
     expect(wrapper.getComponent(RouterLinkStub).props('to')).toEqual({ name: 'batch' });
   });

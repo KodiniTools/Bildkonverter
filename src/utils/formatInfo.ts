@@ -65,6 +65,18 @@ export const FORMAT_INFO = {
     recommended: 'Web, modern browsers',
     icon: '🌐',
   },
+  avif: {
+    name: 'AVIF',
+    description: 'Very small files, for websites',
+    extension: 'avif',
+    mimeType: 'image/avif',
+    supportsQuality: true,
+    // Browser können AVIF anzeigen, aber nicht per Canvas schreiben
+    requiresBackend: true,
+    maxSize: '500MB',
+    recommended: 'Websites, fast loading',
+    icon: '🚀',
+  },
   tiff: {
     name: 'TIFF',
     description: 'Professional format',

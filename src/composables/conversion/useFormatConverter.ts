@@ -24,6 +24,7 @@ const FORMAT_MAP: Record<string, string> = {
   PNG: 'png',
   WebP: 'webp',
   WEBP: 'webp',
+  AVIF: 'avif',
   TIFF: 'tiff',
   GIF: 'gif',
   BMP: 'bmp',
@@ -38,6 +39,7 @@ const EXT_MAP: Record<string, string> = {
   jpg: 'jpg',
   png: 'png',
   webp: 'webp',
+  avif: 'avif',
   bmp: 'bmp',
   tiff: 'tiff',
   gif: 'gif',
@@ -62,7 +64,9 @@ export function outputFilenameFor(sourceName: string, format: string): string {
 }
 
 /** Qualität der Konvertierung: WebP 0.85, sonst 0.92 */
-export const qualityFor = (format: string): number => (format === 'webp' ? 0.85 : 0.92);
+/** Standardqualität je Zielformat; AVIF braucht für gleiche Bildqualität deutlich weniger */
+export const qualityFor = (format: string): number =>
+  format === 'avif' ? 0.6 : format === 'webp' ? 0.85 : 0.92;
 
 /**
  * Zustand und Ablauf des Konverter-Widgets auf den Formatseiten:

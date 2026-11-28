@@ -95,7 +95,7 @@ const de = {
       internet: {
         title: 'Sonderformate brauchen Internet',
         description:
-          'TIFF, GIF und HEIC werden wie in der Web-Version SSL-verschlüsselt auf unserem Server in Deutschland umgewandelt und sofort gelöscht.',
+          'TIFF, GIF, HEIC und AVIF werden wie in der Web-Version SSL-verschlüsselt auf unserem Server in Deutschland umgewandelt und sofort gelöscht.',
       },
       webview: {
         title: 'Microsoft Edge WebView2',
@@ -193,7 +193,7 @@ const de = {
       privacy: {
         question: 'Sind meine Bilder sicher und privat?',
         answer:
-          'Ja, absolut. Der Schutz Ihrer Daten hat für uns höchste Priorität. Um transparent zu sein, hängt der genaue Prozess vom gewählten Dateiformat ab:\n\nFür die meisten Formate: Wenn Sie gängige Formate wie JPG, PNG, WEBP und PDF konvertieren, findet die gesamte Verarbeitung zu 100% lokal in Ihrem Webbrowser statt. Ihre Bilder verlassen Ihr Gerät zu keinem Zeitpunkt. Dies ist die schnellste und privateste Methode, die wir für die Mehrheit unserer Formate anbieten.\n\nFür Spezialformate: Für komplexe Formate wie TIFF, GIF, HEIC und Kamera-RAW (CR2, NEF, ARW, DNG u. a.) ist eine serverseitige Verarbeitung auf unseren Servern nötig, da Browser diese Umwandlung (noch) nicht lokal durchführen können.\n\nUnser Datenschutz-Versprechen für diese Server-Verarbeitung:\n1. Sicherer Upload: Ihre Datei wird SSL-verschlüsselt auf unseren Server übertragen.\n2. Standort Deutschland: Unser Server steht in Deutschland und arbeitet streng nach DSGVO-Richtlinien.\n3. Keine Speicherung: Ihre Datei wird ausschließlich für den automatisierten Konvertierungsprozess genutzt und unmittelbar (spätestens innerhalb von 15 Minuten) nach der erfolgreichen Konvertierung dauerhaft gelöscht.\n4. Keine Einsicht: Weder das Original noch die konvertierte Datei wird von uns gespeichert, analysiert oder eingesehen.',
+          'Ja, absolut. Der Schutz Ihrer Daten hat für uns höchste Priorität. Um transparent zu sein, hängt der genaue Prozess vom gewählten Dateiformat ab:\n\nFür die meisten Formate: Wenn Sie gängige Formate wie JPG, PNG, WEBP und PDF konvertieren, findet die gesamte Verarbeitung zu 100% lokal in Ihrem Webbrowser statt. Ihre Bilder verlassen Ihr Gerät zu keinem Zeitpunkt. Dies ist die schnellste und privateste Methode, die wir für die Mehrheit unserer Formate anbieten.\n\nFür Spezialformate: Für komplexe Formate wie TIFF, GIF, HEIC, AVIF (Speichern) und Kamera-RAW (CR2, NEF, ARW, DNG u. a.) ist eine serverseitige Verarbeitung auf unseren Servern nötig, da Browser diese Umwandlung (noch) nicht lokal durchführen können.\n\nUnser Datenschutz-Versprechen für diese Server-Verarbeitung:\n1. Sicherer Upload: Ihre Datei wird SSL-verschlüsselt auf unseren Server übertragen.\n2. Standort Deutschland: Unser Server steht in Deutschland und arbeitet streng nach DSGVO-Richtlinien.\n3. Keine Speicherung: Ihre Datei wird ausschließlich für den automatisierten Konvertierungsprozess genutzt und unmittelbar (spätestens innerhalb von 15 Minuten) nach der erfolgreichen Konvertierung dauerhaft gelöscht.\n4. Keine Einsicht: Weder das Original noch die konvertierte Datei wird von uns gespeichert, analysiert oder eingesehen.',
       },
       filters: {
         question: 'Welche Filter und Anpassungen kann ich vornehmen?',
@@ -597,6 +597,8 @@ const de = {
         hint: 'Wird in die Datei geschrieben. Die Pixel bleiben gleich, nur die Druckgröße ändert sich.',
       },
       tiffLzw: 'TIFF wird verlustfrei mit LZW komprimiert.',
+      avifServer:
+        'AVIF wird auf unserem Server in Deutschland erzeugt und danach sofort gelöscht. Das Speichern dauert etwas länger als bei WebP.',
     },
     formats: {
       png: {
@@ -614,6 +616,10 @@ const de = {
       webp: {
         description: 'Modern, effizient, klein',
         recommended: 'Web, moderne Browser',
+      },
+      avif: {
+        description: 'Sehr kleine Dateien, für Webseiten',
+        recommended: 'Webseiten, schnelles Laden',
       },
       tiff: {
         description: 'Professionelles Format',

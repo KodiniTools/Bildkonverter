@@ -96,7 +96,7 @@ const en: LocaleMessages = {
       internet: {
         title: 'Special formats need internet',
         description:
-          'As in the web version, TIFF, GIF and HEIC are converted SSL-encrypted on our server in Germany and deleted immediately.',
+          'As in the web version, TIFF, GIF, HEIC and AVIF are converted SSL-encrypted on our server in Germany and deleted immediately.',
       },
       webview: {
         title: 'Microsoft Edge WebView2',
@@ -194,7 +194,7 @@ const en: LocaleMessages = {
       privacy: {
         question: 'Are my images safe and private?',
         answer:
-          'Yes, absolutely. Protecting your data is our top priority. To be transparent, the exact process depends on the file format you choose:\n\nFor most formats: When you convert common formats like JPG, PNG, WEBP, and PDF, all processing happens 100% locally in your web browser. Your images never leave your device. This is the fastest and most private method we offer for the majority of our formats.\n\nFor specialized formats: For complex formats like TIFF, GIF, and HAIC, server-side processing on our servers is necessary, as browsers cannot (yet) perform these conversions locally.\n\nOur privacy promise for this server processing:\n1. Secure upload: Your file is transferred to our server with SSL encryption.\n2. Location Germany: Our server is located in Germany and operates strictly according to GDPR regulations.\n3. No storage: Your file is used exclusively for the automated conversion process and permanently deleted immediately (at the latest within 15 minutes) after successful conversion.\n4. No inspection: Neither the original nor the converted file is stored, analyzed, or viewed by us.',
+          'Yes, absolutely. Protecting your data is our top priority. To be transparent, the exact process depends on the file format you choose:\n\nFor most formats: When you convert common formats like JPG, PNG, WEBP, and PDF, all processing happens 100% locally in your web browser. Your images never leave your device. This is the fastest and most private method we offer for the majority of our formats.\n\nFor specialized formats: For complex formats like TIFF, GIF, HEIC, and AVIF (saving), server-side processing on our servers is necessary, as browsers cannot (yet) perform these conversions locally.\n\nOur privacy promise for this server processing:\n1. Secure upload: Your file is transferred to our server with SSL encryption.\n2. Location Germany: Our server is located in Germany and operates strictly according to GDPR regulations.\n3. No storage: Your file is used exclusively for the automated conversion process and permanently deleted immediately (at the latest within 15 minutes) after successful conversion.\n4. No inspection: Neither the original nor the converted file is stored, analyzed, or viewed by us.',
       },
       filters: {
         question: 'What filters and adjustments can I make?',
@@ -598,6 +598,8 @@ const en: LocaleMessages = {
         hint: 'Written into the file. The pixels stay the same, only the print size changes.',
       },
       tiffLzw: 'TIFF is compressed losslessly with LZW.',
+      avifServer:
+        'AVIF is created on our server in Germany and deleted immediately afterwards. Saving takes a little longer than with WebP.',
     },
     formats: {
       png: {
@@ -615,6 +617,10 @@ const en: LocaleMessages = {
       webp: {
         description: 'Modern, efficient, small',
         recommended: 'Web, modern browsers',
+      },
+      avif: {
+        description: 'Very small files, for websites',
+        recommended: 'Websites, fast loading',
       },
       tiff: {
         description: 'Professional format',
