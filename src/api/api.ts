@@ -99,8 +99,13 @@ export class ApiClient {
       });
 
       if (!response.ok) {
-        const errorData: { message?: string } = await response.json().catch(() => ({}));
-        throw new Error(errorData.message || `Server-Fehler: ${response.status}`);
+        // Das Backend meldet Fehler als { error }, ältere Stände als { message }
+        const errorData: { message?: string; error?: string } = await response
+          .json()
+          .catch(() => ({}));
+        throw new Error(
+          errorData.message || errorData.error || `Server-Fehler: ${response.status}`
+        );
       }
 
       return await response.blob();
