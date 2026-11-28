@@ -104,10 +104,11 @@
       {{ $t('editor.export.avifServer') }}
     </p>
 
-    <div v-if="outputFormat === 'png'" class="filter-control checkbox-control">
+    <div v-if="supportsTransparency(outputFormat)" class="filter-control checkbox-control">
       <UiSwitch
         :model-value="exportTransparent"
         :label="$t('editor.export.transparentBackground', 'Transparenter Hintergrund')"
+        data-testid="export-transparent"
         @update:model-value="$emit('update:exportTransparent', $event)"
       />
     </div>
@@ -126,6 +127,7 @@ import FilterSlider from './FilterSlider.vue';
 import { formatSize } from '@/utils/fileUtils';
 import { TARGET_KB_MAX, TARGET_KB_MIN, clampTargetKb } from '@/utils/targetSize';
 import { DPI_OPTIONS } from '@/utils/dpi';
+import { supportsTransparency } from '@/utils/formatInfo';
 
 const { t } = useI18n();
 

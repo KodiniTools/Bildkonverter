@@ -159,6 +159,40 @@ export const FORMAT_INFO = {
 
 export type FormatKey = keyof typeof FORMAT_INFO;
 
+/** Exportformate, die der Editor mit transparentem Hintergrund speichern kann */
+const TRANSPARENT_FORMATS: readonly string[] = ['png', 'webp', 'avif'];
+
+/** Kann das Exportformat einen transparenten Hintergrund behalten? (PNG, WebP, AVIF) */
+export function supportsTransparency(format: unknown): boolean {
+  return TRANSPARENT_FORMATS.includes(String(format).toLowerCase());
+}
+
+/**
+ * Hat das Bild durchsichtige Pixel? Geprüft wird eine höchstens 256 px große
+ * Kopie (Alpha unter 250), das reicht für freigestellte Motive und Logos.
+ */
+export function imageHasTransparency(
+  img: CanvasImageSource,
+  width: number,
+  height: number
+): boolean {
+  if (!width || !height) return false;
+  const scale = Math.min(1, 256 / Math.max(width, height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(width * scale));
+  canvas.height = Math.max(1, Math.round(height * scale));
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  if (!ctx) return false;
+  try {
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    for (let i = 3; i < data.length; i += 4) if (data[i] < 250) return true;
+  } catch {
+    // z. B. fremde Herkunft ohne CORS: dann bleibt es beim Schalter von Hand
+  }
+  return false;
+}
+
 /**
  * Alle unterstützten Formate
  */
