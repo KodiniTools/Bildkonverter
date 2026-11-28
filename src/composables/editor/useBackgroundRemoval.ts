@@ -19,6 +19,7 @@ import {
 } from '@/lib/backgroundRemoval';
 import { loadImage } from '@/utils/fileUtils';
 import { logger } from '@/utils/logger';
+import { supportsTransparency } from '@/utils/formatInfo';
 
 export interface BackgroundRemovalDeps {
   currentImage: Ref<EditorImage | null>;
@@ -81,8 +82,8 @@ export function useBackgroundRemoval({
       currentImage.value = img;
       // Transparenz sichtbar machen und beim Export behalten
       background.value = { ...background.value, opacity: 0 };
-      if (outputFormat.value !== 'png' && outputFormat.value !== 'webp') outputFormat.value = 'png';
-      if (outputFormat.value === 'png') exportTransparent.value = true;
+      if (!supportsTransparency(outputFormat.value)) outputFormat.value = 'png';
+      exportTransparent.value = true;
 
       renderImage();
       if (updateImageSize) updateImageSize();

@@ -11,6 +11,7 @@ import { saveFile } from '@/utils/saveFile';
 import { IS_DESKTOP } from '@/lib/core/desktop';
 import { canvasToBlob } from '@/utils/conversionUtils';
 import { supportsDpi } from '@/utils/dpi';
+import { supportsTransparency } from '@/utils/formatInfo';
 import {
   TARGET_KB_DEFAULT,
   clampTargetKb,
@@ -77,7 +78,7 @@ export function useEditorExport({
   // ===== EXPORT STATE =====
   const exportQuality = ref(92); // Quality-Wert (0-100)
   const isExporting = ref(false); // Loading-State beim Export
-  const exportTransparent = ref(false); // Transparenter Hintergrund beim PNG-Export
+  const exportTransparent = ref(false); // Transparenter Hintergrund (PNG, WebP, AVIF)
   const showExportDialog = ref(false);
   const exportDialogFilename = ref('');
   // 'download' oder 'share': derselbe Dialog (Dateiname) für beide Aktionen
@@ -244,7 +245,7 @@ export function useEditorExport({
     // Vor dem Export-Render lesen: Zwischen Render und Kodierung darf kein
     // await liegen, sonst könnte ein Vorschau-Neuzeichnen dazwischenkommen
     const exif = await exportExif();
-    const useTransparent = outputFormat.value === 'png' && exportTransparent.value;
+    const useTransparent = supportsTransparency(outputFormat.value) && exportTransparent.value;
     renderImageForExport(useTransparent);
 
     // Aufrufer prüfen den Canvas vorher (Dialog öffnet nur mit Canvas)

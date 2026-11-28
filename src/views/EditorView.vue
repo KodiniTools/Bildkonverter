@@ -416,6 +416,7 @@ import { useResizeManager } from '@/composables/useResizeManager';
 import { useImageLayerInteraction } from '@/composables/useImageLayerInteraction';
 import { useCanvasRenderer } from '@/composables/useCanvasRenderer';
 import { useImageLoader } from '@/composables/useImageLoader';
+import { imageHasTransparency } from '@/utils/formatInfo';
 import {
   ADVISOR_HANDOFF_QUERY,
   takeAdvisorHandoff,
@@ -884,6 +885,10 @@ async function loadImage(
 
   // Initialisiere ResizeManager mit korrektem Seitenverhältnis
   resizeManager.initFromDimensions(img.width, img.height);
+
+  // Bild mit durchsichtigen Stellen: Transparenz beim Export (PNG, WebP, AVIF)
+  // von Anfang an behalten; der Schalter im Export bleibt änderbar
+  exportTransparent.value = imageHasTransparency(img, img.width, img.height);
 
   renderImage();
   updateImageInfo();

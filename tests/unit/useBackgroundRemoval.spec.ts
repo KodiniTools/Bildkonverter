@@ -63,7 +63,16 @@ describe('useBackgroundRemoval', () => {
     deps.outputFormat.value = 'webp';
     await api.removeImageBackground();
     expect(deps.outputFormat.value).toBe('webp');
-    expect(deps.exportTransparent.value).toBe(false);
+    // Der Schalter gilt jetzt auch für WebP und AVIF
+    expect(deps.exportTransparent.value).toBe(true);
+  });
+
+  it('behält AVIF (unterstützt Transparenz)', async () => {
+    const { deps, api } = setup(async () => resultCanvas);
+    deps.outputFormat.value = 'avif';
+    await api.removeImageBackground();
+    expect(deps.outputFormat.value).toBe('avif');
+    expect(deps.exportTransparent.value).toBe(true);
   });
 
   it('zeigt den Fortschritt und ist währenddessen gesperrt', async () => {
