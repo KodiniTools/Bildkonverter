@@ -211,7 +211,7 @@ Unter `/konvertieren/:format-paar` (z.B. `/konvertieren/jpg-to-webp`) gibt es de
 | BMP                                               | ✅       | ✅       | ✅            |
 | SVG                                               | ✅       | ✅       | ✅            |
 | TIFF                                              | ✅ (API) | ✅ (API) | ✅ (API)      |
-| HEIC / HEIF                                       | ✅ (API) | ✅ (API) | –             |
+| HEIC / HEIF (nur öffnen)                          | ✅ (API) | ✅ (API) | –             |
 | RAW (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2, PEF) | ✅ (API) | ✅ (API) | –             |
 
 ### Ausgabe

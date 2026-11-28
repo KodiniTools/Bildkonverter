@@ -7,7 +7,6 @@
  * - JPEG: Verlustbehaftet, klein (Client-side)
  * - WebP: Modern, effizient (Client-side)
  * - TIFF: Professionell (Backend-API)
- * - HEIF: Modern, hohe Effizienz (Backend-API)
  * - GIF: Einzelbild (Backend-API)
  * - PDF: Dokument (Client-side mit jsPDF)
  */
@@ -162,10 +161,6 @@ export class ExportManager {
         case 'tiff':
         case 'tif':
           return await this.exportTIFF(canvas, filename, exportOptions);
-
-        case 'heif':
-        case 'heic':
-          return await this.exportHEIF(canvas, filename, exportOptions);
 
         case 'avif':
           return await this.exportAVIF(canvas, filename, exportOptions);
@@ -350,28 +345,6 @@ export class ExportManager {
       filename: `${filename}.tiff`,
       size: this.formatBytes(tiffBlob.size),
       blob: tiffBlob,
-    };
-  }
-
-  /**
-   * HEIF Export (Backend)
-   */
-  async exportHEIF(
-    canvas: HTMLCanvasElement,
-    filename: string,
-    options: ExportOptions
-  ): Promise<ExportResult> {
-    const blob = await this.canvasToBlob(canvas, 'image/png');
-    const heifBlob = await ApiClient.convertImage(blob, 'heif', filename, options);
-    this.deliver(heifBlob, `${filename}.heif`, options);
-
-    return {
-      success: true,
-      format: 'heif',
-      filename: `${filename}.heif`,
-      quality: options.quality ? Math.round(options.quality * 100) : null,
-      size: this.formatBytes(heifBlob.size),
-      blob: heifBlob,
     };
   }
 

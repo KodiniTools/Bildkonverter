@@ -3,7 +3,7 @@
  * Batch-Konverter und Format-Landingpages.
  *
  * Client-seitig: PNG, JPG, WebP, BMP (Canvas), PDF (jsPDF), SVG-Wrapper.
- * Backend: TIFF, GIF, HEIF und echte SVG-Vektorisierung über ApiClient.
+ * Backend: TIFF, GIF, AVIF und echte SVG-Vektorisierung über ApiClient.
  */
 
 import { ApiClient } from '@/api/api';
@@ -264,7 +264,7 @@ export async function convertCanvasToSvg(
 /**
  * Konvertiert einen Canvas in das Zielformat und liefert den Blob.
  *
- * @param format  Schlüssel aus FORMAT_INFO (png, jpg, webp, bmp, tiff, gif, heif, pdf, svg)
+ * @param format  Schlüssel aus FORMAT_INFO (png, jpg, webp, avif, bmp, tiff, gif, pdf, svg)
  * @param filename Originalname (für Backend-Aufrufe)
  * @param options quality: 0-1, wirkt bei JPG, WebP und Backend-Formaten
  */
@@ -287,7 +287,7 @@ export async function convertCanvasToFormat(
 
   const formatInfo = (FORMAT_INFO as Readonly<Record<string, FormatInfo | undefined>>)[format];
   if (formatInfo && formatInfo.requiresBackend) {
-    // Backend-Konvertierung (TIFF, GIF, HEIF)
+    // Backend-Konvertierung (TIFF, GIF, AVIF)
     const sourceBlob = await canvasToBlob(canvas, 'image/png', 1);
     report(70);
     return ApiClient.convertImage(sourceBlob, format, filename, { quality });
