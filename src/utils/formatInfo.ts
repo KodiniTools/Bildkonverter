@@ -99,28 +99,9 @@ export const FORMAT_INFO = {
     recommended: 'Print, Archiving',
     icon: '📄',
   },
-  heif: {
-    name: 'HEIF',
-    description: 'Modern, high efficiency',
-    extension: 'heif',
-    mimeType: 'image/heif',
-    supportsQuality: true,
-    requiresBackend: true,
-    maxSize: '500MB',
-    recommended: 'Photos (newer devices)',
-    icon: '📱',
-  },
-  heic: {
-    name: 'HEIC',
-    description: 'Modern, high efficiency (Apple)',
-    extension: 'heic',
-    mimeType: 'image/heic',
-    supportsQuality: true,
-    requiresBackend: true,
-    maxSize: '500MB',
-    recommended: 'iOS, macOS',
-    icon: '🍎',
-  },
+  // HEIF/HEIC ist bewusst kein Ausgabeformat: Der Server kann kein HEVC
+  // (Patente), er lieferte AV1-Daten mit der Endung .heif. Dafür gibt es AVIF.
+  // HEIC/HEIF öffnen bleibt möglich (fileUtils.BACKEND_PREVIEW_EXTENSIONS).
   gif: {
     name: 'GIF',
     description: 'Single-frame GIF',

@@ -389,7 +389,6 @@ ValidationUtils.validateImageFile(file);
 | WebP   | Ja (0–100)           | Nein                           |
 | TIFF   | Ja                   | Ja                             |
 | GIF    | Nein                 | Nein (einfach) / Ja (animiert) |
-| HEIF   | Ja                   | Ja                             |
 | AVIF   | Ja (0–100)           | Ja (nur Speichern)             |
 | PDF    | Nein                 | Nein (jsPDF)                   |
 

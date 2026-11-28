@@ -188,7 +188,7 @@ const de = {
       formats: {
         question: 'Welche Bildformate werden unterstützt?',
         answer:
-          'Unser Editor unterstützt PNG, JPEG, WEBP, TIFF, GIF, HAIF und PDF Formate. Sie können Bilder hochladen und in jedes dieser Formate konvertieren.',
+          'Speichern können Sie als PNG, JPG, WebP, AVIF, TIFF, GIF, PDF und SVG. Öffnen lassen sich zusätzlich BMP, iPhone-Fotos (HEIC/HEIF) und Kamera-RAW (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2, PEF); diese werden auf unserem Server gelesen. HEIC ist kein Speicherformat, dafür gibt es das ebenso sparsame AVIF.',
       },
       privacy: {
         question: 'Sind meine Bilder sicher und privat?',
@@ -628,14 +628,6 @@ const de = {
       tif: {
         description: 'Professionelles Format',
         recommended: 'Druck, Archivierung',
-      },
-      heif: {
-        description: 'Modern, hohe Effizienz',
-        recommended: 'Fotos (neuere Geräte)',
-      },
-      heic: {
-        description: 'Modern, hohe Effizienz (Apple)',
-        recommended: 'iOS, macOS',
       },
       gif: {
         description: 'Einzelbild GIF',

@@ -50,7 +50,7 @@ describe('supportsTargetSize', () => {
       true,
       true,
     ]);
-    expect(['png', 'tiff', 'heif', 'pdf', 'svg', 'gif'].some(supportsTargetSize)).toBe(false);
+    expect(['png', 'tiff', 'avif', 'pdf', 'svg', 'gif'].some(supportsTargetSize)).toBe(false);
   });
 });
 

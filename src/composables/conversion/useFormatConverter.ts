@@ -28,8 +28,6 @@ const FORMAT_MAP: Record<string, string> = {
   TIFF: 'tiff',
   GIF: 'gif',
   BMP: 'bmp',
-  HEIC: 'heic',
-  HEIF: 'heif',
   SVG: 'svg',
   PDF: 'pdf',
 };
@@ -43,8 +41,6 @@ const EXT_MAP: Record<string, string> = {
   bmp: 'bmp',
   tiff: 'tiff',
   gif: 'gif',
-  heic: 'heic',
-  heif: 'heif',
   pdf: 'pdf',
   svg: 'svg',
 };

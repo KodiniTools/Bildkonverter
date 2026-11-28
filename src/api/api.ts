@@ -69,7 +69,7 @@ export class ApiClient {
   /**
    * Konvertiert ein Bild über das Backend
    * @param imageBlob - Das Bild als Blob
-   * @param format - Zielformat (tiff, heif, gif, avif)
+   * @param format - Zielformat (tiff, gif, avif, png, svg)
    * @param filename - Dateiname
    * @param options - Zusätzliche Optionen
    */

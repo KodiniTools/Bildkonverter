@@ -62,7 +62,7 @@
               </div>
               <div class="format-badges-circle">
                 <span
-                  v-for="format in ['PNG', 'JPEG', 'WebP', 'GIF', 'TIFF', 'HEIF']"
+                  v-for="format in ['PNG', 'JPEG', 'WebP', 'AVIF', 'GIF', 'TIFF']"
                   :key="format"
                   class="format-badge"
                   >{{ format }}</span

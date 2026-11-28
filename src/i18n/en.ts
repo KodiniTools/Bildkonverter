@@ -189,7 +189,7 @@ const en: LocaleMessages = {
       formats: {
         question: 'Which image formats are supported?',
         answer:
-          'Our editor supports PNG, JPEG, WEBP, TIFF, HEIC/HEIF, GIF, and PDF. Camera RAW formats (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2, PEF) are also supported – processing is done server-side.',
+          'You can save as PNG, JPG, WebP, AVIF, TIFF, GIF, PDF and SVG. You can also open BMP, iPhone photos (HEIC/HEIF) and camera RAW (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2, PEF); these are read on our server. HEIC is not a save format; AVIF is just as compact.',
       },
       privacy: {
         question: 'Are my images safe and private?',
@@ -629,14 +629,6 @@ const en: LocaleMessages = {
       tif: {
         description: 'Professional format',
         recommended: 'Print, Archiving',
-      },
-      heif: {
-        description: 'Modern, high efficiency',
-        recommended: 'Photos (newer devices)',
-      },
-      heic: {
-        description: 'Modern, high efficiency (Apple)',
-        recommended: 'iOS, macOS',
       },
       gif: {
         description: 'Single-frame GIF',
