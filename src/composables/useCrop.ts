@@ -200,7 +200,8 @@ export function useCrop() {
   }
 
   // Methods
-  function toggleCropMode() {
+  /** @param options.silent - kein Hinweis-Toast (z. B. wenn der Rahmen gleich vorbereitet wird) */
+  function toggleCropMode(options: { silent?: boolean } = {}) {
     if (cropMode.value && cropping.value) {
       // Signal zum finishCrop aufrufen
       return 'finish';
@@ -214,7 +215,7 @@ export function useCrop() {
       upscaleToTarget.value = false;
     } else {
       logger.log('Crop-Modus aktiviert: Ziehen Sie einen Bereich auf');
-      if (window.$toast) {
+      if (!options.silent && window.$toast) {
         window.$toast.info(t('toast.crop.modeActivated'));
       }
     }

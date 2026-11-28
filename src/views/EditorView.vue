@@ -1495,9 +1495,12 @@ async function applyAdvisorHandoff({ file, preset }: AdvisorHandoff): Promise<vo
     targetSizeEnabled.value = true;
   }
   if (preset.crop && canvas.value) {
-    // Zuschnitt nur vorbereiten: Ausschnitt verschieben und bestätigen bleibt beim Nutzer
-    handleToggleCrop();
-    handleSetAspectRatio(preset.crop);
+    // Zuschnitt nur vorbereiten: Ausschnitt verschieben und bestätigen bleibt beim Nutzer.
+    // Ohne den Hinweis „Bereich aufziehen“, denn der Rahmen ist schon da.
+    if (crop.toggleCropMode({ silent: true }) === 'activated') {
+      crop.setCanvasSize(canvas.value.width, canvas.value.height);
+      handleSetAspectRatio(preset.crop);
+    }
   }
   if (window.$toast) {
     window.$toast.success(
