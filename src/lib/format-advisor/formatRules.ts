@@ -1,3 +1,5 @@
+import { EMAIL_TARGET_KB, SHOP_TARGET_KB } from './editorPreset';
+
 export type Use = 'website' | 'shop' | 'logo' | 'social' | 'email' | 'print' | 'archive';
 export type ImageInfo = {
   width: number;
@@ -59,6 +61,7 @@ export function recommendFormat(use: Use, img: ImageInfo): FormatAdvice {
           { name: 'Quality', value: t ? 'Lossless' : '85 %' },
           { name: 'Size', value: maxW(img.width, 2000) + ', square crop if your shop uses one' },
           { name: 'Colour profile', value: 'sRGB (the editor exports in sRGB)' },
+          ...(t ? [] : [{ name: 'Max. file size', value: `${SHOP_TARGET_KB} KB` }]),
           { name: 'Metadata', value: 'Remove' },
         ],
         reasons: [
@@ -87,10 +90,16 @@ export function recommendFormat(use: Use, img: ImageInfo): FormatAdvice {
           { name: 'Quality', value: '90 %' },
           {
             name: 'Size',
-            value: '1080 × 1080 px (square) or 1080 × 1350 px (portrait), crop in the editor',
+            value:
+              img.height > img.width
+                ? '1080 × 1350 px (portrait, crop prepared in the editor)'
+                : '1080 × 1080 px (square, crop prepared in the editor)',
           },
           { name: 'Colour profile', value: 'sRGB (the editor exports in sRGB)' },
-          { name: 'Transparency', value: t ? 'Fill with a background colour' : 'Not needed' },
+          {
+            name: 'Transparency',
+            value: t ? 'Filled with white, pick another colour under “Background”' : 'Not needed',
+          },
         ],
         reasons: [
           'Uploading the exact target size avoids extra scaling',
@@ -105,6 +114,7 @@ export function recommendFormat(use: Use, img: ImageInfo): FormatAdvice {
         settings: [
           { name: 'Quality', value: t ? 'Lossless' : '80 %' },
           { name: 'Size', value: maxW(img.width, 1600) },
+          ...(t ? [] : [{ name: 'Max. file size', value: `${EMAIL_TARGET_KB} KB` }]),
           { name: 'Metadata', value: 'Remove (also removes location data)' },
         ],
         reasons: ['Every phone and mail program can show JPG/PNG', '1600 px is plenty for screens'],

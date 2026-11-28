@@ -37,6 +37,9 @@ const en: LocaleMessages = {
     graphic: 'Graphic',
     transparent: 'Transparent',
     server: 'Read via the server',
+    kind: 'Image type:',
+    kindDetected: 'Detected automatically. If it is wrong, pick the right type.',
+    kindChosen: 'Chosen by you. The recommendation follows it.',
     step2: '2. What will you use it for?',
     recommended: 'Recommended format',
     empty: 'Choose an image and a purpose.',
@@ -1446,6 +1449,8 @@ const en: LocaleMessages = {
       galleryError: 'Error loading from gallery',
       resizeSuccess: 'Image size successfully changed: {width}×{height}px',
       advisorApplied: 'Recommended settings applied. You can still change everything.',
+      advisorAppliedCrop:
+        'Recommended settings applied. Move the frame and confirm with the tick under Crop.',
       advisorError: 'The image from the format advisor could not be loaded.',
       resizeInvalid: 'Invalid image size – please enter values between 1 and {max} px',
       targetSizeMissed:

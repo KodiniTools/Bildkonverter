@@ -48,9 +48,32 @@
         <div v-if="image" class="image-meta">
           <p class="image-meta__name">{{ image.file.name }}</p>
           <span>{{ image.width }} × {{ image.height }} px · {{ formatSize(image.file.size) }}</span>
-          <span class="chip">{{ $t(image.isPhoto ? 'advisor.photo' : 'advisor.graphic') }}</span>
           <span v-if="image.hasTransparency" class="chip">{{ $t('advisor.transparent') }}</span>
           <span v-if="image.convertedOnServer" class="chip">{{ $t('advisor.server') }}</span>
+        </div>
+        <div v-if="imageInfo" class="kind">
+          <div class="kind__row" role="group" aria-labelledby="advisor-kind-label">
+            <span id="advisor-kind-label" class="kind__label">{{ $t('advisor.kind') }}</span>
+            <button
+              type="button"
+              class="kind__btn"
+              :aria-pressed="imageInfo.isPhoto"
+              @click="kindOverride = true"
+            >
+              {{ $t('advisor.photo') }}
+            </button>
+            <button
+              type="button"
+              class="kind__btn"
+              :aria-pressed="!imageInfo.isPhoto"
+              @click="kindOverride = false"
+            >
+              {{ $t('advisor.graphic') }}
+            </button>
+          </div>
+          <p class="kind__hint">
+            {{ $t(kindOverride === null ? 'advisor.kindDetected' : 'advisor.kindChosen') }}
+          </p>
         </div>
         <p v-if="readError" role="alert" class="read-error">{{ $t('advisor.readError') }}</p>
 
@@ -137,6 +160,7 @@ import {
   recommendFormat,
   USES,
   type FormatAdvice,
+  type ImageInfo,
   type Use,
 } from '@/lib/format-advisor/formatRules';
 import { recommendFormatDe, USES_DE } from '@/lib/format-advisor/formatRulesDe';
@@ -161,10 +185,18 @@ let requestId = 0;
 
 const uses = computed(() => (locale.value === 'en' ? USES : USES_DE));
 
+/** Foto/Grafik vom Nutzer korrigiert (null = automatische Erkennung) */
+const kindOverride = ref<boolean | null>(null);
+
+/** Bilddaten für die Empfehlung, mit korrigierter Bildart */
+const imageInfo = computed<ImageInfo | null>(() =>
+  image.value ? { ...image.value, isPhoto: kindOverride.value ?? image.value.isPhoto } : null
+);
+
 const advice = computed<FormatAdvice | null>(() => {
-  if (!image.value || !purpose.value) return null;
+  if (!imageInfo.value || !purpose.value) return null;
   const recommend = locale.value === 'en' ? recommendFormat : recommendFormatDe;
-  return recommend(purpose.value, image.value);
+  return recommend(purpose.value, imageInfo.value);
 });
 
 /** Passende Format-Landingpage (z. B. png-zu-webp) für schnelles Umwandeln ohne Einstellungen. */
@@ -176,10 +208,10 @@ const conversionPair = computed<string | null>(() =>
 
 /** Öffnet den Editor mit Bild und den empfohlenen Einstellungen. */
 function openInEditor(): void {
-  if (!image.value || !purpose.value) return;
+  if (!image.value || !imageInfo.value || !purpose.value) return;
   setAdvisorHandoff({
     file: image.value.file,
-    preset: editorPresetFor(purpose.value, image.value),
+    preset: editorPresetFor(purpose.value, imageInfo.value),
   });
   void router.push({ name: 'editor', query: { from: ADVISOR_HANDOFF_QUERY } });
 }
@@ -200,6 +232,7 @@ async function analyze(file: File | undefined): Promise<void> {
   busy.value = true;
   readError.value = false;
   image.value = null;
+  kindOverride.value = null;
   try {
     const prepared = await prepareAdvisorImage(file);
     if (id !== requestId) {
@@ -228,6 +261,7 @@ function onDrop(event: DragEvent): void {
 function reset(): void {
   requestId += 1;
   image.value = null;
+  kindOverride.value = null;
   purpose.value = null;
   busy.value = false;
   readError.value = false;
@@ -387,6 +421,57 @@ h3 {
     width: 100%;
     margin: 0;
     overflow-wrap: anywhere;
+  }
+}
+
+.kind {
+  margin-top: var(--ds-space-3);
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ds-space-2);
+  }
+
+  &__label {
+    margin-right: var(--ds-space-1);
+    font-size: var(--ds-text-md);
+    color: var(--ds-text-2);
+  }
+
+  &__btn {
+    min-height: var(--ds-control-md);
+    padding: var(--ds-space-1) var(--ds-space-3);
+    font: inherit;
+    font-size: var(--ds-text-sm);
+    color: var(--ds-text);
+    background: var(--ds-surface-1);
+    border: var(--ds-border-width) solid var(--ds-border-strong);
+    border-radius: var(--ds-radius-full);
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--ds-accent);
+    }
+
+    &[aria-pressed='true'] {
+      color: #fff;
+      background: var(--bild-layout-gold);
+      background-image: var(--bild-layout-gold-gradient);
+      border-color: var(--bild-layout-gold);
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--ds-focus-ring);
+    }
+  }
+
+  &__hint {
+    margin: var(--ds-space-2) 0 0;
+    font-size: var(--ds-text-sm);
+    color: var(--ds-text-2);
   }
 }
 

@@ -3,7 +3,12 @@ import { recommendFormat, USES, type ImageInfo } from '@/lib/format-advisor/form
 import { recommendFormatDe } from '@/lib/format-advisor/formatRulesDe';
 import { classifyPixels } from '@/lib/format-advisor/formatAnalysis';
 import { findConversionPair } from '@/lib/format-advisor/conversionTarget';
-import { editorPresetFor } from '@/lib/format-advisor/editorPreset';
+import {
+  EMAIL_TARGET_KB,
+  SHOP_TARGET_KB,
+  editorPresetFor,
+} from '@/lib/format-advisor/editorPreset';
+import { findCropPreset } from '@/composables/useCrop';
 import { setAdvisorHandoff, takeAdvisorHandoff } from '@/lib/format-advisor/editorHandoff';
 
 const photo: ImageInfo = { width: 3000, height: 2400, hasTransparency: false, isPhoto: true };
@@ -113,6 +118,43 @@ describe('Übergabe an den Editor', () => {
     setAdvisorHandoff({ file, preset: editorPresetFor('logo', transparent) });
     expect(takeAdvisorHandoff()?.file).toBe(file);
     expect(takeAdvisorHandoff()).toBeNull();
+  });
+});
+
+describe('Zuschnitt und Dateigröße', () => {
+  const portrait: ImageInfo = { width: 1200, height: 1600, hasTransparency: false, isPhoto: true };
+
+  it('bereitet bei sozialen Netzwerken den passenden Zuschnitt vor', () => {
+    expect(editorPresetFor('social', photo).crop).toBe('social:instagram-postSquare');
+    expect(editorPresetFor('social', portrait).crop).toBe('social:instagram-postPortrait');
+    expect(findCropPreset(editorPresetFor('social', portrait).crop!)?.target).toEqual({
+      width: 1080,
+      height: 1350,
+    });
+  });
+  it('nennt dieselbe Größe, die der Editor vorbereitet', () => {
+    const size = (img: ImageInfo) =>
+      recommendFormatDe('social', img).settings.find((s) => s.name === 'Größe')?.value;
+    expect(size(portrait)).toMatch(/^1080 × 1350 px/);
+    expect(size(photo)).toMatch(/^1080 × 1080 px/);
+  });
+  it('setzt Ziel-Dateigrößen für E-Mail und Shop', () => {
+    expect(editorPresetFor('email', photo).targetKb).toBe(EMAIL_TARGET_KB);
+    expect(editorPresetFor('shop', photo).targetKb).toBe(SHOP_TARGET_KB);
+    expect(
+      recommendFormatDe('email', photo).settings.find((s) => s.name === 'Max. Dateigröße')?.value
+    ).toBe(`${EMAIL_TARGET_KB} KB`);
+  });
+  it('setzt keine Ziel-Dateigröße für PNG (das Format kann es nicht)', () => {
+    expect(editorPresetFor('email', transparent).targetKb).toBeUndefined();
+    expect(editorPresetFor('shop', transparent).targetKb).toBeUndefined();
+    expect(recommendFormat('email', transparent).settings.map((s) => s.name)).not.toContain(
+      'Max. file size'
+    );
+  });
+  it('folgt der vom Nutzer gewählten Bildart', () => {
+    expect(editorPresetFor('website', { ...photo, isPhoto: false }).quality).toBe(100);
+    expect(editorPresetFor('website', { ...photo, isPhoto: true }).quality).toBe(80);
   });
 });
 
