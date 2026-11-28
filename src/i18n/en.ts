@@ -20,6 +20,7 @@ const en: LocaleMessages = {
     blog: 'Blog',
     download: 'Download',
     formatAdvisor: 'Format advisor',
+    pdfToImage: 'PDF to image',
   },
   advisor: {
     free: 'Free',
@@ -55,6 +56,66 @@ const en: LocaleMessages = {
     homeLink: 'Free format advisor',
   },
 
+  pdf: {
+    free: 'Free',
+    title: 'Convert PDF to images',
+    description:
+      'Turn the pages of a PDF into JPG, PNG or WebP. Choose pages and resolution and save a single image or all of them as a ZIP.',
+    privacy: 'The PDF is read and converted in your browser. It is not uploaded.',
+    choose: 'Choose PDF',
+    drop: 'Choose a PDF or drop it here',
+    loading: 'Opening PDF …',
+    other: 'Choose another PDF',
+    pageCount: '{count} page | {count} pages',
+    format: 'Image format',
+    formats: { jpg: 'JPG', png: 'PNG', webp: 'WebP' },
+    formatHint: {
+      jpg: 'Small files, good for pages with photos. The resolution is written into the file.',
+      png: 'Lossless and sharpest for text and graphics, but larger files. The resolution is written into the file.',
+      webp: 'Very small files for the web. WebP does not store a resolution value.',
+    },
+    resolution: 'Resolution',
+    dpi: {
+      72: '72 DPI (screen, small)',
+      96: '96 DPI (screen)',
+      150: '150 DPI (easy to read)',
+      300: '300 DPI (print)',
+      600: '600 DPI (very fine, large files)',
+    },
+    reduced:
+      'At least one selected page is too large for this resolution and is converted with fewer DPI. The pixel sizes shown are the actual ones.',
+    selected: '{count} of {total} pages selected',
+    selectAll: 'Select all',
+    selectNone: 'Select none',
+    page: 'Page {page}',
+    pageWord: 'page',
+    pagesWord: 'pages',
+    pageAlt: 'Preview of page {page}',
+    pageSelect: 'Select page {page}',
+    edit: 'Open in editor',
+    downloadOne: 'Save page as {format}',
+    downloadZip: 'Save {count} pages as {format} (ZIP)',
+    exporting: 'Converting page {done} of {total} …',
+    zipHint: 'You get one ZIP file with one image per page.',
+    done: '{count} page saved | {count} pages saved',
+    passwordLabel: 'This PDF is protected with a password. Please enter it.',
+    passwordOpen: 'Open',
+    errorNotPdf: 'This is not a PDF file. Please choose a file ending in .pdf.',
+    errorInvalid: 'This PDF could not be read. The file is damaged or not a PDF.',
+    errorWrongPassword: 'The password is not correct. Please try again.',
+    errorExport: 'The page could not be converted. Try a lower resolution or another format.',
+    factsTitle: 'How it works',
+    facts: {
+      local: 'The conversion runs on your device. The PDF is not sent to a server.',
+      pages: 'Each page becomes its own image. Several pages come together as one ZIP file.',
+      resolution:
+        'You choose the resolution from 72 to 600 DPI. Text and vector graphics are redrawn at that resolution and stay sharp.',
+      editor:
+        'You can crop and annotate single pages in the editor and save them in further formats such as AVIF or TIFF.',
+      password: 'Password-protected PDFs can be opened with their password.',
+    },
+    homeLink: 'Convert PDF to images',
+  },
   download: {
     eyebrow: 'Windows app',
     title: 'Image Converter Pro for Windows',
@@ -189,7 +250,7 @@ const en: LocaleMessages = {
       formats: {
         question: 'Which image formats are supported?',
         answer:
-          'You can save as PNG, JPG, WebP, AVIF, TIFF, GIF, PDF and SVG. You can also open BMP, iPhone photos (HEIC/HEIF) and camera RAW (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2, PEF); these are read on our server. HEIC is not a save format; AVIF is just as compact.',
+          'You can save as PNG, JPG, WebP, AVIF, TIFF, GIF, PDF and SVG. You can also open BMP, iPhone photos (HEIC/HEIF) and camera RAW (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2, PEF); these are read on our server. HEIC is not a save format; AVIF is just as compact. PDF pages can be turned into JPG, PNG or WebP under “PDF to image”; this happens in your browser.',
       },
       privacy: {
         question: 'Are my images safe and private?',

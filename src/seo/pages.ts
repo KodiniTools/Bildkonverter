@@ -164,6 +164,19 @@ export const routeSeo = {
         'Which image format fits? Upload an image, choose its use and get a recommendation with settings for websites, shops, print and more that the editor applies for you.',
     },
   },
+  pdfToImage: {
+    title: 'PDF in Bilder umwandeln',
+    description:
+      'PDF-Seiten kostenlos in Bilder umwandeln: Seiten auswählen, Auflösung von 72 bis 600 DPI wählen und als JPG, PNG oder WebP speichern. Die PDF bleibt auf Ihrem Gerät.',
+    keywords:
+      'PDF in JPG, PDF zu JPG, PDF in PNG, PDF zu Bild, PDF in Bild umwandeln, PDF Seiten als Bild speichern',
+    path: '/pdf-zu-bild',
+    en: {
+      title: 'Convert PDF to images',
+      description:
+        'Convert PDF pages to images for free: pick pages, choose a resolution from 72 to 600 DPI and save as JPG, PNG or WebP. The PDF stays on your device.',
+    },
+  },
   download: {
     title: 'Für Windows herunterladen',
     description:

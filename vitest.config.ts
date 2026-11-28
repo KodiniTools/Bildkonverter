@@ -4,6 +4,7 @@ import vue from '@vitejs/plugin-vue';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
+import { pdfjsAssets } from './build-plugins/pdfjsAssets';
 
 /**
  * Chromium für den Browser-Modus finden.
@@ -25,7 +26,7 @@ function findChromium(): string | undefined {
 }
 
 const shared = {
-  plugins: [vue()],
+  plugins: [vue(), pdfjsAssets()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
@@ -54,7 +55,9 @@ export default defineConfig({
         // Vorab bündeln: Sonst entdeckt Vite die Abhängigkeit (aus dem Worker
         // für „Hintergrund entfernen“) erst während des Laufs, lädt die Seite
         // neu und die Browser-Verbindung bricht ab (kalter Cache in CI).
-        optimizeDeps: { include: ['onnxruntime-web/webgpu'] },
+        optimizeDeps: {
+          include: ['onnxruntime-web/webgpu', 'pdfjs-dist/legacy/build/pdf.mjs'],
+        },
         test: {
           name: 'browser',
           include: ['tests/browser/**/*.spec.{js,ts}'],

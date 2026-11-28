@@ -78,6 +78,11 @@
           {{ $t('advisor.homeLink') }}
           <AppIcon name="arrow-right" />
         </router-link>
+        <router-link :to="{ name: 'pdf-to-image' }" class="batch-link">
+          <AppIcon name="file-image" />
+          {{ $t('pdf.homeLink') }}
+          <AppIcon name="arrow-right" />
+        </router-link>
       </div>
     </section>
 

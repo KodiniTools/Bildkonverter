@@ -68,6 +68,12 @@ const router = createRouter({
       meta: { ...routeSeo.formatAdvisor },
     },
     {
+      path: '/pdf-zu-bild',
+      name: 'pdf-to-image',
+      component: () => import('@/views/PdfToImageView.vue'),
+      meta: { ...routeSeo.pdfToImage },
+    },
+    {
       path: '/download',
       name: 'download',
       component: () => import('@/views/DownloadView.vue'),

@@ -3,6 +3,7 @@ import vue from '@vitejs/plugin-vue';
 import fs from 'fs';
 import path from 'path';
 import { prerenderPages } from './src/seo/prerender';
+import { pdfjsAssets } from './build-plugins/pdfjsAssets';
 
 // Desktop-Build (Windows-App, src-tauri/): `vite build --mode desktop`.
 // Die App liegt dort im Wurzelpfad von http://tauri.localhost und wird nach
@@ -38,7 +39,7 @@ function seoPrerender(): Plugin {
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
-  plugins: [vue(), seoPrerender()],
+  plugins: [vue(), seoPrerender(), pdfjsAssets()],
 
   // Base-Pfad für den Server
   base: mode === 'desktop' ? '/' : '/bildkonverter/',
