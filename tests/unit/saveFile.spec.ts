@@ -116,6 +116,31 @@ describe('saveFile mit Systemdialog', () => {
     expect(handle.writable.close).toHaveBeenCalled();
   });
 
+  it('entfernt die angelegte Datei, wenn die Erzeugung scheitert', async () => {
+    const handle = Object.assign(fakeHandle('bild.avif'), { remove: vi.fn(async () => {}) });
+    vi.stubGlobal(
+      'showSaveFilePicker',
+      vi.fn(async () => handle)
+    );
+    const failure = new Error('Unsupported target format');
+
+    await expect(
+      saveFile({ suggestedName: 'bild.avif', getBlob: async () => Promise.reject(failure) })
+    ).rejects.toBe(failure);
+    expect(handle.remove).toHaveBeenCalled();
+    expect(handle.createWritable).not.toHaveBeenCalled();
+  });
+
+  it('wirft den Fehler weiter, auch wenn der Browser remove() nicht kennt', async () => {
+    vi.stubGlobal(
+      'showSaveFilePicker',
+      vi.fn(async () => fakeHandle('bild.avif'))
+    );
+    await expect(
+      saveFile({ suggestedName: 'bild.avif', getBlob: async () => Promise.reject(new Error('x')) })
+    ).rejects.toThrow('x');
+  });
+
   it('Abbruch im Dialog: keine Datei, kein Download', async () => {
     vi.stubGlobal(
       'showSaveFilePicker',

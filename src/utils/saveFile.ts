@@ -177,6 +177,16 @@ function openSavePicker(
   });
 }
 
+/** Entfernt die vom Dialog angelegte Datei (FileSystemHandle.remove, Chrome/Edge ab 110). */
+async function removeEmptyFile(handle: FileSystemFileHandle): Promise<void> {
+  const removable = handle as FileSystemFileHandle & { remove?: () => Promise<void> };
+  try {
+    await removable.remove?.();
+  } catch (error) {
+    logger.warn('Leere Datei konnte nicht entfernt werden:', error);
+  }
+}
+
 async function writeToHandle(handle: FileSystemFileHandle, blob: Blob): Promise<void> {
   const writable = await handle.createWritable();
   try {
@@ -215,7 +225,16 @@ export async function saveFile({
       logger.warn('Speichern-Dialog nicht verfügbar, normaler Download:', error);
     }
 
-    const blob = await getBlob();
+    let blob: Blob;
+    try {
+      blob = await getBlob();
+    } catch (error) {
+      // Chrome legt die gewählte Datei schon beim Bestätigen des Dialogs an
+      // (0 Byte). Scheitert die Erzeugung (z. B. Server-Fehler), darf keine
+      // leere, scheinbar beschädigte Datei liegen bleiben.
+      if (handle) await removeEmptyFile(handle);
+      throw error;
+    }
     if (!handle) {
       downloadBlob(blob, name);
       return { outcome: 'downloaded', filename: name, blob };
