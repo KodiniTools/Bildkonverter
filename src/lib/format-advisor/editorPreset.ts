@@ -14,7 +14,23 @@ export interface EditorPreset {
   transparent: boolean;
   /** Auflösung, die in die Datei geschrieben wird (PNG, JPEG, TIFF) */
   dpi?: number;
+  /** Ziel-Dateigröße in KB (nur JPG und WebP; Qualität wird nur so weit wie nötig gesenkt) */
+  targetKb?: number;
+  /** Zuschnitt-Preset, mit dem der Editor den Zuschnitt vorbereitet (useCrop.findCropPreset) */
+  crop?: SocialCropId;
 }
+
+export type SocialCropId = 'social:instagram-postSquare' | 'social:instagram-postPortrait';
+
+/** Hochkantbilder 4:5 (1080 × 1350), alle anderen quadratisch (1080 × 1080). */
+export function socialCropFor(img: Pick<ImageInfo, 'width' | 'height'>): SocialCropId {
+  return img.height > img.width ? 'social:instagram-postPortrait' : 'social:instagram-postSquare';
+}
+
+/** Empfohlene Höchstgröße für Shop-Bilder (WebP) */
+export const SHOP_TARGET_KB = 300;
+/** Empfohlene Höchstgröße für Bilder per E-Mail/Messenger (JPG) */
+export const EMAIL_TARGET_KB = 500;
 
 /** Breite nur setzen, wenn verkleinert wird. */
 function capWidth(width: number, cap: number): number | undefined {
@@ -45,12 +61,19 @@ export function editorPresetFor(use: Use, img: ImageInfo): EditorPreset {
             width: capWidth(img.width, 2000),
             keepExif: false,
             transparent: false,
+            targetKb: SHOP_TARGET_KB,
           };
     case 'logo':
       return { format: 'png', width: capWidth(img.width, 1024), keepExif: false, transparent: t };
     case 'social':
-      // Zuschnitt auf 1080 × 1080 bzw. 1080 × 1350 wählt der Nutzer selbst (sonst verzerrt)
-      return { format: 'jpg', quality: 90, keepExif: false, transparent: false };
+      // Zuschnitt wird nur vorbereitet; Ausschnitt und Bestätigen bleiben beim Nutzer
+      return {
+        format: 'jpg',
+        quality: 90,
+        keepExif: false,
+        transparent: false,
+        crop: socialCropFor(img),
+      };
     case 'email':
       return t
         ? { format: 'png', width: capWidth(img.width, 1600), keepExif: false, transparent: true }
@@ -60,6 +83,7 @@ export function editorPresetFor(use: Use, img: ImageInfo): EditorPreset {
             width: capWidth(img.width, 1600),
             keepExif: false,
             transparent: false,
+            targetKb: EMAIL_TARGET_KB,
           };
     case 'print':
       return { format: 'tiff', keepExif: false, transparent: false, dpi: 300 };

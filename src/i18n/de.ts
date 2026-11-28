@@ -36,6 +36,9 @@ const de = {
     graphic: 'Grafik',
     transparent: 'Transparent',
     server: 'Über den Server gelesen',
+    kind: 'Bildart:',
+    kindDetected: 'Automatisch erkannt. Stimmt es nicht, wählen Sie die richtige Art.',
+    kindChosen: 'Von Ihnen gewählt. Die Empfehlung richtet sich danach.',
     step2: '2. Wofür möchten Sie es verwenden?',
     recommended: 'Empfohlenes Format',
     empty: 'Wählen Sie ein Bild und einen Verwendungszweck aus.',
@@ -1452,6 +1455,8 @@ const de = {
       galleryError: 'Fehler beim Laden aus Galerie',
       resizeSuccess: 'Bildgröße erfolgreich geändert: {width}×{height}px',
       advisorApplied: 'Empfohlene Einstellungen übernommen. Sie können alles noch ändern.',
+      advisorAppliedCrop:
+        'Empfohlene Einstellungen übernommen. Ausschnitt verschieben und mit dem Häkchen beim Zuschneiden bestätigen.',
       advisorError: 'Das Bild aus dem Formatberater konnte nicht geladen werden.',
       resizeInvalid: 'Ungültige Bildgröße – bitte Werte zwischen 1 und {max} px eingeben',
       targetSizeMissed:

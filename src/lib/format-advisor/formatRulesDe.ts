@@ -1,4 +1,5 @@
 import type { FormatAdvice, ImageInfo, Use } from './formatRules';
+import { EMAIL_TARGET_KB, SHOP_TARGET_KB } from './editorPreset';
 
 // Deutsche Fassung von format-rules.ts – gleiche Entscheidungen, deutsche Texte.
 export const USES_DE: { id: Use; label: string }[] = [
@@ -49,6 +50,7 @@ export function recommendFormatDe(use: Use, img: ImageInfo): FormatAdvice {
               maxW(img.width, 2000) + ', quadratisch zuschneiden, falls Ihr Shop dies verwendet',
           },
           { name: 'Farbprofil', value: 'sRGB (der Editor exportiert in sRGB)' },
+          ...(t ? [] : [{ name: 'Max. Dateigröße', value: `${SHOP_TARGET_KB} KB` }]),
           { name: 'Metadaten', value: 'Entfernen' },
         ],
         reasons: [
@@ -83,10 +85,15 @@ export function recommendFormatDe(use: Use, img: ImageInfo): FormatAdvice {
           {
             name: 'Größe',
             value:
-              '1080 × 1080 px (quadratisch) oder 1080 × 1350 px (hochkant), im Editor zuschneiden',
+              img.height > img.width
+                ? '1080 × 1350 px (hochkant, Zuschnitt im Editor vorbereitet)'
+                : '1080 × 1080 px (quadratisch, Zuschnitt im Editor vorbereitet)',
           },
           { name: 'Farbprofil', value: 'sRGB (der Editor exportiert in sRGB)' },
-          { name: 'Transparenz', value: t ? 'Mit einer Hintergrundfarbe füllen' : 'Nicht nötig' },
+          {
+            name: 'Transparenz',
+            value: t ? 'Wird weiß gefüllt, andere Farbe unter „Hintergrund“' : 'Nicht nötig',
+          },
         ],
         reasons: [
           'Die exakte Zielgröße vermeidet zusätzliches Skalieren',
@@ -101,6 +108,7 @@ export function recommendFormatDe(use: Use, img: ImageInfo): FormatAdvice {
         settings: [
           { name: 'Qualität', value: t ? 'Verlustfrei' : '80 %' },
           { name: 'Größe', value: maxW(img.width, 1600) },
+          ...(t ? [] : [{ name: 'Max. Dateigröße', value: `${EMAIL_TARGET_KB} KB` }]),
           { name: 'Metadaten', value: 'Entfernen (entfernt auch Standortdaten)' },
         ],
         reasons: [

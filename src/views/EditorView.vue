@@ -1489,7 +1489,24 @@ async function applyAdvisorHandoff({ file, preset }: AdvisorHandoff): Promise<vo
     );
     commitResize(preset.width, height, { silent: true });
   }
-  if (window.$toast) window.$toast.success(t('toast.editor.advisorApplied'));
+  if (preset.targetKb !== undefined) {
+    targetSizeKb.value = preset.targetKb;
+    targetSizeDownscale.value = false;
+    targetSizeEnabled.value = true;
+  }
+  if (preset.crop && canvas.value) {
+    // Zuschnitt nur vorbereiten: Ausschnitt verschieben und bestätigen bleibt beim Nutzer.
+    // Ohne den Hinweis „Bereich aufziehen“, denn der Rahmen ist schon da.
+    if (crop.toggleCropMode({ silent: true }) === 'activated') {
+      crop.setCanvasSize(canvas.value.width, canvas.value.height);
+      handleSetAspectRatio(preset.crop);
+    }
+  }
+  if (window.$toast) {
+    window.$toast.success(
+      t(preset.crop ? 'toast.editor.advisorAppliedCrop' : 'toast.editor.advisorApplied')
+    );
+  }
 }
 
 /**
