@@ -216,17 +216,17 @@ Unter `/konvertieren/:format-paar` (z.B. `/konvertieren/jpg-to-webp`) gibt es de
 
 ### Ausgabe
 
-| Format | Editor | Batch    |
-| ------ | ------ | -------- |
-| JPEG   | ✅     | ✅       |
-| PNG    | ✅     | ✅       |
-| WebP   | ✅     | ✅       |
-| AVIF   | ✅     | –        |
-| GIF    | –      | ✅       |
-| BMP    | –      | ✅       |
-| TIFF   | –      | ✅ (API) |
-| PDF    | –      | ✅       |
-| SVG    | –      | ✅ (API) |
+| Format | Editor   | Batch    |
+| ------ | -------- | -------- |
+| JPEG   | ✅       | ✅       |
+| PNG    | ✅       | ✅       |
+| WebP   | ✅       | ✅       |
+| AVIF   | ✅ (API) | ✅ (API) |
+| GIF    | –        | ✅       |
+| BMP    | –        | ✅       |
+| TIFF   | –        | ✅ (API) |
+| PDF    | –        | ✅       |
+| SVG    | –        | ✅ (API) |
 
 > **API** = Konvertierung erfolgt serverseitig über die Backend-API. Erfordert aktive Serververbindung.
 

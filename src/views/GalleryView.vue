@@ -40,7 +40,7 @@
         <input
           ref="fileInput"
           type="file"
-          accept="image/*"
+          accept="image/*,.avif"
           multiple
           style="display: none"
           @change="handleFileSelect"
@@ -50,7 +50,7 @@
         <input
           ref="folderInput"
           type="file"
-          accept="image/*"
+          accept="image/*,.avif"
           multiple
           webkitdirectory
           style="display: none"

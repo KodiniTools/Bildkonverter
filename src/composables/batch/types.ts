@@ -5,6 +5,7 @@ export const BATCH_FORMAT_OPTIONS: SelectOption[] = [
   { value: 'jpg', label: 'JPG' },
   { value: 'png', label: 'PNG' },
   { value: 'webp', label: 'WebP' },
+  { value: 'avif', label: 'AVIF' },
   { value: 'gif', label: 'GIF' },
   { value: 'bmp', label: 'BMP' },
   { value: 'tiff', label: 'TIFF' },

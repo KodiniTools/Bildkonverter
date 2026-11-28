@@ -100,6 +100,9 @@
     </div>
 
     <p v-if="outputFormat === 'tiff'" class="tiff-note">{{ $t('editor.export.tiffLzw') }}</p>
+    <p v-if="outputFormat === 'avif'" class="tiff-note" data-testid="avif-note">
+      {{ $t('editor.export.avifServer') }}
+    </p>
 
     <div v-if="outputFormat === 'png'" class="filter-control checkbox-control">
       <UiSwitch

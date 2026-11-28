@@ -167,6 +167,9 @@ export class ExportManager {
         case 'heic':
           return await this.exportHEIF(canvas, filename, exportOptions);
 
+        case 'avif':
+          return await this.exportAVIF(canvas, filename, exportOptions);
+
         case 'gif':
           return await this.exportGIF(canvas, filename, exportOptions);
 
@@ -369,6 +372,28 @@ export class ExportManager {
       quality: options.quality ? Math.round(options.quality * 100) : null,
       size: this.formatBytes(heifBlob.size),
       blob: heifBlob,
+    };
+  }
+
+  /**
+   * AVIF Export (Backend; Browser schreiben AVIF nicht per Canvas)
+   */
+  async exportAVIF(
+    canvas: HTMLCanvasElement,
+    filename: string,
+    options: ExportOptions
+  ): Promise<ExportResult> {
+    const blob = await this.canvasToBlob(canvas, 'image/png');
+    const avifBlob = await ApiClient.convertImage(blob, 'avif', filename, options);
+    this.deliver(avifBlob, `${filename}.avif`, options);
+
+    return {
+      success: true,
+      format: 'avif',
+      filename: `${filename}.avif`,
+      quality: options.quality ? Math.round(options.quality * 100) : null,
+      size: this.formatBytes(avifBlob.size),
+      blob: avifBlob,
     };
   }
 

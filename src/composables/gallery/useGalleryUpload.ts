@@ -44,10 +44,18 @@ const newId = () => Date.now() + Math.random();
  * Zwischenablage (Strg+V, solange kein Eingabefeld fokussiert ist) und
  * Übernahme aus anderen Tools (Handoff).
  */
+/**
+ * Bild, das der Browser selbst anzeigen kann. AVIF zählt auch nach der Endung:
+ * Windows ohne AV1-Erweiterung meldet dafür keinen MIME-Typ.
+ */
+function isGalleryImage(file: File): boolean {
+  return file.type.startsWith('image/') || /\.avif$/i.test(file.name);
+}
+
 export function useGalleryUpload({ addImage, t }: GalleryUploadOptions) {
   function addImageToGallery(file: File): Promise<void> {
     return new Promise((resolve, reject) => {
-      if (!file.type.startsWith('image/')) {
+      if (!isGalleryImage(file)) {
         reject(new Error('Datei ist kein Bild'));
         return;
       }
@@ -99,7 +107,7 @@ export function useGalleryUpload({ addImage, t }: GalleryUploadOptions) {
 
   async function handleFolderSelect(event: Event) {
     const input = event.target as HTMLInputElement;
-    const files = Array.from(input.files ?? []).filter((f) => f.type.startsWith('image/'));
+    const files = Array.from(input.files ?? []).filter(isGalleryImage);
     for (const file of files) {
       try {
         await addImageToGallery(file);

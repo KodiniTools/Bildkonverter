@@ -83,7 +83,7 @@ export function useImageLoader({
     const file = files[0];
     const isImage =
       file.type.startsWith('image/') ||
-      /\.(jpe?g|png|gif|webp|bmp|svg|tiff?|heic|heif)$/i.test(file.name);
+      /\.(jpe?g|png|gif|webp|avif|bmp|svg|tiff?|heic|heif)$/i.test(file.name);
     if (!isImage) return;
     loadFileIntoEditor(file).catch((err) => logger.error('Fehler beim Laden:', err));
   }
