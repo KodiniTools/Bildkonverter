@@ -13,7 +13,7 @@ describe('fileUtils', () => {
   it('führt alle RAW-Endungen in der Bildliste', () => {
     for (const ext of RAW_EXTENSIONS) expect(IMAGE_EXTENSIONS).toContain(ext);
     expect(IMAGE_EXTENSIONS).toEqual(
-      expect.arrayContaining(['jpg', 'jpeg', 'png', 'webp', 'tiff', 'heic'])
+      expect.arrayContaining(['jpg', 'jpeg', 'png', 'webp', 'tiff'])
     );
   });
 
@@ -24,7 +24,7 @@ describe('fileUtils', () => {
     it('akzeptiert RAW und TIFF auch ohne MIME-Typ (Fallback auf Endung, groß/klein)', () => {
       expect(isImageFile(file('IMG_0001.CR2'))).toBe(true);
       expect(isImageFile(file('scan.tif'))).toBe(true);
-      expect(isImageFile(file('photo.HEIC', 'application/octet-stream'))).toBe(true);
+      expect(isImageFile(file('photo.HEIC', 'application/octet-stream'))).toBe(false);
     });
     it('lehnt Nicht-Bilder ab', () => {
       expect(isImageFile(file('notes.txt', 'text/plain'))).toBe(false);
@@ -35,7 +35,7 @@ describe('fileUtils', () => {
   describe('needsBackendPreview', () => {
     it('erkennt Formate, die der Browser nicht anzeigen kann', () => {
       expect(needsBackendPreview(file('x', 'image/tiff'))).toBe(true);
-      expect(needsBackendPreview(file('a.heif'))).toBe(true);
+      expect(needsBackendPreview(file('a.heif'))).toBe(false);
       expect(needsBackendPreview(file('a.nef'))).toBe(true);
     });
     it('lässt Browser-Formate durch', () => {

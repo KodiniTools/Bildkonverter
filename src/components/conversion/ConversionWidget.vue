@@ -15,7 +15,7 @@
         <input
           ref="fileInput"
           type="file"
-          accept="image/*,.avif,.tiff,.tif,.heic,.heif"
+          accept="image/*,.avif,.tiff,.tif"
           style="display: none"
           @change="handleFileSelect"
         />

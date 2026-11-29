@@ -108,7 +108,7 @@ export function useBatchConversion({ settings, t, confirm }: BatchConversionDeps
       try {
         let preview: string;
         if (needsBackendPreview(file)) {
-          // Browser kann TIFF/HEIC/RAW nicht anzeigen – Vorschau als PNG über das Backend
+          // Browser kann TIFF/RAW nicht anzeigen – Vorschau als PNG über das Backend
           const pngBlob = await ApiClient.convertImage(file, 'png', file.name, {});
           preview = URL.createObjectURL(pngBlob);
         } else {

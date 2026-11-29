@@ -79,10 +79,10 @@ describe('useFormatConverter', () => {
     expect(toast.success).toHaveBeenCalledWith('toast.conversion.success');
   });
 
-  it('holt die Vorschau für TIFF/HEIC über das Backend', async () => {
-    const c = useFormatConverter({ conversion: ref({ from: 'HEIC', to: 'JPG' }), t });
-    await c.startConversion(new File(['abc'], 'foto.heic'));
-    expect(ApiClient.convertImage).toHaveBeenCalledWith(expect.any(File), 'png', 'foto.heic', {});
+  it('holt die Vorschau für TIFF über das Backend', async () => {
+    const c = useFormatConverter({ conversion: ref({ from: 'TIFF', to: 'JPG' }), t });
+    await c.startConversion(new File(['abc'], 'foto.tiff'));
+    expect(ApiClient.convertImage).toHaveBeenCalledWith(expect.any(File), 'png', 'foto.tiff', {});
     expect(c.sourcePreview.value).toBe('blob:ergebnis');
   });
 

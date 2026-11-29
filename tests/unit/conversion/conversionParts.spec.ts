@@ -24,9 +24,7 @@ describe('ConversionWidget', () => {
   it('zeigt die Ablage mit Formatangabe und den Batch-Link', () => {
     wrapper = mount(ConversionWidget, { props: { pair: 'png-zu-webp', conversion }, global });
     expect(wrapper.get('.upload-formats').text()).toBe('PNG → WebP');
-    expect(wrapper.get('input[type="file"]').attributes('accept')).toBe(
-      'image/*,.avif,.tiff,.tif,.heic,.heif'
-    );
+    expect(wrapper.get('input[type="file"]').attributes('accept')).toBe('image/*,.avif,.tiff,.tif');
     expect(wrapper.getComponent(RouterLinkStub).props('to')).toEqual({ name: 'batch' });
   });
 

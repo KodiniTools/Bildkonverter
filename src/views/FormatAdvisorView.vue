@@ -16,7 +16,7 @@
         <input
           ref="fileInput"
           type="file"
-          accept="image/*,.tiff,.tif,.heic,.heif,.cr2,.cr3,.nef,.arw,.dng,.raf,.orf,.rw2,.pef,.x3f"
+          accept="image/*,.tiff,.tif,.cr2,.cr3,.nef,.arw,.dng,.raf,.orf,.rw2,.pef,.x3f"
           class="sr-only"
           :aria-label="$t('advisor.choose')"
           @change="onInputChange"

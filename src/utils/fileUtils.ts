@@ -20,7 +20,7 @@ export const RAW_EXTENSIONS = [
 ];
 
 /** Formate, die der Browser nicht nativ anzeigen kann (Vorschau über Backend) */
-export const BACKEND_PREVIEW_EXTENSIONS = ['tif', 'tiff', 'heic', 'heif', ...RAW_EXTENSIONS];
+export const BACKEND_PREVIEW_EXTENSIONS = ['tif', 'tiff', ...RAW_EXTENSIONS];
 
 /** Alle akzeptierten Bild-Endungen */
 export const IMAGE_EXTENSIONS = [
@@ -36,7 +36,11 @@ export const IMAGE_EXTENSIONS = [
   ...BACKEND_PREVIEW_EXTENSIONS,
 ];
 
-const BACKEND_PREVIEW_MIME_TYPES = ['image/tiff', 'image/heic', 'image/heif'];
+const BACKEND_PREVIEW_MIME_TYPES = ['image/tiff'];
+
+/** iPhone-Formate, die die App nicht lesen kann */
+const UNSUPPORTED_EXTENSIONS = ['heic', 'heif'];
+const UNSUPPORTED_MIME_TYPES = ['image/heic', 'image/heif'];
 
 /** Datei-Angaben, die die Prüfungen brauchen (File oder File-ähnliches Objekt) */
 export type FileLike = Pick<File, 'name' | 'type'>;
@@ -48,9 +52,12 @@ function hasExtension(filename: string | undefined, extensions: readonly string[
 
 /**
  * Prüft, ob eine Datei ein Bild ist. Fallback auf die Endung, wenn der
- * MIME-Typ fehlt (häufig bei TIFF, HEIC und RAW).
+ * MIME-Typ fehlt (häufig bei TIFF und RAW). HEIC/HEIF gilt nicht als Bild:
+ * Weder Browser noch Server können es lesen (kein HEVC-Decoder).
  */
 export function isImageFile(file: FileLike): boolean {
+  if (hasExtension(file.name, UNSUPPORTED_EXTENSIONS)) return false;
+  if (UNSUPPORTED_MIME_TYPES.includes(file.type)) return false;
   if (file.type && file.type.startsWith('image/')) return true;
   return hasExtension(file.name, IMAGE_EXTENSIONS);
 }

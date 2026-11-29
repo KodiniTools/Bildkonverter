@@ -8,8 +8,8 @@
       </div>
       <div class="info-card">
         <div class="info-icon"><AppIcon name="shield-alt" :size="20" /></div>
-        <h3>{{ $t('conversion.benefits.privacy.title') }}</h3>
-        <p>{{ $t('conversion.benefits.privacy.description') }}</p>
+        <h3>{{ $t(`conversion.benefits.${privacyKey}.title`) }}</h3>
+        <p>{{ $t(`conversion.benefits.${privacyKey}.description`) }}</p>
       </div>
       <div class="info-card">
         <div class="info-icon"><AppIcon name="check-circle" :size="20" /></div>
@@ -21,7 +21,15 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue';
 import AppIcon from '@/components/ui/AppIcon.vue';
+
+const props = defineProps<{
+  /** Quelldatei geht an den Server (TIFF): anderer Datenschutz-Text */
+  usesServer?: boolean;
+}>();
+
+const privacyKey = computed(() => (props.usesServer ? 'privacyServer' : 'privacy'));
 </script>
 
 <style lang="scss" scoped>

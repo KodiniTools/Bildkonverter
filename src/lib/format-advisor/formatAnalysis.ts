@@ -26,13 +26,13 @@ export function classifyPixels(
 export interface AdvisorImage extends ImageInfo {
   preview: string;
   file: File;
-  /** HEIC, TIFF oder RAW wurde für die Vorschau über den Server gelesen */
+  /** TIFF oder RAW wurde für die Vorschau über den Server gelesen */
   convertedOnServer: boolean;
 }
 
 /**
  * Liest ein Bild ein und klassifiziert es auf einer höchstens 1024 px großen
- * Kopie. Gängige Formate bleiben im Browser; HEIC, TIFF und RAW wandelt der
+ * Kopie. Gängige Formate bleiben im Browser; TIFF und RAW wandelt der
  * Server wie im Editor in ein PNG um.
  */
 export async function prepareAdvisorImage(file: File): Promise<AdvisorImage> {

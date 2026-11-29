@@ -78,19 +78,26 @@ describe('SEO-Seitenliste (src/seo/pages.ts)', () => {
     }
   });
 
+  it('Format-Landingpage mit Server (TIFF) verspricht keine Umwandlung im Browser', () => {
+    const seo = formatConversionSeo({ pair: 'tiff-zu-jpg', from: 'TIFF', to: 'JPG' });
+    expect(seo.description).toContain('Server in Deutschland');
+    expect(seo.description).not.toContain('Browser');
+    expect(seo.en?.description).toContain('server in Germany');
+  });
+
   it('Format-Landingpage: Texte wie bisher im Router-Guard', () => {
     const seo = formatConversionSeo({ pair: 'png-zu-webp', from: 'PNG', to: 'WebP' });
     expect(seo).toEqual({
       title: 'PNG in WebP umwandeln',
       description:
-        'PNG Dateien kostenlos in WebP konvertieren. Schnelle Umwandlung direkt im Browser, ohne Upload. Perfekt für Web-Optimierung und Kompatibilität.',
+        'PNG-Dateien kostenlos in WebP umwandeln. Die Umwandlung läuft in Ihrem Browser, das Bild wird nicht hochgeladen.',
       keywords:
         'PNG zu WebP, PNG in WebP umwandeln, PNG konvertieren, png-zu-webp Konverter, Bildformat ändern',
       path: '/konvertieren/png-zu-webp',
       en: {
         title: 'Convert PNG to WebP',
         description:
-          'Convert PNG files to WebP for free. Fast conversion right in your browser, no upload. Perfect for web optimization and compatibility.',
+          'Convert PNG files to WebP for free. The conversion runs in your browser; the image is not uploaded.',
       },
     });
   });
@@ -101,8 +108,8 @@ describe('Dateinamen', () => {
     expect(pageFileName('/')).toBe('index');
     expect(pageFileName('/editor')).toBe('editor');
     expect(prerenderedFilePath('/', 'en')).toBe('_seo/en/index.html');
-    expect(prerenderedFilePath('/konvertieren/heic-zu-jpg', 'de')).toBe(
-      '_seo/de/konvertieren/heic-zu-jpg.html'
+    expect(prerenderedFilePath('/konvertieren/png-zu-webp', 'de')).toBe(
+      '_seo/de/konvertieren/png-zu-webp.html'
     );
   });
 
