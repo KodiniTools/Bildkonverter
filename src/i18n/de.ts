@@ -628,6 +628,8 @@ const de = {
       tiffLzw: 'TIFF wird verlustfrei mit LZW komprimiert.',
       avifServer:
         'AVIF wird auf unserem Server in Deutschland erzeugt und danach sofort gelöscht. Das Speichern dauert etwas länger als bei WebP.',
+      svgVector:
+        'SVG entsteht auf unserem Server in Deutschland: Das Bild wird in farbige Vektorflächen nachgezeichnet und danach sofort gelöscht. Gut für Logos, Icons und Grafiken mit wenigen Farben. Feine Details und weiche Verläufe werden vereinfacht, halbtransparente Ränder werden hart. Fotos ergeben sehr große Dateien und eignen sich nicht.',
     },
     formats: {
       png: {

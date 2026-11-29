@@ -627,6 +627,8 @@ const en: LocaleMessages = {
       tiffLzw: 'TIFF is compressed losslessly with LZW.',
       avifServer:
         'AVIF is created on our server in Germany and deleted immediately afterwards. Saving takes a little longer than with WebP.',
+      svgVector:
+        'SVG is created on our server in Germany: the image is traced into coloured vector shapes and deleted immediately afterwards. Good for logos, icons and graphics with few colours. Fine details and soft gradients are simplified, semi-transparent edges become hard. Photos produce very large files and are not suitable.',
     },
     formats: {
       png: {

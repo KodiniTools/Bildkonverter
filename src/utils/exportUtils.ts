@@ -22,7 +22,7 @@ import {
 import type { jsPDF as JsPdf } from 'jspdf';
 import {
   calculatePdfLayout,
-  createSvgWrapper,
+  convertCanvasToSvg,
   canvasToBlob as canvasToBlobUtil,
   type PdfLayout,
 } from './conversionUtils';
@@ -457,29 +457,16 @@ export class ExportManager {
   }
 
   /**
-   * SVG Export (Backend mit Client-Fallback)
-   * Versucht zuerst echte Vektorisierung über Backend (potrace/vtracer),
-   * fällt bei Fehler auf SVG-Wrapper mit eingebettetem Rasterbild zurück.
+   * SVG-Export: echte Vektorpfade vom Server (VTracer).
+   * Kein Ersatz bei Fehlern, denn ein SVG mit eingebettetem Pixelbild wäre
+   * keine Vektorgrafik. Der Fehler geht an den Aufrufer.
    */
   async exportSVG(
     canvas: HTMLCanvasElement,
     filename: string,
     options: ExportOptions
   ): Promise<ExportResult> {
-    let svgBlob: Blob;
-
-    // Versuch 1: Backend-Vektorisierung
-    try {
-      const blob = await this.canvasToBlob(canvas, 'image/png');
-      svgBlob = await ApiClient.convertImage(blob, 'svg', filename, options);
-    } catch (error) {
-      logger.warn(
-        'Backend-SVG nicht verfügbar, verwende Client-Fallback:',
-        (error as Error | undefined)?.message
-      );
-      // Fallback: SVG-Wrapper mit eingebettetem Rasterbild
-      svgBlob = this.createSVGWrapper(canvas);
-    }
+    const svgBlob = await convertCanvasToSvg(canvas, filename);
 
     this.deliver(svgBlob, `${filename}.svg`, options);
 
@@ -490,13 +477,6 @@ export class ExportManager {
       size: this.formatBytes(svgBlob.size),
       blob: svgBlob,
     };
-  }
-
-  /**
-   * Erstellt einen SVG-Wrapper mit eingebettetem Rasterbild (Fallback)
-   */
-  createSVGWrapper(canvas: HTMLCanvasElement): Blob {
-    return createSvgWrapper(canvas);
   }
 
   /**

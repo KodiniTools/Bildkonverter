@@ -1,6 +1,6 @@
 /**
  * useBatchConversion: kompletter Ablauf ohne Backend – Client-Formate, PDF
- * (einzeln und gesamt), SVG-Fallback, Fehlerpfad, Verwaltung.
+ * (einzeln und gesamt), SVG ohne Ersatzbild, Fehlerpfad, Verwaltung.
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { ref, type Ref } from 'vue';
@@ -111,12 +111,11 @@ describe('useBatchConversion', () => {
     expect(batch.files.value.every((f) => f.processedBlob === merged.processedBlob)).toBe(true);
   });
 
-  it('fällt ohne Backend auf den SVG-Wrapper zurück', async () => {
+  it('liefert ohne Backend kein SVG mit eingebettetem Pixelbild', async () => {
     const result = await run('svg');
-    expect(result.every((r) => r.status === 'completed' && r.type === 'image/svg+xml')).toBe(true);
-    const svg = await batch.files.value[0].processedBlob!.text();
-    expect(svg.startsWith('<?xml')).toBe(true);
-    expect(svg).toContain('<image');
+    expect(result.every((r) => r.status === 'error')).toBe(true);
+    expect(batch.processedFiles.value).toHaveLength(0);
+    expect(batch.files.value.every((f) => !f.processedBlob)).toBe(true);
   });
 
   it('meldet Backend-Formate ohne Backend als Fehler', async () => {
