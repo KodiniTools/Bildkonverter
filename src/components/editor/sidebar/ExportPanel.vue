@@ -103,6 +103,9 @@
     <p v-if="outputFormat === 'avif'" class="tiff-note" data-testid="avif-note">
       {{ $t('editor.export.avifServer') }}
     </p>
+    <p v-if="outputFormat === 'svg'" class="tiff-note" data-testid="svg-note">
+      {{ $t('editor.export.svgVector') }}
+    </p>
 
     <div v-if="supportsTransparency(outputFormat)" class="filter-control checkbox-control">
       <UiSwitch

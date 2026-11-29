@@ -2,13 +2,12 @@
  * conversionUtils - Gemeinsame Konvertierungslogik für Editor-Export,
  * Batch-Konverter und Format-Landingpages.
  *
- * Client-seitig: PNG, JPG, WebP, BMP (Canvas), PDF (jsPDF), SVG-Wrapper.
+ * Client-seitig: PNG, JPG, WebP, BMP (Canvas), PDF (jsPDF).
  * Backend: TIFF, GIF, AVIF und echte SVG-Vektorisierung über ApiClient.
  */
 
 import { ApiClient } from '@/api/api';
 import { FORMAT_INFO, type FormatInfo } from '@/utils/formatInfo';
-import { logger } from '@/utils/logger';
 import { encodeInWorker } from '@/lib/imageWorker';
 import { context2d } from './canvas2d';
 import type { jsPDF as JsPdf } from 'jspdf';
@@ -226,39 +225,22 @@ export async function convertCanvasesToMergedPdf(
   return pdf!.output('blob');
 }
 
-/** Erstellt einen SVG-Wrapper mit eingebettetem Rasterbild (Client-Fallback) */
-export function createSvgWrapper(canvas: HTMLCanvasElement): Blob {
-  const dataURL = canvas.toDataURL('image/png');
-  const svgContent = `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-     width="${canvas.width}" height="${canvas.height}"
-     viewBox="0 0 ${canvas.width} ${canvas.height}">
-  <image width="${canvas.width}" height="${canvas.height}" xlink:href="${dataURL}"/>
-</svg>`;
-  return new Blob([svgContent], { type: 'image/svg+xml' });
-}
-
 /**
- * Konvertiert einen Canvas in SVG. Versucht zuerst die Backend-Vektorisierung,
- * fällt bei Fehler oder leerer Antwort auf den SVG-Wrapper zurück.
+ * Konvertiert einen Canvas in ein SVG aus echten, farbigen Vektorpfaden.
+ * Die Vektorisierung läuft auf dem Server (VTracer). Scheitert sie, wird der
+ * Fehler durchgereicht: Ein SVG mit eingebettetem Pixelbild wäre keine
+ * Vektorgrafik und wird deshalb nicht als Ersatz geliefert.
  */
 export async function convertCanvasToSvg(
   canvas: HTMLCanvasElement,
   filename: string
 ): Promise<Blob> {
-  try {
-    const sourceBlob = await canvasToBlob(canvas, 'image/png', 1);
-    const svgBlob = await ApiClient.convertImage(sourceBlob, 'svg', filename, {});
-    if (svgBlob && svgBlob.size > 0) {
-      return svgBlob;
-    }
-  } catch (error) {
-    logger.warn(
-      'Backend-SVG nicht verfügbar, verwende Client-Fallback:',
-      (error as Error | undefined)?.message
-    );
+  const sourceBlob = await canvasToBlob(canvas, 'image/png', 1);
+  const svgBlob = await ApiClient.convertImage(sourceBlob, 'svg', filename, {});
+  if (svgBlob.size === 0) {
+    throw new Error('Der Server hat ein leeres SVG geliefert.');
   }
-  return createSvgWrapper(canvas);
+  return svgBlob;
 }
 
 /**

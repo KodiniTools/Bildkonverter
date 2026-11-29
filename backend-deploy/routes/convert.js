@@ -79,9 +79,28 @@ function getSupportedOutputs() {
 const OUTPUTS = getSupportedOutputs();
 
 // ---------------------------------------------------------------------------
-// SVG-Konvertierung via potrace (Bitmap-Tracing)
-// Pipeline: Input → Sharp (Graustufen) → ImageMagick (PBM) → potrace → SVG
+// SVG-Konvertierung via VTracer (farbige Vektorisierung, MIT-Lizenz)
+// Pipeline: Input → sharp (Alpha auf deckend/durchsichtig) → VTracer → SVG
+//
+// VTracer läuft über sein offizielles Python-Paket in einer eigenen Umgebung:
+//   python3 -m venv /opt/vtracer && /opt/vtracer/bin/pip install vtracer
+// Anderer Ort: Umgebungsvariable VTRACER_PYTHON auf den Python-Pfad setzen.
 // ---------------------------------------------------------------------------
+
+const VTRACER_PYTHON = process.env.VTRACER_PYTHON || '/opt/vtracer/bin/python';
+
+// Einstellungen an Logos mit Schrift und Kurven geprüft (siehe PR): Kanten
+// folgen dem Original, Kantenglättung erzeugt keine Fransen-Ebenen.
+const VTRACER_SCRIPT = `
+import sys, vtracer
+vtracer.convert_image_to_svg_py(
+    sys.argv[1], sys.argv[2],
+    colormode='color', hierarchical='stacked', mode='spline',
+    filter_speckle=4, color_precision=6, layer_difference=32,
+    corner_threshold=60, length_threshold=4.0, max_iterations=10,
+    splice_threshold=45, path_precision=2,
+)
+`;
 
 /**
  * Führt einen Shell-Befehl aus und gibt stdout/stderr zurück
@@ -90,7 +109,12 @@ function runCommand(cmd, args, options = {}) {
   return new Promise((resolve, reject) => {
     execFile(cmd, args, { timeout: 30000, ...options }, (error, stdout, stderr) => {
       if (error) {
-        reject(new Error(`${cmd} fehlgeschlagen: ${error.message}${stderr ? ' – ' + stderr : ''}`));
+        const failure = new Error(
+          `${cmd} fehlgeschlagen: ${error.message}${stderr ? ' – ' + stderr : ''}`
+        );
+        // true, wenn der Prozess wegen des Zeitlimits beendet wurde
+        failure.timedOut = error.killed === true;
+        reject(failure);
       } else {
         resolve({ stdout, stderr });
       }
@@ -99,69 +123,52 @@ function runCommand(cmd, args, options = {}) {
 }
 
 /**
- * Konvertiert ein Rasterbild zu SVG mittels potrace
+ * Macht halbdurchsichtige Kantenpixel deckend oder ganz durchsichtig.
+ * Sonst legt VTracer für die Kantenglättung eigene, ausgefranste Farbebenen an.
+ * @param {Buffer} inputBuffer
+ * @returns {Promise<Buffer>} PNG
+ */
+async function prepareForTracing(inputBuffer) {
+  const { data, info } = await sharp(inputBuffer)
+    .rotate()
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  for (let i = 3; i < data.length; i += 4) data[i] = data[i] >= 128 ? 255 : 0;
+  return sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } })
+    .png()
+    .toBuffer();
+}
+
+/**
+ * Konvertiert ein Rasterbild in ein farbiges SVG (echte Pfade, kein eingebettetes Bild)
  * @param {Buffer} inputBuffer - Das Eingabebild als Buffer
  * @returns {Promise<Buffer>} - SVG als Buffer
  */
 async function convertToSVG(inputBuffer) {
   const id = randomUUID();
   const tmp = tmpdir();
-  const inputPath = path.join(tmp, `potrace-${id}.png`);
-  const pbmPath = path.join(tmp, `potrace-${id}.pbm`);
-  const svgPath = path.join(tmp, `potrace-${id}.svg`);
+  const inputPath = path.join(tmp, `vtracer-${id}.png`);
+  const svgPath = path.join(tmp, `vtracer-${id}.svg`);
 
   try {
-    // Originalgröße ermitteln für SVG-Dimensionen
-    const metadata = await sharp(inputBuffer).metadata();
-
-    // Eingabebild als PNG speichern (normalisiert durch sharp)
-    const pngBuffer = await sharp(inputBuffer).png().toBuffer();
-    await writeFile(inputPath, pngBuffer);
-
-    // PNG → PBM mit ImageMagick (Graustufen + Schwellenwert)
-    await runCommand('convert', [
-      inputPath,
-      '-colorspace',
-      'Gray',
-      '-normalize',
-      '-threshold',
-      '50%',
-      pbmPath,
-    ]);
-
-    // PBM → SVG mit potrace
-    await runCommand('potrace', [
-      '--svg', // SVG-Ausgabe
-      '--flat', // Keine Gruppierung (sauberer SVG)
-      '-t',
-      '4', // Rauschunterdrückung (turd size)
-      '-a',
-      '1.334', // Ecken-Schwellenwert (corner threshold)
-      '-O',
-      '0.2', // Optimierungstoleranz
-      '-W',
-      `${metadata.width}pt`, // Originalbreite beibehalten
-      '-H',
-      `${metadata.height}pt`, // Originalhöhe beibehalten
-      '-o',
-      svgPath,
-      pbmPath,
-    ]);
-
-    // SVG lesen und zurückgeben
+    await writeFile(inputPath, await prepareForTracing(inputBuffer));
+    await runCommand(VTRACER_PYTHON, ['-c', VTRACER_SCRIPT, inputPath, svgPath], {
+      timeout: 60000,
+    });
     return await readFile(svgPath);
   } finally {
     // Temp-Dateien aufräumen (Fehler ignorieren)
-    await Promise.allSettled([unlink(inputPath), unlink(pbmPath), unlink(svgPath)]);
+    await Promise.allSettled([unlink(inputPath), unlink(svgPath)]);
   }
 }
 
 /**
- * Prüft ob potrace verfügbar ist
+ * Prüft ob VTracer verfügbar ist
  */
-async function checkPotraceAvailable() {
+async function checkVtracerAvailable() {
   try {
-    await runCommand('potrace', ['--version']);
+    await runCommand(VTRACER_PYTHON, ['-c', 'import vtracer']);
     return true;
   } catch {
     return false;
@@ -238,15 +245,15 @@ async function checkDcrawAvailable() {
 }
 
 // Verfügbarkeit beim Start prüfen
-let potraceAvailable = false;
+let vtracerAvailable = false;
 let dcrawAvailable = false;
 
-checkPotraceAvailable().then((available) => {
-  potraceAvailable = available;
+checkVtracerAvailable().then((available) => {
+  vtracerAvailable = available;
   console.log(
     available
-      ? '✅ potrace gefunden – SVG-Vektorisierung aktiviert'
-      : '⚠️ potrace nicht gefunden – SVG-Konvertierung nicht verfügbar (apt install potrace)'
+      ? '✅ VTracer gefunden – farbige SVG-Vektorisierung aktiviert'
+      : `⚠️ VTracer nicht gefunden (${VTRACER_PYTHON}) – SVG-Konvertierung nicht verfügbar`
   );
 });
 
@@ -271,15 +278,13 @@ router.get('/formats', (_req, res) => {
       browser: ['jpeg', 'png', 'webp', 'gif', 'bmp', 'svg'],
       backend: [
         'tiff',
-        'heic',
-        'heif',
         ...(dcrawAvailable
           ? ['cr2', 'cr3', 'nef', 'arw', 'dng', 'raf', 'orf', 'rw2', 'pef', 'x3f']
           : []),
       ],
     },
     features: {
-      svg: potraceAvailable,
+      svg: vtracerAvailable,
       raw: dcrawAvailable,
     },
   });
@@ -293,7 +298,7 @@ router.get('/convert-image/formats', (_req, res) => {
     aliases: c.aliases,
   }));
 
-  if (potraceAvailable) {
+  if (vtracerAvailable) {
     formats.push({ format: 'svg', mime: 'image/svg+xml', aliases: ['svg'] });
   }
 
@@ -320,11 +325,11 @@ router.post('/convert-image', upload.single('image'), async (req, res) => {
     const requestedRaw = String(req.body.format || req.body.to || 'tiff').toLowerCase();
     const base = path.parse(req.file.originalname || 'image').name;
 
-    // SVG-Sonderbehandlung: potrace-basierte Vektorisierung
+    // SVG-Sonderbehandlung: farbige Vektorisierung mit VTracer
     if (requestedRaw === 'svg') {
-      if (!potraceAvailable) {
+      if (!vtracerAvailable) {
         return res.status(501).json({
-          error: 'SVG-Konvertierung nicht verfügbar. potrace ist nicht installiert.',
+          error: 'SVG-Konvertierung nicht verfügbar. VTracer ist auf dem Server nicht installiert.',
         });
       }
 
@@ -335,7 +340,14 @@ router.post('/convert-image', upload.single('image'), async (req, res) => {
         return res.send(svgBuffer);
       } catch (e) {
         console.error('SVG-Konvertierung fehlgeschlagen:', e);
-        return res.status(500).json({ error: 'SVG-Konvertierung fehlgeschlagen: ' + e.message });
+        // Technische Details (Befehlszeile) bleiben im Log, nicht in der Antwort
+        if (e.timedOut) {
+          return res.status(422).json({
+            error:
+              'Das Bild ist für die SVG-Vektorisierung zu groß oder zu detailreich. Bitte verkleinern Sie es oder wählen Sie ein anderes Format.',
+          });
+        }
+        return res.status(500).json({ error: 'SVG-Konvertierung fehlgeschlagen.' });
       }
     }
 
@@ -360,7 +372,7 @@ router.post('/convert-image', upload.single('image'), async (req, res) => {
     const canonical = OUTPUTS.aliasMap.get(requestedRaw);
     if (!canonical) {
       const available = OUTPUTS.supported.map((c) => c.canonical).join(', ');
-      const extra = potraceAvailable ? ', svg' : '';
+      const extra = vtracerAvailable ? ', svg' : '';
       return res.status(400).json({
         error: `Unsupported target format '${requestedRaw}'. Available: ${available}${extra}`,
       });

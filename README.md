@@ -299,6 +299,15 @@ vorgeben.
 
 Für die Verarbeitung von TIFF, RAW, SVG- und TIFF-Export wird eine Backend-API benötigt. Ohne aktive API-Verbindung sind diese Formate nicht verfügbar – alle anderen Funktionen bleiben vollständig nutzbar.
 
+Der SVG-Export zeichnet das Bild auf dem Server mit [VTracer](https://github.com/visioncortex/vtracer) (MIT) in farbige Vektorpfade nach. Einmalige Installation auf dem Server:
+
+```bash
+python3 -m venv /opt/vtracer
+/opt/vtracer/bin/pip install vtracer
+```
+
+Liegt Python woanders, zeigt die Umgebungsvariable `VTRACER_PYTHON` darauf. Ohne VTracer meldet der SVG-Export einen Fehler; ein SVG mit eingebettetem Pixelbild gibt es als Ersatz nicht.
+
 ---
 
 ## Technologie

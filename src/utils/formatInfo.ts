@@ -13,8 +13,6 @@ export interface FormatInfo {
   maxSize: string;
   recommended: string;
   icon: string;
-  /** Clientseitiger Rückfall, wenn das Backend fehlt (SVG) */
-  clientFallback?: boolean;
 }
 
 /**
@@ -132,7 +130,6 @@ export const FORMAT_INFO = {
     mimeType: 'image/svg+xml',
     supportsQuality: false,
     requiresBackend: true,
-    clientFallback: true,
     maxSize: '100MB',
     recommended: 'Logos, Icons, Web Graphics',
     icon: '✏️',
