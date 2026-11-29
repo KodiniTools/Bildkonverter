@@ -160,18 +160,16 @@ const features = [
 // Beliebte Konvertierungs-Paare (Long-Tail SEO), in Anzeige-Reihenfolge;
 // Bezeichnungen kommen aus der zentralen Liste im Router
 const popularPairs = [
-  'heic-zu-jpg',
   'png-zu-webp',
   'jpg-zu-webp',
   'webp-zu-jpg',
   'tiff-zu-jpg',
   'svg-zu-png',
   'jpg-zu-pdf',
-  'png-zu-svg',
   'jpg-zu-png',
   'png-zu-jpg',
-  'gif-zu-webp',
-  'heic-zu-png',
+  'webp-zu-png',
+  'bmp-zu-webp',
 ];
 const popularConversions = popularPairs
   .map((pair) => formatConversions.find((f) => f.pair === pair))

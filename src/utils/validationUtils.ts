@@ -47,8 +47,6 @@ export class ValidationUtils {
       'image/bmp',
       'image/svg+xml',
       'image/tiff',
-      'image/heic',
-      'image/heif',
       // RAW-Formate (MIME-Typen variieren je nach Browser/OS)
       'image/x-canon-cr2',
       'image/x-canon-cr3',
@@ -71,7 +69,7 @@ export class ValidationUtils {
 
     if (!allowedTypes.includes(file.type) && !isRawByExtension) {
       errors.push(
-        `Ungültiger Dateityp: ${file.type}. Erlaubt: JPG, PNG, WEBP, GIF, BMP, SVG, TIFF, HEIC, RAW (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2, PEF)`
+        `Ungültiger Dateityp: ${file.type}. Erlaubt: JPG, PNG, WEBP, GIF, BMP, SVG, TIFF, RAW (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2, PEF)`
       );
     }
 

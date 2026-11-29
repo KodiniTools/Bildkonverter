@@ -43,7 +43,7 @@ Der Editor ist das Herzstück der Anwendung. Bilder können per Datei-Dialog, Dr
 | Format                         | Verarbeitung                                  |
 | ------------------------------ | --------------------------------------------- |
 | JPEG, PNG, WebP, GIF, BMP, SVG | Direkt im Browser                             |
-| TIFF, HEIC, HEIF               | Via Backend-API (serverseitige Konvertierung) |
+| TIFF                           | Via Backend-API (serverseitige Konvertierung) |
 
 ### Filter & Anpassungen
 
@@ -165,7 +165,7 @@ Unter `/batch` können mehrere Bilder gleichzeitig in ein Zielformat konvertiert
 
 ### Eingabe
 
-Bilder per Datei-Dialog oder Drag & Drop hinzufügen (JPEG, PNG, WebP, GIF, BMP, SVG, TIFF, HEIC/HEIF, RAW: CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2, PEF).
+Bilder per Datei-Dialog oder Drag & Drop hinzufügen (JPEG, PNG, WebP, GIF, BMP, SVG, TIFF, RAW: CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2, PEF).
 
 ### Ausgabeformate
 
@@ -216,7 +216,6 @@ Unter `/pdf-zu-bild` werden die Seiten einer PDF mit [pdf.js](https://mozilla.gi
 | BMP                                               | ✅       | ✅       | ✅            |
 | SVG                                               | ✅       | ✅       | ✅            |
 | TIFF                                              | ✅ (API) | ✅ (API) | ✅ (API)      |
-| HEIC / HEIF (nur öffnen)                          | ✅ (API) | ✅ (API) | –             |
 | RAW (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2, PEF) | ✅ (API) | ✅ (API) | –             |
 
 ### Ausgabe
@@ -298,7 +297,7 @@ vorgeben.
 
 ### Backend-API (optional)
 
-Für die Verarbeitung von TIFF, HEIC/HEIF, SVG und TIFF-Export wird eine Backend-API benötigt. Ohne aktive API-Verbindung sind diese Formate nicht verfügbar – alle anderen Funktionen bleiben vollständig nutzbar.
+Für die Verarbeitung von TIFF, RAW, SVG- und TIFF-Export wird eine Backend-API benötigt. Ohne aktive API-Verbindung sind diese Formate nicht verfügbar – alle anderen Funktionen bleiben vollständig nutzbar.
 
 ---
 

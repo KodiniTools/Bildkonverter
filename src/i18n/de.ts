@@ -27,7 +27,7 @@ const de = {
     description:
       'Welches Bildformat passt zu Ihrem Vorhaben? Erhalten Sie eine Empfehlung für Ihr Bild und öffnen Sie es direkt mit den passenden Einstellungen im Editor.',
     privacy:
-      'Die Beratung läuft in Ihrem Browser. HEIC, TIFF und RAW wandelt unser Server in Deutschland für die Vorschau um und löscht sie danach.',
+      'Die Beratung läuft in Ihrem Browser. TIFF und RAW wandelt unser Server in Deutschland für die Vorschau um und löscht sie danach.',
     step1: '1. Ihr Bild',
     choose: 'Bild auswählen',
     selected: 'Ausgewähltes Bild',
@@ -52,7 +52,7 @@ const de = {
     converter: 'Nur schnell umwandeln',
     reset: 'Zurücksetzen',
     readError:
-      'Diese Datei konnte nicht gelesen werden. Bitte wählen Sie ein JPG, PNG, WebP, HEIC oder TIFF.',
+      'Diese Datei konnte nicht gelesen werden. Bitte wählen Sie ein JPG, PNG, WebP oder TIFF.',
     homeLink: 'Kostenloser Formatberater',
   },
   pdf: {
@@ -158,7 +158,7 @@ const de = {
       internet: {
         title: 'Sonderformate brauchen Internet',
         description:
-          'TIFF, GIF, HEIC und AVIF werden wie in der Web-Version SSL-verschlüsselt auf unserem Server in Deutschland umgewandelt und sofort gelöscht.',
+          'TIFF, GIF und AVIF werden wie in der Web-Version SSL-verschlüsselt auf unserem Server in Deutschland umgewandelt und sofort gelöscht.',
       },
       webview: {
         title: 'Microsoft Edge WebView2',
@@ -215,7 +215,7 @@ const de = {
     batchLink: 'mehrere Bilder konvertieren',
     conversions: {
       title: 'Beliebte Konvertierungen',
-      subtitle: 'Wählen Sie Ihr gewünschtes Format – schnell, kostenlos und direkt im Browser',
+      subtitle: 'Wählen Sie Ihr gewünschtes Format – schnell und kostenlos',
     },
     moreTools: {
       title: 'Weitere Bild-Tools von KodiniTools',
@@ -251,12 +251,12 @@ const de = {
       formats: {
         question: 'Welche Bildformate werden unterstützt?',
         answer:
-          'Speichern können Sie als PNG, JPG, WebP, AVIF, TIFF, GIF, PDF und SVG. Öffnen lassen sich zusätzlich BMP, iPhone-Fotos (HEIC/HEIF) und Kamera-RAW (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2, PEF); diese werden auf unserem Server gelesen. HEIC ist kein Speicherformat, dafür gibt es das ebenso sparsame AVIF. PDF-Seiten wandeln Sie unter „PDF zu Bild“ in JPG, PNG oder WebP um; das geschieht in Ihrem Browser.',
+          'Speichern können Sie als PNG, JPG, WebP, AVIF, TIFF, GIF, PDF und SVG. Öffnen lassen sich zusätzlich BMP, TIFF und Kamera-RAW (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2, PEF); TIFF und RAW liest unser Server. iPhone-Fotos im HEIC-Format kann der Bildkonverter nicht lesen. Stellen Sie am iPhone unter Einstellungen > Kamera > Formate „Maximale Kompatibilität“ ein, dann speichert es JPG. PDF-Seiten wandeln Sie unter „PDF zu Bild“ in JPG, PNG oder WebP um; das geschieht in Ihrem Browser.',
       },
       privacy: {
         question: 'Sind meine Bilder sicher und privat?',
         answer:
-          'Ja, absolut. Der Schutz Ihrer Daten hat für uns höchste Priorität. Um transparent zu sein, hängt der genaue Prozess vom gewählten Dateiformat ab:\n\nFür die meisten Formate: Wenn Sie gängige Formate wie JPG, PNG, WEBP und PDF konvertieren, findet die gesamte Verarbeitung zu 100% lokal in Ihrem Webbrowser statt. Ihre Bilder verlassen Ihr Gerät zu keinem Zeitpunkt. Dies ist die schnellste und privateste Methode, die wir für die Mehrheit unserer Formate anbieten.\n\nFür Spezialformate: Für komplexe Formate wie TIFF, GIF, HEIC, AVIF (Speichern) und Kamera-RAW (CR2, NEF, ARW, DNG u. a.) ist eine serverseitige Verarbeitung auf unseren Servern nötig, da Browser diese Umwandlung (noch) nicht lokal durchführen können.\n\nUnser Datenschutz-Versprechen für diese Server-Verarbeitung:\n1. Sicherer Upload: Ihre Datei wird SSL-verschlüsselt auf unseren Server übertragen.\n2. Standort Deutschland: Unser Server steht in Deutschland und arbeitet streng nach DSGVO-Richtlinien.\n3. Keine Speicherung: Ihre Datei wird ausschließlich für den automatisierten Konvertierungsprozess genutzt und unmittelbar (spätestens innerhalb von 15 Minuten) nach der erfolgreichen Konvertierung dauerhaft gelöscht.\n4. Keine Einsicht: Weder das Original noch die konvertierte Datei wird von uns gespeichert, analysiert oder eingesehen.',
+          'Ja, absolut. Der Schutz Ihrer Daten hat für uns höchste Priorität. Um transparent zu sein, hängt der genaue Prozess vom gewählten Dateiformat ab:\n\nFür die meisten Formate: Wenn Sie gängige Formate wie JPG, PNG, WEBP und PDF konvertieren, findet die gesamte Verarbeitung zu 100% lokal in Ihrem Webbrowser statt. Ihre Bilder verlassen Ihr Gerät zu keinem Zeitpunkt. Dies ist die schnellste und privateste Methode, die wir für die Mehrheit unserer Formate anbieten.\n\nFür Spezialformate: Für komplexe Formate wie TIFF, GIF, AVIF (Speichern) und Kamera-RAW (CR2, NEF, ARW, DNG u. a.) ist eine serverseitige Verarbeitung auf unseren Servern nötig, da Browser diese Umwandlung (noch) nicht lokal durchführen können.\n\nUnser Datenschutz-Versprechen für diese Server-Verarbeitung:\n1. Sicherer Upload: Ihre Datei wird SSL-verschlüsselt auf unseren Server übertragen.\n2. Standort Deutschland: Unser Server steht in Deutschland und arbeitet streng nach DSGVO-Richtlinien.\n3. Keine Speicherung: Ihre Datei wird ausschließlich für den automatisierten Konvertierungsprozess genutzt und unmittelbar (spätestens innerhalb von 15 Minuten) nach der erfolgreichen Konvertierung dauerhaft gelöscht.\n4. Keine Einsicht: Weder das Original noch die konvertierte Datei wird von uns gespeichert, analysiert oder eingesehen.',
       },
       filters: {
         question: 'Welche Filter und Anpassungen kann ich vornehmen?',
@@ -291,190 +291,156 @@ const de = {
     },
     benefits: {
       fast: {
-        title: 'Blitzschnell',
-        description: 'Konvertierung in Sekunden, direkt in Ihrem Browser.',
+        title: 'Schnell',
+        description:
+          'Die Umwandlung startet sofort nach der Auswahl und dauert meist nur Sekunden.',
       },
       privacy: {
-        title: 'DSGVO-konform',
-        description: 'Ihre Bilder werden lokal verarbeitet. Kein Upload nötig.',
+        title: 'Bleibt auf Ihrem Gerät',
+        description: 'Diese Umwandlung läuft in Ihrem Browser. Ihr Bild wird nicht hochgeladen.',
+      },
+      privacyServer: {
+        title: 'Server in Deutschland',
+        description:
+          'TIFF kann der Browser nicht lesen. Die Datei wird SSL-verschlüsselt an unseren Server in Deutschland gesendet, dort umgewandelt und nicht gespeichert.',
       },
       quality: {
-        title: 'Beste Qualität',
-        description: 'Wählen Sie die Qualitätsstufe – von maximaler Kompression bis verlustfrei.',
+        title: 'Feste, hohe Qualität',
+        description:
+          'JPG wird mit 92 % und WebP mit 85 % Qualität gespeichert, PNG verlustfrei. Mehr Einstellungen bietet der Editor.',
       },
     },
     howTo: {
       title: 'So funktioniert es',
       step1: {
-        title: 'Bild hochladen',
-        description: 'Ziehen Sie Ihr Bild in den Editor oder klicken Sie auf den Upload-Button.',
+        title: 'Bild auswählen',
+        description: 'Ziehen Sie Ihr Bild in das Feld oder klicken Sie darauf.',
       },
       step2: {
-        title: 'Format wählen',
-        description: 'Wählen Sie das gewünschte Zielformat und die Qualitätsstufe.',
+        title: 'Automatisch umwandeln',
+        description:
+          'Das Zielformat steht fest. Die Umwandlung startet sofort, danach sehen Sie Vorher und Nachher mit Dateigröße.',
       },
       step3: {
         title: 'Herunterladen',
-        description: 'Klicken Sie auf Download und Ihr konvertiertes Bild wird sofort gespeichert.',
+        description: 'Klicken Sie auf Herunterladen und speichern Sie die Datei.',
       },
     },
     otherFormats: {
       title: 'Weitere Konvertierungen',
     },
     formats: {
-      heic: {
-        info: 'Apple-Format für iPhone-Fotos. Hohe Qualität bei geringer Dateigröße, aber eingeschränkte Kompatibilität.',
-      },
       jpg: {
-        info: 'Das universellste Bildformat. Ideal für Fotos und Web-Inhalte mit einstellbarer Kompression.',
+        info: 'Das am weitesten verbreitete Bildformat. Gut für Fotos, komprimiert mit Verlust und kennt keine Transparenz.',
       },
       png: {
-        info: 'Verlustfreies Format mit Transparenz-Unterstützung. Perfekt für Grafiken, Logos und Screenshots.',
+        info: 'Verlustfreies Format mit Transparenz. Gut für Grafiken, Logos und Screenshots, bei Fotos groß.',
       },
       webp: {
-        info: 'Modernes Google-Format. Bis zu 30% kleiner als JPG/PNG bei gleicher Qualität – ideal für Web-Performance.',
+        info: 'Modernes Format. Fotos werden meist deutlich kleiner als in JPG oder PNG, Transparenz ist möglich.',
       },
       tiff: {
-        info: 'Professionelles Druckformat. Verlustfrei mit hoher Farbtiefe – Standard in der Druckindustrie.',
-      },
-      gif: {
-        info: 'Unterstützt Animationen und einfache Grafiken mit bis zu 256 Farben.',
+        info: 'Format für Druck und Archiv. Meist verlustfrei und deshalb groß.',
       },
       bmp: {
-        info: 'Unkomprimiertes Windows-Bitmap-Format. Hohe Qualität, aber große Dateigröße.',
+        info: 'Unkomprimiertes Windows-Format mit sehr großen Dateien.',
       },
       svg: {
-        info: 'Vektorbasiertes Format. Unendlich skalierbar ohne Qualitätsverlust – ideal für Logos und Icons.',
+        info: 'Vektorformat. Lässt sich ohne Qualitätsverlust skalieren, gut für Logos und Icons.',
       },
       pdf: {
-        info: 'Universelles Dokumentenformat. Ideal für den Druck, Archivierung und den Austausch von Bildern als Dokument.',
+        info: 'Dokumentenformat, das überall gleich angezeigt wird. Gut für Druck und Versand.',
       },
     },
-    'heic-zu-jpg': {
-      title: 'HEIC in JPG umwandeln – Schnell & Kostenlos',
-      description:
-        'iPhone-Fotos im HEIC-Format einfach und kostenlos in JPG konvertieren. Direkt im Browser, ohne Upload auf externe Server.',
-      cta: 'HEIC jetzt in JPG konvertieren',
-      whyTitle: 'Warum HEIC in JPG umwandeln?',
-      advantage:
-        'JPG ist das universellste Bildformat und wird von allen Geräten, Browsern und Programmen unterstützt. HEIC-Dateien von iPhones sind oft nicht direkt kompatibel – die Konvertierung zu JPG löst dieses Problem sofort.',
-    },
     'png-zu-webp': {
-      title: 'PNG in WebP umwandeln – Für schnellere Websites',
+      title: 'PNG in WebP umwandeln',
       description:
-        'PNG-Dateien kostenlos in das moderne WebP-Format konvertieren. Bis zu 30% kleinere Dateien bei gleicher Qualität – perfekt für Web-Performance und SEO.',
+        'PNG-Dateien kostenlos in WebP umwandeln. Transparenz bleibt erhalten, Fotos und große Grafiken werden meist deutlich kleiner.',
       cta: 'PNG jetzt in WebP konvertieren',
       whyTitle: 'Warum PNG zu WebP konvertieren?',
       advantage:
-        'WebP bietet deutlich kleinere Dateigrößen als PNG bei vergleichbarer Qualität und unterstützt ebenfalls Transparenz. Google empfiehlt WebP für schnellere Ladezeiten, was direkt das PageSpeed-Ranking verbessert.',
+        'WebP speichert mit 85 % Qualität und behält die Transparenz. Fotos im PNG-Format schrumpfen dabei stark. Sehr kleine Grafiken mit wenigen Farben können als WebP auch etwas größer werden; die Dateigröße sehen Sie vor dem Herunterladen.',
     },
     'jpg-zu-webp': {
-      title: 'JPG in WebP umwandeln – Web-Optimierung',
+      title: 'JPG in WebP umwandeln',
       description:
-        'JPG-Bilder kostenlos in WebP konvertieren. Modernste Kompression für schnellere Ladezeiten und besseres Google PageSpeed Ranking.',
+        'JPG-Bilder kostenlos in WebP umwandeln. Die Datei wird meist kleiner, gut für schnellere Websites.',
       cta: 'JPG jetzt in WebP konvertieren',
       whyTitle: 'Warum JPG zu WebP konvertieren?',
       advantage:
-        'WebP komprimiert Bilder effizienter als JPG und wird von allen modernen Browsern unterstützt. Durch den Wechsel zu WebP verbessern Sie die Ladezeit Ihrer Website – ein wichtiger Ranking-Faktor bei Google.',
+        'WebP komprimiert Fotos wirksamer als JPG und wird von allen aktuellen Browsern angezeigt. Das Bild wird mit 85 % Qualität neu gespeichert; die Dateigröße sehen Sie vor dem Herunterladen.',
     },
     'webp-zu-png': {
-      title: 'WebP in PNG umwandeln – Für maximale Kompatibilität',
+      title: 'WebP in PNG umwandeln',
       description:
-        'WebP-Dateien kostenlos in PNG konvertieren. Verlustfreie Qualität mit universeller Kompatibilität.',
+        'WebP-Dateien kostenlos in PNG umwandeln. Transparenz bleibt erhalten, die Datei wird größer.',
       cta: 'WebP jetzt in PNG konvertieren',
       whyTitle: 'Warum WebP zu PNG konvertieren?',
       advantage:
-        'PNG bietet maximale Kompatibilität mit allen Bildbearbeitungsprogrammen und älteren Systemen. Wenn Sie ein WebP-Bild für den Druck oder in Programmen verwenden möchten, die WebP nicht unterstützen, ist PNG die beste Wahl.',
+        'PNG öffnet jedes Bildprogramm, auch ältere. Das Bild wird ohne weiteren Qualitätsverlust gespeichert und Transparenz bleibt erhalten. Dafür ist die PNG-Datei deutlich größer als das WebP.',
     },
     'jpg-zu-png': {
-      title: 'JPG in PNG umwandeln – Für Transparenz und Qualität',
+      title: 'JPG in PNG umwandeln',
       description:
-        'JPG-Bilder kostenlos und verlustfrei in PNG konvertieren. Ideal wenn Sie Transparenz benötigen oder Qualitätsverluste vermeiden möchten.',
+        'JPG-Bilder kostenlos in PNG umwandeln. Das Bild wird ohne weiteren Qualitätsverlust gespeichert, die Datei wird größer.',
       cta: 'JPG jetzt in PNG konvertieren',
       whyTitle: 'Warum JPG zu PNG konvertieren?',
       advantage:
-        'PNG unterstützt Transparenz und verlustfreie Kompression. Ideal wenn Sie Bilder weiterbearbeiten, Hintergründe entfernen oder Grafiken mit scharfen Kanten erstellen möchten.',
+        'PNG speichert verlustfrei. Das lohnt sich, wenn Sie ein Bild mehrfach bearbeiten und nicht bei jedem Speichern Qualität verlieren möchten. Die Umwandlung macht das Bild nicht schärfer und erzeugt keine Transparenz, und die Datei wird meist mehrfach so groß.',
     },
     'png-zu-jpg': {
-      title: 'PNG in JPG umwandeln – Dateigröße reduzieren',
+      title: 'PNG in JPG umwandeln',
       description:
-        'PNG-Dateien kostenlos in JPG konvertieren. Reduzieren Sie die Dateigröße deutlich – ideal für den E-Mail-Versand und Social Media.',
+        'PNG-Dateien kostenlos in JPG umwandeln. Fotos werden deutlich kleiner, transparente Bereiche werden weiß.',
       cta: 'PNG jetzt in JPG konvertieren',
       whyTitle: 'Warum PNG zu JPG konvertieren?',
       advantage:
-        'JPG-Dateien sind deutlich kleiner als PNGs. Wenn Sie keine Transparenz benötigen, sparen Sie mit JPG erheblich Speicherplatz – ideal für Fotos, E-Mail-Anhänge und Social-Media-Posts.',
+        'Fotos im PNG-Format werden als JPG meist deutlich kleiner, gut für E-Mail und Social Media. JPG kennt keine Transparenz: Durchsichtige Bereiche werden weiß. Grafiken mit wenigen Farben können als JPG größer werden.',
     },
     'tiff-zu-jpg': {
-      title: 'TIFF in JPG umwandeln – Für Web und E-Mail',
+      title: 'TIFF in JPG umwandeln',
       description:
-        'Große TIFF-Dateien kostenlos in kompakte JPG-Bilder konvertieren. Perfekt für den Web-Upload und E-Mail-Versand.',
+        'Große TIFF-Dateien kostenlos in kompakte JPG-Bilder umwandeln. Die Datei wird dafür an unseren Server in Deutschland gesendet.',
       cta: 'TIFF jetzt in JPG konvertieren',
       whyTitle: 'Warum TIFF zu JPG konvertieren?',
       advantage:
-        'TIFF-Dateien sind für den Druck optimiert und oft sehr groß. JPG reduziert die Dateigröße massiv und ermöglicht das einfache Teilen per Web, E-Mail oder Social Media.',
+        'TIFF-Dateien sind für Druck und Archiv gedacht und oft sehr groß. Als JPG lassen sie sich leicht versenden und überall anzeigen. Browser können TIFF nicht lesen, deshalb liest unser Server in Deutschland die Datei; sie wird dort nicht gespeichert.',
     },
     'bmp-zu-webp': {
-      title: 'BMP in WebP umwandeln – Massive Kompression',
+      title: 'BMP in WebP umwandeln',
       description:
-        'Unkomprimierte BMP-Dateien in das moderne WebP-Format konvertieren. Drastische Größenreduktion bei hervorragender Qualität.',
+        'Unkomprimierte BMP-Dateien kostenlos in WebP umwandeln. Die Datei wird um ein Vielfaches kleiner.',
       cta: 'BMP jetzt in WebP konvertieren',
       whyTitle: 'Warum BMP zu WebP konvertieren?',
       advantage:
-        'BMP-Dateien sind unkomprimiert und extrem groß. WebP bietet modernste Kompression und reduziert die Dateigröße um bis zu 95% – ideal um alte BMP-Bestände webfähig zu machen.',
-    },
-    'gif-zu-webp': {
-      title: 'GIF in WebP umwandeln – Kleiner und schärfer',
-      description:
-        'GIF-Dateien kostenlos in WebP konvertieren. Kleinere Dateigröße mit besserer Farbtiefe als GIF.',
-      cta: 'GIF jetzt in WebP konvertieren',
-      whyTitle: 'Warum GIF zu WebP konvertieren?',
-      advantage:
-        'WebP unterstützt mehr als 256 Farben (im Gegensatz zu GIF) und bietet bessere Kompression. Ihre Bilder sehen schärfer aus und laden schneller – ein Gewinn für jede Website.',
-    },
-    'heic-zu-png': {
-      title: 'HEIC in PNG umwandeln – Verlustfrei konvertieren',
-      description:
-        'iPhone HEIC-Fotos kostenlos in das verlustfreie PNG-Format konvertieren. Maximale Qualität mit Transparenz-Unterstützung.',
-      cta: 'HEIC jetzt in PNG konvertieren',
-      whyTitle: 'Warum HEIC zu PNG konvertieren?',
-      advantage:
-        'PNG bietet verlustfreie Qualität und Transparenz. Ideal wenn Sie iPhone-Fotos weiterbearbeiten oder in der höchsten Qualität archivieren möchten.',
+        'BMP-Dateien sind unkomprimiert und sehr groß. WebP speichert dasselbe Bild mit 85 % Qualität in einem Bruchteil der Größe; die genaue Dateigröße sehen Sie vor dem Herunterladen.',
     },
     'webp-zu-jpg': {
-      title: 'WebP in JPG umwandeln – Universelle Kompatibilität',
+      title: 'WebP in JPG umwandeln',
       description:
-        'WebP-Bilder kostenlos in das universelle JPG-Format konvertieren. Für maximale Kompatibilität mit allen Geräten.',
+        'WebP-Bilder kostenlos in JPG umwandeln, damit sie in jedem Programm geöffnet werden können. Transparente Bereiche werden weiß.',
       cta: 'WebP jetzt in JPG konvertieren',
       whyTitle: 'Warum WebP zu JPG konvertieren?',
       advantage:
-        'JPG wird von jedem Gerät und Programm unterstützt. Wenn Sie WebP-Bilder in älteren Programmen, per E-Mail oder für den Druck verwenden möchten, ist JPG die sicherste Wahl.',
+        'JPG öffnet jedes Gerät und jedes Programm, auch ältere. Das Bild wird mit 92 % Qualität neu gespeichert. JPG kennt keine Transparenz: Durchsichtige Bereiche werden weiß.',
     },
     'svg-zu-png': {
-      title: 'SVG in PNG umwandeln – Vektor zu Pixel',
+      title: 'SVG in PNG umwandeln',
       description:
-        'SVG-Vektorgrafiken kostenlos in PNG-Pixelbilder konvertieren. Ideal für Social Media, Präsentationen und Druck.',
+        'SVG-Vektorgrafiken kostenlos in PNG-Pixelbilder umwandeln. Die Größe entspricht der im SVG angegebenen, Transparenz bleibt erhalten.',
       cta: 'SVG jetzt in PNG konvertieren',
       whyTitle: 'Warum SVG zu PNG konvertieren?',
       advantage:
-        'SVG ist ein Vektorformat, das nicht überall angezeigt werden kann. PNG ist universell kompatibel und ideal wenn Sie eine SVG-Grafik in fester Größe für Social Media, Präsentationen oder den Druck benötigen.',
+        'Nicht jedes Programm zeigt SVG an. PNG funktioniert überall, etwa in Präsentationen und auf Social Media. Das PNG erhält die Pixelgröße, die im SVG steht. Für eine andere Größe öffnen Sie die Grafik im Editor.',
     },
     'jpg-zu-pdf': {
-      title: 'JPG in PDF umwandeln – Bilder als Dokument',
+      title: 'JPG in PDF umwandeln',
       description:
-        'JPG-Bilder kostenlos in PDF-Dokumente konvertieren. Perfekt für den Druck, Bewerbungen, Archivierung und den professionellen Versand.',
+        'Ein JPG-Bild kostenlos in ein PDF umwandeln: eine A4-Seite mit dem Bild, im Hoch- oder Querformat.',
       cta: 'JPG jetzt in PDF konvertieren',
       whyTitle: 'Warum JPG zu PDF konvertieren?',
       advantage:
-        'PDF ist das universelle Dokumentenformat und wird auf jedem Gerät identisch angezeigt. Ideal um Fotos professionell zu versenden, zu drucken oder zu archivieren – mit garantierter Darstellung auf allen Plattformen.',
-    },
-    'png-zu-svg': {
-      title: 'PNG in SVG umwandeln – Bild in Vektorformat',
-      description:
-        'PNG-Bilder kostenlos in das SVG-Format konvertieren. Erzeugt eine SVG-Datei mit eingebettetem Rasterbild – kompatibel mit allen Vektorgrafik-Programmen.',
-      cta: 'PNG jetzt in SVG konvertieren',
-      whyTitle: 'Warum PNG zu SVG konvertieren?',
-      advantage:
-        'SVG ist das Standardformat für Webgrafiken und wird von allen modernen Browsern und Designprogrammen unterstützt. Durch die Konvertierung erhalten Sie eine SVG-Datei, die Sie in Illustrator, Figma oder als Webgrafik einsetzen können.',
+        'PDF wird auf jedem Gerät gleich angezeigt und lässt sich gut drucken und versenden. Sie erhalten eine A4-Seite, auf der das Bild mit 10 mm Rand eingepasst ist. Mehrere Bilder in einem PDF erstellen Sie in der Stapelverarbeitung.',
     },
   },
   editor: {
@@ -606,7 +572,7 @@ const de = {
         title: 'Kein Bild geladen',
         description: 'Lade ein Bild hoch um zu beginnen',
         button: 'Bild hochladen',
-        uploadDesc: 'JPG, PNG, WebP, HEIC, RAW & mehr',
+        uploadDesc: 'JPG, PNG, WebP, TIFF, RAW & mehr',
         dragDropTitle: 'Drag & Drop',
         dragDropDesc: 'Bild direkt hineinziehen',
         clipboardTitle: 'Aus Zwischenablage',
@@ -1111,7 +1077,7 @@ const de = {
       },
       formats: {
         title: 'Unterstützte Formate',
-        description: 'PNG, JPEG, WEBP, TIFF, HEIC, RAW, GIF und PDF',
+        description: 'PNG, JPEG, WEBP, TIFF, RAW, GIF und PDF',
       },
       quality: {
         title: 'Hohe Qualität',
@@ -1699,7 +1665,7 @@ const de = {
     upload: {
       title: 'Bilder hochladen',
       description: 'Ziehen Sie Ihre Bilder hierher oder klicken Sie zum Auswählen',
-      hint: 'JPG, PNG, WebP, GIF, BMP, TIFF, HEIC, RAW (CR2, NEF, ARW, DNG …) und mehr',
+      hint: 'JPG, PNG, WebP, GIF, BMP, TIFF, RAW (CR2, NEF, ARW, DNG …) und mehr',
     },
     settings: {
       title: 'Konvertierungs-Einstellungen',

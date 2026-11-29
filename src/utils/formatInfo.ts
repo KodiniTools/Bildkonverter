@@ -101,7 +101,8 @@ export const FORMAT_INFO = {
   },
   // HEIF/HEIC ist bewusst kein Ausgabeformat: Der Server kann kein HEVC
   // (Patente), er lieferte AV1-Daten mit der Endung .heif. Dafür gibt es AVIF.
-  // HEIC/HEIF öffnen bleibt möglich (fileUtils.BACKEND_PREVIEW_EXTENSIONS).
+  // Auch öffnen lässt sich HEIC nicht: sharp auf dem Server hat keinen HEVC-Decoder
+  // (live geprüft 2026-11-29, Fehler 500). Deshalb nirgends als Eingabe angeboten.
   gif: {
     name: 'GIF',
     description: 'Single-frame GIF',

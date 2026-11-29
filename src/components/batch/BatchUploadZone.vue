@@ -11,7 +11,7 @@
       ref="fileInput"
       type="file"
       multiple
-      accept="image/*,.avif,.tiff,.tif,.heic,.heif,.cr2,.cr3,.nef,.arw,.dng,.raf,.orf,.rw2,.pef,.x3f"
+      accept="image/*,.avif,.tiff,.tif,.cr2,.cr3,.nef,.arw,.dng,.raf,.orf,.rw2,.pef,.x3f"
       style="display: none"
       @change="onSelect"
     />

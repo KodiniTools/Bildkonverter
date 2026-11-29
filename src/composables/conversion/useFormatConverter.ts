@@ -97,7 +97,7 @@ export function useFormatConverter({ conversion, t }: FormatConverterOptions) {
       let previewUrl: string;
 
       if (needsBackendPreview(file)) {
-        // Browser can't display TIFF/HEIC natively – convert to PNG via backend
+        // Browser can't display TIFF natively – convert to PNG via backend
         const pngBlob = await ApiClient.convertImage(file, 'png', file.name, {});
         previewUrl = URL.createObjectURL(pngBlob);
       } else {

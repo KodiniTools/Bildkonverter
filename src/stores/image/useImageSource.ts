@@ -67,7 +67,7 @@ export function useImageSource(ctx: ImageStoreContext) {
         throw new Error(validation.errors.join(', '));
       }
 
-      // Browser-inkompatible Formate (TIFF, HEIC, RAW) via Backend zu PNG konvertieren
+      // Browser-inkompatible Formate (TIFF, RAW) via Backend zu PNG konvertieren
       let url: string;
       if (needsBackendPreview(file)) {
         const pngBlob = await ApiClient.convertImage(file, 'png', file.name, {});

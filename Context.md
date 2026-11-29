@@ -152,7 +152,7 @@ src/
 | `/:pathMatch(.*)* `   | NotFoundView         | not-found         |
 
 **Unterstützte Format-Paare (`:pair`):**  
-`heic-zu-jpg`, `png-zu-webp`, `jpg-zu-webp`, `webp-zu-png`, `jpg-zu-png`, `png-zu-jpg`, `tiff-zu-jpg`, `bmp-zu-webp`, `gif-zu-webp`, `heic-zu-png`, `webp-zu-jpg`, `svg-zu-png`, `jpg-zu-pdf`, `png-zu-svg`
+`png-zu-webp`, `jpg-zu-webp`, `webp-zu-png`, `jpg-zu-png`, `png-zu-jpg`, `tiff-zu-jpg`, `bmp-zu-webp`, `webp-zu-jpg`, `svg-zu-png`, `jpg-zu-pdf`
 
 **Navigation Guards:**
 
@@ -190,7 +190,7 @@ registrierten Historie gespiegelt: `canUndo`, `canRedo`, `historyIndex`, `histor
 
 **Actions:**
 
-- `initCanvas()`, `loadImageFromFile()` – TIFF/HEIC/RAW werden an die Backend-API delegiert
+- `initCanvas()`, `loadImageFromFile()` – TIFF/RAW werden an die Backend-API delegiert
 - `draw()` – schnelle Zwischenansicht (Bild oder Ebenen plus Texte) nach Store-Aktionen
 - Text: `addText()`, `updateText()`, `deleteText()`
 - Ebenen: `addImageLayer()`, `addImageLayersFromGallery()`, `updateImageLayer()`, `deleteImageLayer()`, `selectImageLayer()`, `duplicateImageLayer()`, `moveImageLayerOrder()`, `clearImageLayers()`
@@ -283,18 +283,18 @@ Import/Export und die `localStorage`-Persistenz liegen vollständig in der Kompo
 
 **Endpunkte:**
 
-| Methode | Pfad             | Beschreibung                             |
-| ------- | ---------------- | ---------------------------------------- |
-| `POST`  | `/convert-image` | Bildkonvertierung (TIFF, HEIC, RAW, SVG) |
-| `GET`   | `/formats`       | Unterstützte Formate abrufen             |
-| `POST`  | `/upload`        | Bild hochladen                           |
+| Methode | Pfad             | Beschreibung                       |
+| ------- | ---------------- | ---------------------------------- |
+| `POST`  | `/convert-image` | Bildkonvertierung (TIFF, RAW, SVG) |
+| `GET`   | `/formats`       | Unterstützte Formate abrufen       |
+| `POST`  | `/upload`        | Bild hochladen                     |
 
 **Schlüsselmethoden:**
 
 - `ApiClient.convertImage(blob, format, filename, options)` – FormData-Upload mit Quality-Option
 - `ApiClient.checkBackendAvailability()` – Health-Check mit 5s Timeout
 
-**Wann wird das Backend benötigt?** TIFF-, HEIC/HEIF- und RAW-Eingabe (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2, PEF) sowie TIFF- und SVG-Export erfordern eine aktive Backend-Verbindung. Alle anderen Formate laufen vollständig im Browser.
+**Wann wird das Backend benötigt?** TIFF- und RAW-Eingabe (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2, PEF) sowie TIFF- und SVG-Export erfordern eine aktive Backend-Verbindung. Alle anderen Formate laufen vollständig im Browser.
 
 ---
 
@@ -372,7 +372,7 @@ SSI-Header-Elemente mit `data-lang-de` / `data-lang-en` werden automatisch über
 ```js
 ValidationUtils.validateImageFile(file);
 // Max. 50 MB, Min. 1 KB
-// Erlaubte MIME-Typen: JPEG, PNG, WebP, GIF, BMP, SVG, TIFF, HEIC/HEIF, RAW
+// Erlaubte MIME-Typen: JPEG, PNG, WebP, GIF, BMP, SVG, TIFF, RAW
 // Endungen aus fileUtils (IMAGE_EXTENSIONS)
 ```
 

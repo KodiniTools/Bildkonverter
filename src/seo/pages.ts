@@ -34,7 +34,7 @@ export interface PageSeo extends SeoTexts {
   noIndex?: boolean;
 }
 
-/** Konvertierungs-Paar einer Landingpage (z. B. heic-zu-jpg) */
+/** Konvertierungs-Paar einer Landingpage (z. B. png-zu-webp) */
 export interface FormatConversion {
   pair: string;
   from: string;
@@ -44,9 +44,12 @@ export interface FormatConversion {
 /**
  * Unterstützte Konvertierungs-Kombinationen für format-spezifische Landingpages.
  * Jeder Eintrag erzeugt eine eigene Route unter /konvertieren/:pair.
+ *
+ * Nur Paare, die das Widget wirklich einlöst (mit echten Dateien geprüft).
+ * Bewusst nicht dabei: HEIC (der Server hat keinen HEVC-Decoder), GIF → WebP
+ * (Animation ginge verloren) und PNG → SVG (potrace liefert nur Schwarz).
  */
 export const formatConversions: readonly FormatConversion[] = [
-  { pair: 'heic-zu-jpg', from: 'HEIC', to: 'JPG' },
   { pair: 'png-zu-webp', from: 'PNG', to: 'WebP' },
   { pair: 'jpg-zu-webp', from: 'JPG', to: 'WebP' },
   { pair: 'webp-zu-png', from: 'WebP', to: 'PNG' },
@@ -54,27 +57,33 @@ export const formatConversions: readonly FormatConversion[] = [
   { pair: 'png-zu-jpg', from: 'PNG', to: 'JPG' },
   { pair: 'tiff-zu-jpg', from: 'TIFF', to: 'JPG' },
   { pair: 'bmp-zu-webp', from: 'BMP', to: 'WebP' },
-  { pair: 'gif-zu-webp', from: 'GIF', to: 'WebP' },
-  { pair: 'heic-zu-png', from: 'HEIC', to: 'PNG' },
   { pair: 'webp-zu-jpg', from: 'WebP', to: 'JPG' },
   { pair: 'svg-zu-png', from: 'SVG', to: 'PNG' },
   { pair: 'jpg-zu-pdf', from: 'JPG', to: 'PDF' },
-  { pair: 'png-zu-svg', from: 'PNG', to: 'SVG' },
 ];
+
+/**
+ * true, wenn die Quelldatei für die Umwandlung an den Server geht, weil der
+ * Browser sie nicht lesen kann (derzeit nur TIFF). Steuert die Datenschutz-
+ * Texte der Landingpage; muss zu fileUtils.BACKEND_PREVIEW_EXTENSIONS passen.
+ */
+export function conversionUsesServer({ from }: Pick<FormatConversion, 'from'>): boolean {
+  return from.toUpperCase() === 'TIFF';
+}
 
 /** SEO-Texte der statischen Routen, Schlüssel = Routenname. */
 export const routeSeo = {
   home: {
     title: 'Bilder konvertieren online',
     description:
-      'Bilder konvertieren online und kostenlos: JPG zu WebP, WebP in JPG, HEIC in JPG, PNG in JPG. Bildformat ändern, komprimieren und zuschneiden direkt im Browser.',
+      'Bilder konvertieren online und kostenlos: JPG zu WebP, WebP in JPG, PNG in JPG, JPG in PDF. Bildformat ändern, komprimieren und zuschneiden direkt im Browser.',
     keywords:
-      'Bilder konvertieren online, Bildkonverter, JPG zu WebP, WebP in JPG, HEIC in JPG, PNG in JPG, Bildformat ändern, Batch Bildkonverter, Bilder komprimieren',
+      'Bilder konvertieren online, Bildkonverter, JPG zu WebP, WebP in JPG, PNG in JPG, JPG in PDF, Bildformat ändern, Batch Bildkonverter, Bilder komprimieren',
     path: '/',
     en: {
       title: 'Convert Images Online',
       description:
-        'Free image converter online: JPG to WebP, WebP to JPG, HEIC to JPG, PNG to JPG. Change image format, compress and crop images right in your browser.',
+        'Free image converter online: JPG to WebP, WebP to JPG, PNG to JPG, JPG to PDF. Change image format, compress and crop images right in your browser.',
     },
   },
   editor: {
@@ -200,14 +209,19 @@ export const routeSeo = {
 
 /** SEO-Daten einer Format-Landingpage (/konvertieren/:pair). */
 export function formatConversionSeo({ pair, from, to }: FormatConversion): PageSeo {
+  const server = conversionUsesServer({ from });
   return {
     title: `${from} in ${to} umwandeln`,
-    description: `${from} Dateien kostenlos in ${to} konvertieren. Schnelle Umwandlung direkt im Browser, ohne Upload. Perfekt für Web-Optimierung und Kompatibilität.`,
+    description: server
+      ? `${from}-Dateien kostenlos in ${to} umwandeln. Die Datei wird dafür SSL-verschlüsselt an unseren Server in Deutschland gesendet und dort nicht gespeichert.`
+      : `${from}-Dateien kostenlos in ${to} umwandeln. Die Umwandlung läuft in Ihrem Browser, das Bild wird nicht hochgeladen.`,
     keywords: `${from} zu ${to}, ${from} in ${to} umwandeln, ${from} konvertieren, ${pair} Konverter, Bildformat ändern`,
     path: `/konvertieren/${pair}`,
     en: {
       title: `Convert ${from} to ${to}`,
-      description: `Convert ${from} files to ${to} for free. Fast conversion right in your browser, no upload. Perfect for web optimization and compatibility.`,
+      description: server
+        ? `Convert ${from} files to ${to} for free. The file is sent SSL-encrypted to our server in Germany and is not stored there.`
+        : `Convert ${from} files to ${to} for free. The conversion runs in your browser; the image is not uploaded.`,
     },
   };
 }

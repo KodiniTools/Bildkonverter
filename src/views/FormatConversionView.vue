@@ -6,7 +6,7 @@
     </section>
 
     <ConversionWidget :pair="pair" :conversion="conversionData" />
-    <ConversionBenefits />
+    <ConversionBenefits :uses-server="usesServer" />
     <ConversionFormatDetails :pair="pair" :conversion="conversionData" />
     <ConversionSteps />
     <ConversionOtherLinks :conversions="otherConversions" />
@@ -16,6 +16,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { formatConversions } from '@/router';
+import { conversionUsesServer } from '@/seo/pages';
 import ConversionWidget from '@/components/conversion/ConversionWidget.vue';
 import ConversionBenefits from '@/components/conversion/ConversionBenefits.vue';
 import ConversionFormatDetails from '@/components/conversion/ConversionFormatDetails.vue';
@@ -32,6 +33,8 @@ const conversions: readonly ConversionPair[] = formatConversions;
 const conversionData = computed<ConversionPair>(() => {
   return conversions.find((f) => f.pair === props.pair) || { from: '', to: '' };
 });
+
+const usesServer = computed(() => conversionUsesServer(conversionData.value));
 
 const otherConversions = computed(() => {
   return conversions.filter((f) => f.pair !== props.pair).slice(0, 6);

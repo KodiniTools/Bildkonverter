@@ -97,11 +97,13 @@ let pdfjsPromise: Promise<PdfJs> | null = null;
 /** Lädt pdf.js samt Worker einmalig nach. */
 function loadPdfJs(): Promise<PdfJs> {
   pdfjsPromise ??= (async () => {
-    // ?worker: Vite bündelt den Worker als .js-Datei. Eine .mjs-Datei würden
-    // manche Webserver mit falschem MIME-Typ ausliefern, dann startet er nicht.
+    // ?worker&inline: Der Worker steckt im Bundle statt in einer eigenen Datei.
+    // Die Seite läuft mit COEP require-corp (für „Hintergrund entfernen“); eine
+    // Worker-Datei aus /assets/ trägt diesen Header nicht und würde vom Browser
+    // blockiert (ERR_BLOCKED_BY_RESPONSE). Wie image.worker und backgroundRemoval.
     const [pdfjs, worker] = await Promise.all([
       import('pdfjs-dist/legacy/build/pdf.mjs'),
-      import('pdfjs-dist/legacy/build/pdf.worker.min.mjs?worker'),
+      import('pdfjs-dist/legacy/build/pdf.worker.min.mjs?worker&inline'),
     ]);
     pdfjs.GlobalWorkerOptions.workerPort = new worker.default();
     return pdfjs as PdfJs;
