@@ -1,6 +1,9 @@
 import type { EditorPreset } from './editorPreset';
 
-/** Übergabe vom Formatberater an den Editor (nur im Speicher, überlebt kein Neuladen). */
+/**
+ * Übergabe an den Editor (nur im Speicher, überlebt kein Neuladen).
+ * Quellen: Formatberater und „PDF zu Bild“ (einzelne Seite).
+ */
 export interface AdvisorHandoff {
   file: File;
   preset: EditorPreset;

@@ -94,6 +94,7 @@ const routes = [
   { path: '/gallery', label: 'nav.gallery' },
   { path: '/guide', label: 'nav.guide' },
   { path: '/formatberater', label: 'nav.formatAdvisor' },
+  { path: '/pdf-zu-bild', label: 'nav.pdfToImage' },
   { path: '/faq', label: 'nav.faq' },
   { path: '/about', label: 'nav.about' },
   {

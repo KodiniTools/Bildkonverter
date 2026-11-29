@@ -19,6 +19,7 @@ const de = {
     blog: 'Blog',
     download: 'Download',
     formatAdvisor: 'Formatberater',
+    pdfToImage: 'PDF zu Bild',
   },
   advisor: {
     free: 'Kostenlos',
@@ -53,6 +54,68 @@ const de = {
     readError:
       'Diese Datei konnte nicht gelesen werden. Bitte wählen Sie ein JPG, PNG, WebP, HEIC oder TIFF.',
     homeLink: 'Kostenloser Formatberater',
+  },
+  pdf: {
+    free: 'Kostenlos',
+    title: 'PDF in Bilder umwandeln',
+    description:
+      'Wandeln Sie die Seiten einer PDF in JPG, PNG oder WebP um. Wählen Sie Seiten und Auflösung und speichern Sie ein einzelnes Bild oder alle zusammen als ZIP.',
+    privacy: 'Die PDF wird in Ihrem Browser gelesen und umgewandelt. Sie wird nicht hochgeladen.',
+    choose: 'PDF auswählen',
+    drop: 'PDF auswählen oder hierher ziehen',
+    loading: 'PDF wird geöffnet …',
+    other: 'Andere PDF wählen',
+    pageCount: '{count} Seite | {count} Seiten',
+    format: 'Bildformat',
+    formats: { jpg: 'JPG', png: 'PNG', webp: 'WebP' },
+    formatHint: {
+      jpg: 'Kleine Dateien, gut für Seiten mit Fotos. Die Auflösung wird in die Datei geschrieben.',
+      png: 'Verlustfrei und am schärfsten für Text und Grafiken, dafür größere Dateien. Die Auflösung wird in die Datei geschrieben.',
+      webp: 'Sehr kleine Dateien für das Web. WebP speichert keine Auflösungsangabe.',
+    },
+    resolution: 'Auflösung',
+    dpi: {
+      72: '72 DPI (Bildschirm, klein)',
+      96: '96 DPI (Bildschirm)',
+      150: '150 DPI (gut lesbar)',
+      300: '300 DPI (Druck)',
+      600: '600 DPI (sehr fein, große Dateien)',
+    },
+    reduced:
+      'Mindestens eine gewählte Seite ist für diese Auflösung zu groß und wird mit weniger DPI umgewandelt. Die angezeigten Pixelmaße sind die tatsächlichen.',
+    selected: '{count} von {total} Seiten ausgewählt',
+    selectAll: 'Alle auswählen',
+    selectNone: 'Keine auswählen',
+    page: 'Seite {page}',
+    pageWord: 'seite',
+    pagesWord: 'seiten',
+    pageAlt: 'Vorschau von Seite {page}',
+    pageSelect: 'Seite {page} auswählen',
+    edit: 'Im Editor öffnen',
+    downloadOne: 'Seite als {format} speichern',
+    downloadZip: '{count} Seiten als {format} speichern (ZIP)',
+    exporting: 'Seite {done} von {total} wird umgewandelt …',
+    zipHint: 'Sie erhalten eine ZIP-Datei mit einem Bild pro Seite.',
+    done: '{count} Seite gespeichert | {count} Seiten gespeichert',
+    passwordLabel: 'Diese PDF ist mit einem Passwort geschützt. Bitte geben Sie es ein.',
+    passwordOpen: 'Öffnen',
+    errorNotPdf: 'Das ist keine PDF-Datei. Bitte wählen Sie eine Datei mit der Endung .pdf.',
+    errorInvalid: 'Diese PDF konnte nicht gelesen werden. Die Datei ist beschädigt oder keine PDF.',
+    errorWrongPassword: 'Das Passwort stimmt nicht. Bitte versuchen Sie es noch einmal.',
+    errorExport:
+      'Die Seite konnte nicht umgewandelt werden. Versuchen Sie eine geringere Auflösung oder ein anderes Format.',
+    factsTitle: 'So funktioniert es',
+    facts: {
+      local: 'Die Umwandlung läuft auf Ihrem Gerät. Die PDF wird nicht an einen Server gesendet.',
+      pages:
+        'Jede Seite wird ein eigenes Bild. Mehrere Seiten erhalten Sie zusammen als ZIP-Datei.',
+      resolution:
+        'Sie wählen die Auflösung von 72 bis 600 DPI. Text und Vektorgrafiken werden in dieser Auflösung neu gezeichnet und bleiben scharf.',
+      editor:
+        'Einzelne Seiten können Sie im Editor zuschneiden, beschriften und in weiteren Formaten wie AVIF oder TIFF speichern.',
+      password: 'Passwortgeschützte PDFs lassen sich mit dem Passwort öffnen.',
+    },
+    homeLink: 'PDF in Bilder umwandeln',
   },
   download: {
     eyebrow: 'Windows-App',
@@ -188,7 +251,7 @@ const de = {
       formats: {
         question: 'Welche Bildformate werden unterstützt?',
         answer:
-          'Speichern können Sie als PNG, JPG, WebP, AVIF, TIFF, GIF, PDF und SVG. Öffnen lassen sich zusätzlich BMP, iPhone-Fotos (HEIC/HEIF) und Kamera-RAW (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2, PEF); diese werden auf unserem Server gelesen. HEIC ist kein Speicherformat, dafür gibt es das ebenso sparsame AVIF.',
+          'Speichern können Sie als PNG, JPG, WebP, AVIF, TIFF, GIF, PDF und SVG. Öffnen lassen sich zusätzlich BMP, iPhone-Fotos (HEIC/HEIF) und Kamera-RAW (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2, PEF); diese werden auf unserem Server gelesen. HEIC ist kein Speicherformat, dafür gibt es das ebenso sparsame AVIF. PDF-Seiten wandeln Sie unter „PDF zu Bild“ in JPG, PNG oder WebP um; das geschieht in Ihrem Browser.',
       },
       privacy: {
         question: 'Sind meine Bilder sicher und privat?',

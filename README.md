@@ -27,6 +27,7 @@ Eine leistungsstarke, moderne Bildbearbeitungs-Anwendung für den Browser. Bearb
 | Collage-Modus        | Mehrere Bilder als Ebenen kombinieren                            |
 | Stapelverarbeitung   | Mehrere Bilder gleichzeitig konvertieren                         |
 | Format-Konvertierung | Dedizierte Seiten für Format-Paare (z.B. JPG → WebP)             |
+| PDF zu Bild          | PDF-Seiten als JPG, PNG oder WebP speichern (im Browser, pdf.js) |
 | Datenschutz          | Alle Bilder bleiben lokal – kein Cloud-Upload                    |
 | Mehrsprachig         | Deutsch und Englisch                                             |
 | Dark/Light Mode      | Systemabhängig oder manuell wählbar                              |
@@ -195,6 +196,10 @@ Bilder werden sequenziell verarbeitet und einzeln oder als ZIP-Archiv herunterge
 ## Format-Konvertierung
 
 Unter `/konvertieren/:format-paar` (z.B. `/konvertieren/jpg-to-webp`) gibt es dedizierte Seiten für häufige Format-Konvertierungen. Diese Seiten sind SEO-optimiert und bieten eine vereinfachte Benutzeroberfläche für ein spezifisches Konvertierungspaar.
+
+### PDF zu Bild
+
+Unter `/pdf-zu-bild` werden die Seiten einer PDF mit [pdf.js](https://mozilla.github.io/pdf.js/) (Apache-2.0) im Browser gerendert, die Datei wird nicht hochgeladen. Wählbar sind Seiten, Format (JPG, PNG, WebP) und Auflösung (72–600 DPI); mehrere Seiten kommen als ZIP, eine einzelne Seite lässt sich im Editor öffnen. Schriften, Zeichentabellen und Decoder von pdf.js kopiert der Build nach `dist/pdfjs/` (`build-plugins/pdfjsAssets.ts`).
 
 ---
 
