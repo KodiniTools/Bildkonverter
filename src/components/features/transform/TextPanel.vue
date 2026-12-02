@@ -78,6 +78,22 @@
       />
     </div>
 
+    <!-- Buchstabenabstand (Bildpixel zwischen den Zeichen; negativ = enger) -->
+    <div class="control-group">
+      <SliderField
+        :model-value="letterSpacing"
+        :min="LETTER_SPACING_MIN"
+        :max="LETTER_SPACING_MAX"
+        unit="px"
+        :default-value="0"
+        :label="$t('textPanel.letterSpacing', 'Buchstabenabstand')"
+        icon="fas fa-text-width"
+        input-id="text-letter-spacing"
+        @update:model-value="emit('update:text-letter-spacing', $event)"
+        @commit="emit('save-text-history')"
+      />
+    </div>
+
     <!-- Schriftart -->
     <div class="control-group">
       <!-- sichtbare Beschriftung mit Icon; den Namen trägt das versteckte UiSelect-Label -->
@@ -231,7 +247,7 @@
 </template>
 
 <script setup lang="ts">
-import { toRef } from 'vue';
+import { computed, toRef } from 'vue';
 import AppIcon from '@/components/ui/AppIcon.vue';
 import ColorField from '@/components/ui/ColorField.vue';
 import HistoryActions from '@/components/ui/HistoryActions.vue';
@@ -242,6 +258,7 @@ import TextStrokeControl from './TextStrokeControl.vue';
 import TextShadowControl from './TextShadowControl.vue';
 import { availableFonts } from '@/assets/fonts/fontList';
 import { fontOptions } from '@/utils/fontOptions';
+import { getLetterSpacing, LETTER_SPACING_MAX, LETTER_SPACING_MIN } from '@/utils/textRender';
 import { useTextPosition } from '@/composables/text/useTextPosition';
 import type { EditorText } from '@/composables/text/types';
 
@@ -271,6 +288,7 @@ const props = withDefaults(
 const emit = defineEmits<{
   'update:text-content': [value: string];
   'update:text-font-size': [value: number];
+  'update:text-letter-spacing': [value: number];
   'update:text-font-family': [value: string];
   'update:text-color': [value: string];
   'update:text-rotation': [value: number];
@@ -293,6 +311,9 @@ const emit = defineEmits<{
   'delete-text': [];
   'deselect-text': [];
 }>();
+
+// Alte Texte ohne Wert zeigen 0 (normale Laufweite)
+const letterSpacing = computed(() => getLetterSpacing(props.selectedText ?? {}));
 
 const { posX, posY, rangeX, rangeY, startPos } = useTextPosition({
   selectedText: toRef(props, 'selectedText'),

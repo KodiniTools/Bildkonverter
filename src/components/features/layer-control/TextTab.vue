@@ -74,6 +74,17 @@
           @update:model-value="updateTextProperty('fontSize', $event)"
         />
 
+        <FilterSlider
+          :model-value="getLetterSpacing(selectedText)"
+          :label="$t('layerPanel.text.letterSpacing')"
+          :min="LETTER_SPACING_MIN"
+          :max="LETTER_SPACING_MAX"
+          :default-value="0"
+          unit="px"
+          center-zero
+          @update:model-value="updateTextProperty('letterSpacing', $event)"
+        />
+
         <div class="control-group">
           <UiSelect
             :label="$t('layerPanel.text.fontFamily')"
@@ -238,6 +249,7 @@ import AppIcon from '@/components/ui/AppIcon.vue';
 import ColorField from '@/components/ui/ColorField.vue';
 import UiSelect from '@/components/ui/UiSelect.vue';
 import { fontOptions } from '@/utils/fontOptions';
+import { getLetterSpacing, LETTER_SPACING_MAX, LETTER_SPACING_MIN } from '@/utils/textRender';
 
 const {
   imageStore,

@@ -25,6 +25,16 @@ describe('scaleTextsToCanvas', () => {
     });
   });
 
+  it('skaliert den Buchstabenabstand mit; ohne Wert bleibt er weg', () => {
+    const texts: { x: number; y: number; fontSize: number; letterSpacing?: number }[] = [
+      { x: 0, y: 0, fontSize: 40, letterSpacing: 10 },
+      { x: 0, y: 0, fontSize: 40 },
+    ];
+    scaleTextsToCanvas(texts, from, { width: 400, height: 300 });
+    expect(texts[0]!.letterSpacing).toBe(5);
+    expect('letterSpacing' in texts[1]!).toBe(false);
+  });
+
   it('vergrößert Texte bei größerem Bild proportional', () => {
     const texts = [{ x: 100, y: 50, fontSize: 32 }];
     scaleTextsToCanvas(texts, from, { width: 1600, height: 1200 });

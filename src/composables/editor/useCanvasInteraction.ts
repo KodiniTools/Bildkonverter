@@ -9,7 +9,7 @@
  *
  * Abhängigkeiten: siehe CanvasInteractionDeps.
  */
-import { buildTextFontString } from '@/utils/textRender';
+import { buildTextFontString, measureTextWidth } from '@/utils/textRender';
 import { findCornerAt, offsetForLocalPoint } from '@/utils/warpImage';
 import { DISTORT_HANDLE_SIZE, type DistortGeometry } from '@/composables/useCanvasRenderer';
 import type { Ref } from 'vue';
@@ -241,20 +241,19 @@ export function useCanvasInteraction({
     for (let i = imageStore.texts.length - 1; i >= 0; i--) {
       const text = imageStore.texts[i];
       const fontSize = text.fontSize || text.size || 32;
-      const content = text.content || text.txt || '';
 
       ctx.font = buildTextFontString(text);
       // Number(): dieselbe Umwandlung wie zuvor beim Rechnen mit x/y
       const tx = Number(text.x);
       const ty = Number(text.y);
-      const metrics = ctx.measureText(content);
+      const textWidth = measureTextWidth(ctx, text);
 
       // Hit-Box: text.y ist Top-Koordinate (wegen textBaseline = 'top' in renderImage)
       // Etwas größere Hit-Box für bessere Bedienbarkeit
       const padding = 8;
       if (
         x >= tx - padding &&
-        x <= tx + metrics.width + padding &&
+        x <= tx + textWidth + padding &&
         y >= ty - padding &&
         y <= ty + fontSize + padding
       ) {

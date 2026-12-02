@@ -9,7 +9,7 @@ interface Size {
  * Skaliert Text-Ebenen proportional auf eine neue Canvas-Größe, damit sie
  * beim Ersetzen des Bildes an derselben relativen Stelle und in derselben
  * relativen Größe bleiben. Positionen werden je Achse skaliert, Größen
- * (Schrift, Umrandung, Schatten) mit dem kleineren Faktor, damit der Text
+ * (Schrift, Buchstabenabstand, Umrandung, Schatten) mit dem kleineren Faktor, damit der Text
  * bei geändertem Seitenverhältnis nicht über das Bild hinauswächst.
  *
  * Mutiert die übergebenen Text-Objekte (reaktive Store-Einträge).
@@ -44,6 +44,7 @@ export function scaleTextsToCanvas(
       if (text.size !== undefined) text.size = scaled;
     }
     if (text.strokeWidth) text.strokeWidth = Math.round(text.strokeWidth * s * 10) / 10;
+    if (text.letterSpacing) text.letterSpacing = Math.round(text.letterSpacing * s * 10) / 10;
     if (text.shadowBlur) text.shadowBlur = Math.round(text.shadowBlur * s * 10) / 10;
     if (text.shadowOffsetX) text.shadowOffsetX = Math.round(text.shadowOffsetX * s);
     if (text.shadowOffsetY) text.shadowOffsetY = Math.round(text.shadowOffsetY * s);
