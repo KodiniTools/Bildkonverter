@@ -785,6 +785,9 @@ const en: LocaleMessages = {
     undo: 'Undo',
     redo: 'Redo',
   },
+  transformPanel: {
+    tabs: { label: 'Settings', image: 'Image', text: 'Text', shapes: 'Shapes' },
+  },
   textPanel: {
     title: 'Edit Text',
     content: 'Text',
