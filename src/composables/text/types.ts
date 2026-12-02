@@ -21,4 +21,6 @@ export interface EditorText {
   skewX?: number;
   skewY?: number;
   opacity?: number;
+  /** Buchstabenabstand in Bildpixeln (fehlt bei alten Texten = 0) */
+  letterSpacing?: number;
 }

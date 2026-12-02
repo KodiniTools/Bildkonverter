@@ -339,6 +339,7 @@
           @commit-transform="handleCommitTransform"
           @update:text-content="handleTextContentUpdate"
           @update:text-font-size="handleTextFontSizeUpdate"
+          @update:text-letter-spacing="handleTextLetterSpacingUpdate"
           @update:text-font-family="handleTextFontFamilyUpdate"
           @update:text-color="handleTextColorUpdate"
           @update:text-rotation="handleTextRotationUpdate"
@@ -1268,6 +1269,7 @@ const {
   handleTextBoldUpdate,
   handleTextItalicUpdate,
   handleTextSkewXUpdate,
+  handleTextLetterSpacingUpdate,
   handleTextSkewYUpdate,
   handleTextStrokeWidthUpdate,
   handleTextStrokeColorUpdate,

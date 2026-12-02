@@ -17,6 +17,7 @@
       :canvas-height="canvasHeight"
       @update:text-content="$emit('update:text-content', $event)"
       @update:text-font-size="$emit('update:text-font-size', $event)"
+      @update:text-letter-spacing="$emit('update:text-letter-spacing', $event)"
       @update:text-font-family="$emit('update:text-font-family', $event)"
       @update:text-color="$emit('update:text-color', $event)"
       @update:text-rotation="$emit('update:text-rotation', $event)"
@@ -184,6 +185,7 @@ defineEmits([
   'commit-transform',
   'update:text-content',
   'update:text-font-size',
+  'update:text-letter-spacing',
   'update:text-font-family',
   'update:text-color',
   'update:text-rotation',

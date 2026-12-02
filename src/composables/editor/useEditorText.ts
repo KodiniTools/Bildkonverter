@@ -51,6 +51,7 @@ export function useEditorText({
       italic: false,
       skewX: 0,
       skewY: 0,
+      letterSpacing: 0,
       strokeWidth: 0,
       strokeColor: '#000000',
       shadowBlur: 0,
@@ -82,6 +83,8 @@ export function useEditorText({
   const handleTextBoldUpdate = (bold: boolean) => updateSelectedText({ bold });
   const handleTextItalicUpdate = (italic: boolean) => updateSelectedText({ italic });
   const handleTextSkewXUpdate = (skewX: number) => updateSelectedText({ skewX });
+  const handleTextLetterSpacingUpdate = (letterSpacing: number) =>
+    updateSelectedText({ letterSpacing });
   const handleTextSkewYUpdate = (skewY: number) => updateSelectedText({ skewY });
   const handleTextStrokeWidthUpdate = (strokeWidth: number) => updateSelectedText({ strokeWidth });
   const handleTextStrokeColorUpdate = (strokeColor: string) => updateSelectedText({ strokeColor });
@@ -152,6 +155,7 @@ export function useEditorText({
     handleTextBoldUpdate,
     handleTextItalicUpdate,
     handleTextSkewXUpdate,
+    handleTextLetterSpacingUpdate,
     handleTextSkewYUpdate,
     handleTextStrokeWidthUpdate,
     handleTextStrokeColorUpdate,

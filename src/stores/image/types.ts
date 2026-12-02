@@ -23,6 +23,8 @@ export interface StoreText {
   shadowOffsetX?: number;
   shadowOffsetY?: number;
   shadowColor?: string;
+  /** Buchstabenabstand in Bildpixeln (fehlt bei alten Texten = 0) */
+  letterSpacing?: number;
   [key: string]: unknown;
 }
 

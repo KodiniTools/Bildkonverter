@@ -1,4 +1,5 @@
 import { currentThemeColorsV2 } from '@/design-system/tokens-v2';
+import { applyLetterSpacing, drawTextRun, measureTextWidth } from '@/utils/textRender';
 /**
  * textUtils - Text Utility Funktionen
  *
@@ -28,6 +29,7 @@ export interface CanvasText {
   shadowColor?: string;
   opacity?: number;
   rotation?: number;
+  letterSpacing?: number;
 }
 
 export interface TextHandle {
@@ -52,15 +54,16 @@ export function measureText(
   ctx: CanvasRenderingContext2D,
   text: string,
   fontSize: number | undefined,
-  fontFamily = 'Roboto, sans-serif'
+  fontFamily = 'Roboto, sans-serif',
+  letterSpacing = 0
 ): { width: number; height: number } {
   ctx.save();
   ctx.font = `${fontSize}px ${fontFamily}`;
   ctx.textBaseline = 'top';
   ctx.textAlign = 'left';
 
-  const metrics = ctx.measureText(text);
-  const width = metrics.width;
+  // Sichtbare Breite inkl. Buchstabenabstand (wie im Editor-Renderer)
+  const width = measureTextWidth(ctx, { content: text, letterSpacing });
   const height = Number(fontSize); // Approximation
 
   ctx.restore();
@@ -79,7 +82,8 @@ export function getTextHandles(
     ctx,
     textContent(text),
     text.fontSize || text.size,
-    text.fontFamily
+    text.fontFamily,
+    text.letterSpacing
   );
   const x = textX(text);
   const y = textY(text);
@@ -132,6 +136,7 @@ export function drawText(ctx: CanvasRenderingContext2D, text: CanvasText): void 
   ctx.textBaseline = 'top';
   ctx.textAlign = text.align || 'left';
   ctx.globalAlpha = (text.opacity || 100) / 100;
+  applyLetterSpacing(ctx, text);
 
   // Position und Rotation
   const x = textX(text);
@@ -154,11 +159,11 @@ export function drawText(ctx: CanvasRenderingContext2D, text: CanvasText): void 
   if (text.stroke) {
     ctx.strokeStyle = text.strokeColor || '#000000';
     ctx.lineWidth = text.strokeWidth || 2;
-    ctx.strokeText(textContent(text), x, y);
+    drawTextRun(ctx, 'stroke', { ...text, content: textContent(text) }, x, y);
   }
 
   // Text
-  ctx.fillText(textContent(text), x, y);
+  drawTextRun(ctx, 'fill', { ...text, content: textContent(text) }, x, y);
 
   ctx.restore();
 }
@@ -177,7 +182,8 @@ export function drawTextSelection(
     ctx,
     textContent(text),
     text.fontSize || text.size,
-    text.fontFamily
+    text.fontFamily,
+    text.letterSpacing
   );
 
   // Overlay-Farben aus den Design-Tokens des aktiven Themes

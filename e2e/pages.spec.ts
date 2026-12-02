@@ -22,10 +22,7 @@ const PAGES: ReadonlyArray<{ path: string; heading: Record<Locale, string> | nul
   },
   {
     path: './konvertieren/png-zu-webp',
-    heading: {
-      de: 'PNG in WebP umwandeln – Für schnellere Websites',
-      en: 'Convert PNG to WebP – For Faster Websites',
-    },
+    heading: { de: 'PNG in WebP umwandeln', en: 'Convert PNG to WebP' },
   },
   { path: './gibt-es-nicht', heading: { de: '404', en: '404' } },
 ];

@@ -4,7 +4,13 @@
  */
 
 import type { Ref } from 'vue';
-import { buildTextFontString, applyTextTransform } from '@/utils/textRender';
+import {
+  buildTextFontString,
+  applyTextTransform,
+  applyLetterSpacing,
+  measureTextWidth,
+  drawTextRun,
+} from '@/utils/textRender';
 import { getAdjustedImage } from '@/utils/imageAdjustments';
 import { logger } from '@/utils/logger';
 import { drawShape, getShapeHandles, SHAPE_CORNERS } from '@/utils/shapes';
@@ -252,7 +258,7 @@ export function useCanvasRenderer({
 
     ctx.save();
     ctx.font = buildTextFontString(text);
-    const metrics = ctx.measureText(text.content || text.txt || '');
+    const textWidth = measureTextWidth(ctx, text);
     ctx.strokeStyle = currentThemeColorsV2().accent;
     ctx.lineWidth = 2;
     ctx.setLineDash([5, 5]);
@@ -260,7 +266,7 @@ export function useCanvasRenderer({
     ctx.strokeRect(
       Number(text.x) - 4,
       Number(text.y) - 4,
-      metrics.width + 8,
+      textWidth + 8,
       (text.fontSize || text.size || 32) + 8
     );
     ctx.setLineDash([]);
@@ -400,6 +406,7 @@ export function useCanvasRenderer({
     ctx.font = buildTextFontString(text);
     ctx.fillStyle = text.color || '#000000';
     ctx.textBaseline = 'top';
+    applyLetterSpacing(ctx, text);
 
     // Rotation + Neigung um den Textmittelpunkt
     applyTextTransform(ctx, text);
@@ -412,7 +419,6 @@ export function useCanvasRenderer({
       ctx.shadowOffsetY = text.shadowOffsetY || 2;
     }
 
-    const content = text.content || text.txt || '';
     const x = text.x || 0;
     const y = text.y || 0;
 
@@ -421,20 +427,20 @@ export function useCanvasRenderer({
       ctx.strokeStyle = text.strokeColor || '#000000';
       ctx.lineWidth = text.strokeWidth;
       ctx.lineJoin = 'round';
-      ctx.strokeText(content, x, y);
+      drawTextRun(ctx, 'stroke', text, x, y);
     }
 
-    ctx.fillText(content, x, y);
+    drawTextRun(ctx, 'fill', text, x, y);
 
     if (inlineSelection && text.id === selectedTextId.value) {
       ctx.shadowColor = 'transparent';
       ctx.shadowBlur = 0;
-      const metrics = ctx.measureText(content);
+      const textWidth = measureTextWidth(ctx, text);
       const fontSize = text.fontSize || text.size || 32;
       ctx.strokeStyle = currentThemeColorsV2().accent;
       ctx.lineWidth = 2;
       ctx.setLineDash([5, 5]);
-      ctx.strokeRect(x - 4, y - 4, metrics.width + 8, fontSize + 8);
+      ctx.strokeRect(x - 4, y - 4, textWidth + 8, fontSize + 8);
       ctx.setLineDash([]);
     }
 
