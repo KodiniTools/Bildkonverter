@@ -356,6 +356,9 @@
           @update:text-shadow-color="handleTextShadowColorUpdate"
           @update:text-position-x="handleTextPositionXUpdate"
           @update:text-position-y="handleTextPositionYUpdate"
+          @update:text-props="handleTextPropsUpdate"
+          @align-text-on-canvas="handleAlignTextOnCanvas"
+          @duplicate-text="handleDuplicateText"
           @save-text-history="saveHistory"
           @undo-text="undo"
           @redo-text="redo"
@@ -1270,6 +1273,9 @@ const {
   handleTextItalicUpdate,
   handleTextSkewXUpdate,
   handleTextLetterSpacingUpdate,
+  handleTextPropsUpdate,
+  handleAlignTextOnCanvas,
+  handleDuplicateText,
   handleTextSkewYUpdate,
   handleTextStrokeWidthUpdate,
   handleTextStrokeColorUpdate,

@@ -37,6 +37,31 @@
         <span>{{ $t('textPanel.italic', 'Kursiv') }}</span>
       </button>
     </div>
+    <div class="style-toggle-row style-toggle-row--second">
+      <button
+        type="button"
+        class="style-toggle"
+        :class="{ active: !!selectedText.underline }"
+        :aria-pressed="!!selectedText.underline"
+        :title="$t('textPanel.underline', 'Unterstrichen')"
+        @click="toggleProp('underline')"
+      >
+        <AppIcon name="underline" />
+        <span>{{ $t('textPanel.underline', 'Unterstrichen') }}</span>
+      </button>
+      <button
+        type="button"
+        class="style-toggle"
+        :class="{ active: !!selectedText.uppercase }"
+        :aria-pressed="!!selectedText.uppercase"
+        :title="$t('textPanel.uppercase', 'Großbuchstaben')"
+        :aria-label="$t('textPanel.uppercase', 'Großbuchstaben')"
+        @click="toggleProp('uppercase')"
+      >
+        <AppIcon name="case-upper" />
+        <span>{{ $t('textPanel.uppercaseShort', 'GROSS') }}</span>
+      </button>
+    </div>
   </div>
 </template>
 
@@ -53,6 +78,7 @@ const props = defineProps<{
 const emit = defineEmits<{
   'update:text-bold': [value: boolean];
   'update:text-italic': [value: boolean];
+  'update:text-props': [value: Partial<EditorText>];
   'save-text-history': [];
 }>();
 
@@ -63,6 +89,11 @@ const { fontIsBold, fontIsItalic, isBoldActive, isItalicActive } = useTextFontSt
 function toggleBold() {
   if (fontIsBold.value) return;
   emit('update:text-bold', !props.selectedText?.bold);
+  emit('save-text-history');
+}
+
+function toggleProp(key: 'underline' | 'uppercase') {
+  emit('update:text-props', { [key]: !props.selectedText?.[key] });
   emit('save-text-history');
 }
 
@@ -85,6 +116,16 @@ function toggleItalic() {
   border: var(--ds-border-width) solid var(--ds-border);
   border-radius: var(--ds-radius-md);
   background: var(--ds-surface-0);
+
+  &--second {
+    margin-top: var(--ds-space-2);
+
+    // längere Beschriftungen („Unterstrichen“): engerer Innenabstand
+    .style-toggle {
+      gap: var(--ds-space-1);
+      padding: 0 var(--ds-space-1);
+    }
+  }
 }
 
 .style-toggle {

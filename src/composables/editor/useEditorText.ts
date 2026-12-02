@@ -9,6 +9,9 @@ import type { Ref } from 'vue';
 import type { useImageStore } from '@/stores/imageStore';
 import type { StoreText } from '@/stores/image/types';
 import type { EditorImage } from './types';
+import type { EditorText, TextCanvasAnchor } from '@/composables/text/types';
+import { measureTextBlock } from '@/utils/textRender';
+import { context2d } from '@/utils/canvas2d';
 
 export interface EditorTextDeps {
   /** Aktuell geladenes Bild */
@@ -115,6 +118,49 @@ export function useEditorText({
     renderImage();
   }
 
+  /** Mehrere Eigenschaften des selektierten Textes setzen (Panel: update:text-props) */
+  const handleTextPropsUpdate = (updates: Partial<EditorText>) =>
+    updateSelectedText(updates as Partial<StoreText>);
+
+  /**
+   * Richtet den selektierten Text am Bild aus. Je Aufruf ändert sich nur eine
+   * Achse; an den Rändern liegt die Hintergrundbox (falls aktiv) bündig an.
+   */
+  function handleAlignTextOnCanvas(anchor: TextCanvasAnchor) {
+    const cv = canvas.value;
+    const text = imageStore.texts.find((t) => t.id === selectedTextId.value);
+    if (!cv || !text) return;
+    const block = measureTextBlock(context2d(cv), text);
+    const pad = text.bgEnabled ? Math.max(0, Number(text.bgPadding) || 0) : 0;
+    const positions: Record<TextCanvasAnchor, Partial<StoreText>> = {
+      left: { x: pad },
+      center: { x: Math.round((cv.width - block.width) / 2) },
+      right: { x: Math.round(cv.width - block.width - pad) },
+      top: { y: pad },
+      middle: { y: Math.round((cv.height - block.height) / 2) },
+      bottom: { y: Math.round(cv.height - block.height - pad) },
+    };
+    updateSelectedText(positions[anchor]);
+    saveHistory();
+  }
+
+  /** Kopiert den selektierten Text mit allen Einstellungen, leicht versetzt */
+  function handleDuplicateText() {
+    const text = imageStore.texts.find((t) => t.id === selectedTextId.value);
+    if (!text) return;
+    const offset = Math.max(10, Math.round((Number(text.fontSize || text.size) || 32) / 2));
+    const copy: StoreText = {
+      ...(JSON.parse(JSON.stringify(text)) as StoreText),
+      id: Date.now(),
+      x: (Number(text.x) || 0) + offset,
+      y: (Number(text.y) || 0) + offset,
+    };
+    imageStore.texts.push(copy);
+    selectedTextId.value = copy.id;
+    renderImage();
+    saveHistory();
+  }
+
   function handleDeleteText() {
     if (!selectedTextId.value) return;
     const index = imageStore.texts.findIndex((t) => t.id === selectedTextId.value);
@@ -166,6 +212,9 @@ export function useEditorText({
     handleTextPositionYUpdate,
     handleTextFontFamilyUpdate,
     handleTextShadowBlurUpdate,
+    handleTextPropsUpdate,
+    handleAlignTextOnCanvas,
+    handleDuplicateText,
     handleDeleteText,
     handleDeleteTextById,
     handleDeselectText,

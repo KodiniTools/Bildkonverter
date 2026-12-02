@@ -4,13 +4,7 @@
  */
 
 import type { Ref } from 'vue';
-import {
-  buildTextFontString,
-  applyTextTransform,
-  applyLetterSpacing,
-  measureTextWidth,
-  drawTextRun,
-} from '@/utils/textRender';
+import { drawTextBlock, measureTextBlock } from '@/utils/textRender';
 import { getAdjustedImage } from '@/utils/imageAdjustments';
 import { logger } from '@/utils/logger';
 import { drawShape, getShapeHandles, SHAPE_CORNERS } from '@/utils/shapes';
@@ -257,18 +251,12 @@ export function useCanvasRenderer({
     if (!text) return;
 
     ctx.save();
-    ctx.font = buildTextFontString(text);
-    const textWidth = measureTextWidth(ctx, text);
+    const block = measureTextBlock(ctx, text);
     ctx.strokeStyle = currentThemeColorsV2().accent;
     ctx.lineWidth = 2;
     ctx.setLineDash([5, 5]);
     // Number(): dieselbe Umwandlung wie zuvor beim Rechnen mit x/y
-    ctx.strokeRect(
-      Number(text.x) - 4,
-      Number(text.y) - 4,
-      textWidth + 8,
-      (text.fontSize || text.size || 32) + 8
-    );
+    ctx.strokeRect(Number(text.x) - 4, Number(text.y) - 4, block.width + 8, block.height + 8);
     ctx.setLineDash([]);
     ctx.restore();
   }
@@ -400,47 +388,15 @@ export function useCanvasRenderer({
    */
   function drawTextLayer(ctx: Ctx, text: EditorText, inlineSelection = false): void {
     ctx.save();
-
-    const opacity = text.opacity !== undefined ? text.opacity : 100;
-    ctx.globalAlpha = opacity / 100;
-    ctx.font = buildTextFontString(text);
-    ctx.fillStyle = text.color || '#000000';
-    ctx.textBaseline = 'top';
-    applyLetterSpacing(ctx, text);
-
-    // Rotation + Neigung um den Textmittelpunkt
-    applyTextTransform(ctx, text);
-
-    // Schatten
-    if (text.shadowBlur && text.shadowBlur > 0) {
-      ctx.shadowColor = text.shadowColor || '#000000';
-      ctx.shadowBlur = text.shadowBlur;
-      ctx.shadowOffsetX = text.shadowOffsetX || 2;
-      ctx.shadowOffsetY = text.shadowOffsetY || 2;
-    }
-
-    const x = text.x || 0;
-    const y = text.y || 0;
-
-    // Kontur (Stroke)
-    if (text.strokeWidth && text.strokeWidth > 0) {
-      ctx.strokeStyle = text.strokeColor || '#000000';
-      ctx.lineWidth = text.strokeWidth;
-      ctx.lineJoin = 'round';
-      drawTextRun(ctx, 'stroke', text, x, y);
-    }
-
-    drawTextRun(ctx, 'fill', text, x, y);
+    const block = drawTextBlock(ctx, text);
 
     if (inlineSelection && text.id === selectedTextId.value) {
       ctx.shadowColor = 'transparent';
       ctx.shadowBlur = 0;
-      const textWidth = measureTextWidth(ctx, text);
-      const fontSize = text.fontSize || text.size || 32;
       ctx.strokeStyle = currentThemeColorsV2().accent;
       ctx.lineWidth = 2;
       ctx.setLineDash([5, 5]);
-      ctx.strokeRect(x - 4, y - 4, textWidth + 8, fontSize + 8);
+      ctx.strokeRect((text.x || 0) - 4, (text.y || 0) - 4, block.width + 8, block.height + 8);
       ctx.setLineDash([]);
     }
 
