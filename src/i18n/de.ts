@@ -785,6 +785,9 @@ const de = {
     undo: 'Rückgängig',
     redo: 'Wiederherstellen',
   },
+  transformPanel: {
+    tabs: { label: 'Einstellungen', image: 'Bild', text: 'Text', shapes: 'Formen' },
+  },
   textPanel: {
     title: 'Text bearbeiten',
     content: 'Text',

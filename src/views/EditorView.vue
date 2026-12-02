@@ -280,6 +280,7 @@
         <!-- Rechte Spalte: TransformPanel (Text + Crop + Transform Features) - Normaler Modus -->
         <TransformPanel
           v-else-if="currentImage"
+          v-model:active-tab="panelTab"
           :crop-mode="crop.cropMode.value"
           :has-cropped="crop.hasCropped.value"
           :selected-aspect-ratio="crop.selectedAspectRatio.value"
@@ -429,6 +430,7 @@ import {
 import { FORMAT_INFO, SUPPORTED_FORMATS, getFormatInfo } from '@/utils/exportUtils';
 
 import TransformPanel from '@/components/features/TransformPanel.vue';
+import type { TransformPanelTab } from '@/components/features/transformPanelTabs';
 import EditorToolbar from '@/components/editor/toolbar/EditorToolbar.vue';
 import CropOverlay from '@/components/editor/canvas/CropOverlay.vue';
 import ExportDialog from '@/components/editor/dialogs/ExportDialog.vue';
@@ -504,6 +506,8 @@ const isSpacePressed = ref(false);
 
 // ===== COLLAGE MODE STATE =====
 const isCollageMode = ref(false);
+// Reiter des rechten Panels; folgt der Auswahl auf dem Canvas
+const panelTab = ref<TransformPanelTab>('image');
 // true, wenn das Basisbild als freie Ebene abgelöst ist (geteilt mit Detach und Historie)
 const detachedFromBackground = ref(false);
 
@@ -1333,6 +1337,9 @@ const {
   getDistortGeometry,
   shapeInteraction,
   colorPicker: { active: pickingWhite, pick: pickWhitePoint },
+  onImagePicked: () => {
+    panelTab.value = 'image';
+  },
 });
 
 function handleFontsLoaded() {

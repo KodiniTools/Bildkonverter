@@ -98,6 +98,11 @@ export interface CanvasInteractionDeps {
   shapeInteraction?: InteractionShapes | null;
   /** Pipette (Weißabgleich): ist sie aktiv, geht der nächste Klick an pick() */
   colorPicker?: { active: Ref<boolean>; pick: (pos: Pos) => void } | null;
+  /**
+   * Einzelbild-Modus: Klick/Tippen traf weder Text noch Form, also das Bild
+   * (das rechte Panel zeigt dann die Bild-Einstellungen)
+   */
+  onImagePicked?: () => void;
 }
 
 /** Ereignis mit optionalen Touch-Listen (Maus, Touch oder synthetisch) */
@@ -128,6 +133,7 @@ export function useCanvasInteraction({
   getDistortGeometry = () => null,
   shapeInteraction = null,
   colorPicker = null,
+  onImagePicked,
 }: CanvasInteractionDeps) {
   // Formen sind optional (ältere Aufrufer ohne Formen funktionieren unverändert)
   const shapes: InteractionShapes = shapeInteraction ?? {
@@ -355,7 +361,10 @@ export function useCanvasInteraction({
       canvasEl().style.cursor = 'grabbing';
     } else {
       selectedTextId.value = null;
-      if (!(e.button === 0 && shapes.startBodyDrag(pos))) shapes.deselect();
+      if (!(e.button === 0 && shapes.startBodyDrag(pos))) {
+        shapes.deselect();
+        if (e.button === 0) onImagePicked?.();
+      }
     }
 
     renderImage();
@@ -616,7 +625,10 @@ export function useCanvasInteraction({
       if (canvas.value) canvas.value.style.cursor = 'grabbing';
     } else {
       selectedTextId.value = null;
-      if (!shapes.startBodyDrag(pos, true)) shapes.deselect();
+      if (!shapes.startBodyDrag(pos, true)) {
+        shapes.deselect();
+        onImagePicked?.();
+      }
     }
     renderImage();
 
