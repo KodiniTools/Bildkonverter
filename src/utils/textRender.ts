@@ -42,15 +42,15 @@ export function buildTextFontString(text: EditorText = {}): string {
  * bereits gesetzt ist (für die Breitenmessung). Ohne Rotation/Neigung passiert nichts.
  */
 export function applyTextTransform(ctx: CanvasRenderingContext2D, text: EditorText = {}): void {
-  const fontSize = text.fontSize || text.size || 32;
   const rotation = text.rotation || 0;
   const skewX = text.skewX || 0;
   const skewY = text.skewY || 0;
 
   if (rotation === 0 && skewX === 0 && skewY === 0) return;
 
-  const centerX = (text.x || 0) + measureTextWidth(ctx, text) / 2;
-  const centerY = (text.y || 0) + fontSize / 2;
+  const block = layoutTextBlock(ctx, text);
+  const centerX = (text.x || 0) + block.width / 2;
+  const centerY = (text.y || 0) + block.height / 2;
 
   ctx.translate(centerX, centerY);
   if (rotation !== 0) {
@@ -158,4 +158,166 @@ export function drawTextRun(
     draw(glyph, cursor);
     cursor += ctx.measureText(glyph).width + spacing;
   }
+}
+
+/** Standard-Zeilenabstand in Prozent der Schriftgröße */
+export const LINE_HEIGHT_DEFAULT = 120;
+export const LINE_HEIGHT_MIN = 60;
+export const LINE_HEIGHT_MAX = 300;
+
+/** Zeilenabstand in Prozent; fehlend/ungültig = Standard */
+export function getLineHeight(text: EditorText = {}): number {
+  const value = Number(text.lineHeight);
+  return Number.isFinite(value) && value > 0 ? value : LINE_HEIGHT_DEFAULT;
+}
+
+/** Zeilen so, wie sie gezeichnet werden (Zeilenumbrüche, optional Großbuchstaben) */
+export function getTextLines(text: EditorText = {}): string[] {
+  const content = text.content || text.txt || '';
+  const shown = text.uppercase ? content.toUpperCase() : content;
+  return shown.split(/\r\n|\r|\n/);
+}
+
+export interface TextBlockLine {
+  content: string;
+  width: number;
+  /** Versatz zur linken oberen Blockecke (text.x / text.y) */
+  dx: number;
+  dy: number;
+}
+
+export interface TextBlock {
+  lines: TextBlockLine[];
+  /** Breite der längsten Zeile */
+  width: number;
+  /** Eine Zeile = Schriftgröße (wie bisher); jede weitere Zeile + Zeilenabstand */
+  height: number;
+  fontSize: number;
+}
+
+/**
+ * Berechnet den Textblock: Zeilen, ihre Breiten und Versätze je nach
+ * Ausrichtung. text.x/text.y ist immer die linke obere Ecke des Blocks, daher
+ * sieht ein einzeiliger Text unabhängig von Ausrichtung und Zeilenabstand
+ * aus wie bisher. ctx.font muss gesetzt sein.
+ */
+export function layoutTextBlock(ctx: TextCtx, text: EditorText = {}): TextBlock {
+  const fontSize = text.fontSize || text.size || 32;
+  const advance = (fontSize * getLineHeight(text)) / 100;
+  const letterSpacing = getLetterSpacing(text);
+  const measured = getTextLines(text).map((content) => ({
+    content,
+    width: measureTextWidth(ctx, { content, letterSpacing }),
+  }));
+  const width = Math.max(0, ...measured.map((line) => line.width));
+  const factor = text.align === 'center' ? 0.5 : text.align === 'right' ? 1 : 0;
+  const lines = measured.map((line, i) => ({
+    ...line,
+    dx: (width - line.width) * factor,
+    dy: i * advance,
+  }));
+  return { lines, width, height: fontSize + (lines.length - 1) * advance, fontSize };
+}
+
+/** Wie layoutTextBlock, setzt die Schrift selbst und lässt den Kontext unverändert */
+export function measureTextBlock(ctx: TextCtx, text: EditorText = {}): TextBlock {
+  ctx.save();
+  ctx.font = buildTextFontString(text);
+  const block = layoutTextBlock(ctx, text);
+  ctx.restore();
+  return block;
+}
+
+/**
+ * Zeichnet eine Text-Ebene vollständig: Deckkraft, Rotation/Neigung,
+ * Hintergrundbox, Schatten, Kontur, Füllung, Unterstreichung – für alle Zeilen.
+ * Einziger Zeichenpfad für Vorschau und Export.
+ * @returns den Textblock (für Auswahlrahmen im selben Kontext); der Kontext
+ *   ist danach noch transformiert – Aufrufer kapseln mit save()/restore().
+ */
+export function drawTextBlock(ctx: CanvasRenderingContext2D, text: EditorText): TextBlock {
+  const opacity = (text.opacity !== undefined ? text.opacity : 100) / 100;
+  ctx.globalAlpha = opacity;
+  ctx.font = buildTextFontString(text);
+  ctx.fillStyle = text.color || '#000000';
+  ctx.textBaseline = 'top';
+  ctx.textAlign = 'left';
+  applyLetterSpacing(ctx, text);
+
+  // Rotation + Neigung um den Blockmittelpunkt
+  applyTextTransform(ctx, text);
+
+  const block = layoutTextBlock(ctx, text);
+  const x = text.x || 0;
+  const y = text.y || 0;
+
+  // Hintergrundbox (ohne Schatten, unter dem Text)
+  if (text.bgEnabled) {
+    const pad = Math.max(0, Number(text.bgPadding) || 0);
+    const w = block.width + pad * 2;
+    const h = block.height + pad * 2;
+    const radius = Math.min(Math.max(0, Number(text.bgRadius) || 0), w / 2, h / 2);
+    const bgOpacity = (text.bgOpacity !== undefined ? Number(text.bgOpacity) : 100) / 100;
+    ctx.save();
+    ctx.fillStyle = text.bgColor || '#000000';
+    ctx.globalAlpha = opacity * Math.min(1, Math.max(0, bgOpacity));
+    ctx.beginPath();
+    if (radius > 0 && typeof ctx.roundRect === 'function') {
+      ctx.roundRect(x - pad, y - pad, w, h, radius);
+    } else {
+      ctx.rect(x - pad, y - pad, w, h);
+    }
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Schatten
+  if (text.shadowBlur && text.shadowBlur > 0) {
+    ctx.shadowColor = text.shadowColor || '#000000';
+    ctx.shadowBlur = text.shadowBlur;
+    ctx.shadowOffsetX = text.shadowOffsetX || 2;
+    ctx.shadowOffsetY = text.shadowOffsetY || 2;
+  }
+
+  // Unterstreichung: knapp unter der Grundlinie (Unterkante von „H" bei Baseline top)
+  const underline = text.underline
+    ? {
+        offset: ctx.measureText('H').actualBoundingBoxDescent + block.fontSize * 0.08,
+        thickness: Math.max(1, block.fontSize / 14),
+      }
+    : null;
+  const letterSpacing = getLetterSpacing(text);
+  const hasStroke = !!text.strokeWidth && text.strokeWidth > 0;
+
+  // Erst alle Konturen, dann alle Füllungen: bei engem Zeilenabstand
+  // übermalt die Kontur einer Zeile nicht die Füllung der Nachbarzeile.
+  if (hasStroke) {
+    ctx.strokeStyle = text.strokeColor || '#000000';
+    ctx.lineWidth = text.strokeWidth as number;
+    ctx.lineJoin = 'round';
+    for (const line of block.lines) {
+      drawTextRun(
+        ctx,
+        'stroke',
+        { content: line.content, letterSpacing },
+        x + line.dx,
+        y + line.dy
+      );
+      if (underline && line.width > 0) {
+        ctx.strokeRect(
+          x + line.dx,
+          y + line.dy + underline.offset,
+          line.width,
+          underline.thickness
+        );
+      }
+    }
+  }
+  for (const line of block.lines) {
+    drawTextRun(ctx, 'fill', { content: line.content, letterSpacing }, x + line.dx, y + line.dy);
+    if (underline && line.width > 0) {
+      ctx.fillRect(x + line.dx, y + line.dy + underline.offset, line.width, underline.thickness);
+    }
+  }
+  return block;
 }

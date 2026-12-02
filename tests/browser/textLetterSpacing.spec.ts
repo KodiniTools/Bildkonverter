@@ -146,7 +146,19 @@ describe('useCanvasRenderer mit Buchstabenabstand', () => {
   it('Abstand ändert das Bild; Vorschau und Export sind identisch', () => {
     const { canvasEl: plainCv, renderer: plain } = setup([{ ...base }]);
     plain.renderImageForExport();
-    const { canvasEl, renderer } = setup([{ ...base, letterSpacing: 12 }]);
+    const { canvasEl, renderer } = setup([
+      {
+        ...base,
+        letterSpacing: 12,
+        content: 'Ab\nstand',
+        align: 'center',
+        underline: true,
+        bgEnabled: true,
+        bgColor: '#00ff00',
+        bgPadding: 6,
+        bgRadius: 4,
+      },
+    ]);
     renderer.renderImage();
     const preview = snapshot(canvasEl);
     renderer.renderImageForExport();

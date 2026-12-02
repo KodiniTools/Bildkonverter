@@ -23,15 +23,59 @@
         <AppIcon name="i-cursor" :size="14" />
         {{ $t('textPanel.content', 'Text') }}
       </label>
-      <input
-        type="text"
+      <textarea
         :value="selectedText.content || selectedText.txt"
         class="text-input"
+        :rows="Math.min(6, Math.max(2, lineCount))"
         :placeholder="$t('textPanel.placeholder', 'Text eingeben...')"
-        @input="emit('update:text-content', ($event.target as HTMLInputElement).value)"
+        :aria-label="$t('textPanel.content', 'Text')"
+        @input="emit('update:text-content', ($event.target as HTMLTextAreaElement).value)"
         @change="emit('save-text-history')"
-      />
+      ></textarea>
+      <p class="control-hint">{{ $t('textPanel.multilineHint', 'Enter = neue Zeile') }}</p>
     </div>
+
+    <!-- Nur bei mehreren Zeilen: Ausrichtung der Zeilen und Zeilenabstand -->
+    <template v-if="lineCount > 1">
+      <div class="control-group">
+        <label>
+          <AppIcon name="align-left" :size="14" />
+          {{ $t('textPanel.lineAlign', 'Zeilen ausrichten') }}
+        </label>
+        <div class="segment-row" role="group" :aria-label="$t('textPanel.lineAlign')">
+          <button
+            v-for="option in LINE_ALIGNS"
+            :key="option"
+            type="button"
+            class="segment-btn"
+            :class="{ active: lineAlign === option }"
+            :aria-pressed="lineAlign === option"
+            :title="$t(`textPanel.lineAlignOption.${option}`)"
+            :aria-label="$t(`textPanel.lineAlignOption.${option}`)"
+            @click="setProps({ align: option })"
+          >
+            <AppIcon :name="`align-${option}`" />
+          </button>
+        </div>
+      </div>
+      <div class="control-group">
+        <SliderField
+          :model-value="lineHeight"
+          :min="LINE_HEIGHT_MIN"
+          :max="LINE_HEIGHT_MAX"
+          :step="5"
+          unit="%"
+          :default-value="LINE_HEIGHT_DEFAULT"
+          :label="$t('textPanel.lineHeight', 'Zeilenabstand')"
+          icon="line-height"
+          input-id="text-line-height"
+          @update:model-value="emit('update:text-props', { lineHeight: $event })"
+          @commit="emit('save-text-history')"
+        />
+      </div>
+    </template>
+
+    <TextCanvasAlign @align-text-on-canvas="emit('align-text-on-canvas', $event)" />
 
     <!-- Position (X/Y in Bildpixeln, linke obere Ecke des Textes) -->
     <div class="control-group">
@@ -120,6 +164,7 @@
       :selected-text="selectedText"
       @update:text-bold="emit('update:text-bold', $event)"
       @update:text-italic="emit('update:text-italic', $event)"
+      @update:text-props="emit('update:text-props', $event)"
       @save-text-history="emit('save-text-history')"
     />
 
@@ -147,6 +192,12 @@
         />
       </div>
     </div>
+
+    <TextBackgroundControl
+      :selected-text="selectedText"
+      @update:text-props="emit('update:text-props', $event)"
+      @save-text-history="emit('save-text-history')"
+    />
 
     <TextStrokeControl
       :selected-text="selectedText"
@@ -224,6 +275,12 @@
       />
     </div>
 
+    <!-- Text duplizieren -->
+    <button class="transform-btn" @click="emit('duplicate-text')">
+      <AppIcon name="copy" />
+      <span>{{ $t('textPanel.duplicate', 'Text duplizieren') }}</span>
+    </button>
+
     <!-- Text löschen -->
     <button class="transform-btn delete-btn" @click="emit('delete-text')">
       <AppIcon name="trash" />
@@ -256,11 +313,21 @@ import UiSelect from '@/components/ui/UiSelect.vue';
 import TextStyleToggles from './TextStyleToggles.vue';
 import TextStrokeControl from './TextStrokeControl.vue';
 import TextShadowControl from './TextShadowControl.vue';
+import TextBackgroundControl from './TextBackgroundControl.vue';
+import TextCanvasAlign from './TextCanvasAlign.vue';
 import { availableFonts } from '@/assets/fonts/fontList';
 import { fontOptions } from '@/utils/fontOptions';
-import { getLetterSpacing, LETTER_SPACING_MAX, LETTER_SPACING_MIN } from '@/utils/textRender';
+import {
+  getLetterSpacing,
+  getLineHeight,
+  LETTER_SPACING_MAX,
+  LETTER_SPACING_MIN,
+  LINE_HEIGHT_DEFAULT,
+  LINE_HEIGHT_MAX,
+  LINE_HEIGHT_MIN,
+} from '@/utils/textRender';
 import { useTextPosition } from '@/composables/text/useTextPosition';
-import type { EditorText } from '@/composables/text/types';
+import type { EditorText, TextBlockAlign, TextCanvasAnchor } from '@/composables/text/types';
 
 const systemFonts = ['Arial', 'Helvetica', 'Times New Roman', 'Georgia', 'Verdana', 'Courier New'];
 
@@ -305,6 +372,9 @@ const emit = defineEmits<{
   'update:text-shadow-color': [value: string];
   'update:text-position-x': [value: number];
   'update:text-position-y': [value: number];
+  'update:text-props': [value: Partial<EditorText>];
+  'align-text-on-canvas': [anchor: TextCanvasAnchor];
+  'duplicate-text': [];
   'save-text-history': [];
   'undo-text': [];
   'redo-text': [];
@@ -314,6 +384,22 @@ const emit = defineEmits<{
 
 // Alte Texte ohne Wert zeigen 0 (normale Laufweite)
 const letterSpacing = computed(() => getLetterSpacing(props.selectedText ?? {}));
+
+const LINE_ALIGNS: TextBlockAlign[] = ['left', 'center', 'right'];
+const lineCount = computed(
+  () => (props.selectedText?.content || props.selectedText?.txt || '').split('\n').length
+);
+const lineHeight = computed(() => getLineHeight(props.selectedText ?? {}));
+const lineAlign = computed<TextBlockAlign>(() => {
+  const align = props.selectedText?.align;
+  return align === 'center' || align === 'right' ? align : 'left';
+});
+
+/** Schalter-artige Änderung: sofort setzen und einen History-Eintrag schreiben */
+function setProps(updates: Partial<EditorText>) {
+  emit('update:text-props', updates);
+  emit('save-text-history');
+}
 
 const { posX, posY, rangeX, rangeY, startPos } = useTextPosition({
   selectedText: toRef(props, 'selectedText'),
@@ -328,6 +414,53 @@ const { posX, posY, rangeX, rangeY, startPos } = useTextPosition({
 // Eingaben nutzen die globalen Feldstile (UiTextField)
 .text-input {
   width: 100%;
+  min-height: 0;
+  display: block;
+}
+
+.control-hint {
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading);
+  color: var(--ds-text-3);
+  margin: var(--ds-space-1) 0 0;
+}
+
+// Zeilen-Ausrichtung im UiSegmentedControl-Look (wie Fett/Kursiv)
+.segment-row {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  height: var(--ds-control-md);
+  border: var(--ds-border-width) solid var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface-0);
+}
+
+.segment-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--ds-border-width) solid transparent;
+  border-radius: var(--ds-radius-sm);
+  background: transparent;
+  color: var(--ds-text-2);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--ds-text);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--ds-focus-ring);
+  }
+
+  &.active {
+    background: var(--ds-surface-1);
+    border-color: var(--ds-border-strong);
+    color: var(--ds-text);
+  }
 }
 
 // Destruktiv = UiButton danger: Text in --ds-danger auf flacher Fläche

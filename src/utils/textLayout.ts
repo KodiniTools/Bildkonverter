@@ -45,6 +45,8 @@ export function scaleTextsToCanvas(
     }
     if (text.strokeWidth) text.strokeWidth = Math.round(text.strokeWidth * s * 10) / 10;
     if (text.letterSpacing) text.letterSpacing = Math.round(text.letterSpacing * s * 10) / 10;
+    if (text.bgPadding) text.bgPadding = Math.round(text.bgPadding * s * 10) / 10;
+    if (text.bgRadius) text.bgRadius = Math.round(text.bgRadius * s * 10) / 10;
     if (text.shadowBlur) text.shadowBlur = Math.round(text.shadowBlur * s * 10) / 10;
     if (text.shadowOffsetX) text.shadowOffsetX = Math.round(text.shadowOffsetX * s);
     if (text.shadowOffsetY) text.shadowOffsetY = Math.round(text.shadowOffsetY * s);

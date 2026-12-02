@@ -34,6 +34,9 @@
       @update:text-shadow-color="$emit('update:text-shadow-color', $event)"
       @update:text-position-x="$emit('update:text-position-x', $event)"
       @update:text-position-y="$emit('update:text-position-y', $event)"
+      @update:text-props="$emit('update:text-props', $event)"
+      @align-text-on-canvas="$emit('align-text-on-canvas', $event)"
+      @duplicate-text="$emit('duplicate-text')"
       @save-text-history="$emit('save-text-history')"
       @undo-text="$emit('undo-text')"
       @redo-text="$emit('redo-text')"
@@ -202,6 +205,9 @@ defineEmits([
   'update:text-shadow-color',
   'update:text-position-x',
   'update:text-position-y',
+  'update:text-props',
+  'align-text-on-canvas',
+  'duplicate-text',
   'save-text-history',
   'undo-text',
   'redo-text',
