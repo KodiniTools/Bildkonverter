@@ -10,6 +10,8 @@
  * statt still ein unvollständiges HTML auszuliefern.
  */
 import { localeUrls, type Locale } from '../utils/localeSeo';
+import deMessages from '../i18n/de';
+import enMessages from '../i18n/en';
 import { SEO_BASE_URL, indexablePages, seoFullTitle, seoTexts, type PageSeo } from './pages';
 
 /** Unterordner im Build-Ergebnis (dist/_seo/<lang>/<seite>.html). */
@@ -90,6 +92,37 @@ function removeMeta(html: string, attribute: 'name' | 'property', key: string): 
   );
 }
 
+const MESSAGES: Record<Locale, unknown> = { de: deMessages, en: enMessages };
+
+/** Text zu einem Punktpfad wie 'faq.title' aus den Übersetzungen ('' wenn nicht vorhanden). */
+export function messageAt(locale: Locale, key: string): string {
+  let node: unknown = MESSAGES[locale];
+  for (const part of key.split('.')) {
+    node =
+      typeof node === 'object' && node !== null
+        ? (node as Record<string, unknown>)[part]
+        : undefined;
+  }
+  return typeof node === 'string' ? node : '';
+}
+
+/** Sichtbare H1 einer Seite in einer Sprache (aus denselben Texten wie die Vue-Seite). */
+export function pageH1(page: PageSeo, locale: Locale): string {
+  return page.h1Key ? messageAt(locale, page.h1Key) : '';
+}
+
+const APP_CONTAINER = /<div id="app">(?:<h1>[^<]*<\/h1>)?<\/div>/;
+
+/** Schreibt die H1 in den leeren App-Container; Vue ersetzt sie beim Start. */
+export function setAppH1(html: string, h1: string): string {
+  return replaceExactlyOnce(
+    html,
+    APP_CONTAINER,
+    () => `<div id="app"><h1>${escapeAttr(h1)}</h1></div>`,
+    '<div id="app">'
+  );
+}
+
 /** Schreibt den Head einer Seite in der gewünschten Sprache in das HTML-Template. */
 export function renderPageHtml(template: string, page: PageSeo, locale: Locale): string {
   const { title, description } = seoTexts(page, locale);
@@ -144,7 +177,9 @@ export function renderPageHtml(template: string, page: PageSeo, locale: Locale):
   ]
     .map((link) => `    ${link}\n`)
     .join('');
-  return replaceExactlyOnce(html, /[ \t]*<\/head>/, () => `${links}  </head>`, '</head>');
+  html = replaceExactlyOnce(html, /[ \t]*<\/head>/, () => `${links}  </head>`, '</head>');
+  const h1 = pageH1(page, locale);
+  return h1 ? setAppH1(html, h1) : html;
 }
 
 /** Alle vorgerenderten Dateien (jede indexierbare Seite × de/en). */
