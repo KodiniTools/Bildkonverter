@@ -239,7 +239,6 @@ describe('H1 im Roh-HTML', () => {
   it('H1-Schlüssel verweisen auf die Überschriften der Vue-Seiten', () => {
     const views: Record<string, string> = {
       home: 'HomeView.vue',
-      editor: 'EditorView.vue',
       batch: 'BatchView.vue',
       gallery: 'GalleryView.vue',
       guide: 'GuideView.vue',
@@ -249,6 +248,8 @@ describe('H1 im Roh-HTML', () => {
       pdfToImage: 'PdfToImageView.vue',
       download: 'DownloadView.vue',
     };
+    // Editor: bewusst keine H1 in der Vue-Ansicht (Überschriften-Test im E2E); nur statisches HTML.
+    expect(routeSeo.editor.h1Key).toBe('editor.pageTitle');
     for (const [name, file] of Object.entries(views)) {
       const key = (routeSeo[name as keyof typeof routeSeo] as PageSeo).h1Key;
       expect(key, name).toBeTruthy();
