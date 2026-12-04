@@ -13,7 +13,15 @@ import {
   routeSeo,
   type PageSeo,
 } from '@/seo/pages';
-import { pageFileName, prerenderPages, prerenderedFilePath, renderPageHtml } from '@/seo/prerender';
+import {
+  messageAt,
+  pageFileName,
+  pageH1,
+  prerenderPages,
+  prerenderedFilePath,
+  renderPageHtml,
+  setAppH1,
+} from '@/seo/prerender';
 import router from '@/router';
 
 const BASE = 'https://kodinitools.com/bildkonverter';
@@ -94,6 +102,7 @@ describe('SEO-Seitenliste (src/seo/pages.ts)', () => {
       keywords:
         'PNG zu WebP, PNG in WebP umwandeln, PNG konvertieren, png-zu-webp Konverter, Bildformat ändern',
       path: '/konvertieren/png-zu-webp',
+      h1Key: 'conversion.png-zu-webp.title',
       en: {
         title: 'Convert PNG to WebP',
         description:
@@ -161,7 +170,11 @@ describe('renderPageHtml', () => {
 
   it('lässt Body, SSI-Includes und Skripte unverändert', () => {
     const html = renderPageHtml(template, routeSeo.faq, 'en');
-    const body = (s: string) => s.slice(s.indexOf('<body>'));
+    // Einzige Änderung im Body: die statische H1 im sonst leeren App-Container.
+    const body = (s: string) =>
+      s
+        .slice(s.indexOf('<body>'))
+        .replace(/<div id="app"><h1>[^<]*<\/h1><\/div>/, '<div id="app"></div>');
     expect(body(html)).toBe(body(template));
     expect(html).toContain('<!--#include virtual="/partials/nav.html" -->');
   });
@@ -201,5 +214,55 @@ describe('Vorgerendert = Laufzeit', () => {
       const runtime = headOf(document);
       expect(pre, `${locale} ${page.path}`).toEqual(runtime);
     }
+  });
+});
+
+describe('H1 im Roh-HTML', () => {
+  const h1s = (html: string) => [...html.matchAll(/<h1>([^<]*)<\/h1>/g)].map((m) => m[1]);
+  const escape = (value: string) => value.replace(/&/g, '&amp;');
+
+  it('index.html trägt die deutsche Start-H1', () => {
+    expect(h1s(template)).toEqual([pageH1(routeSeo.home, 'de')]);
+    expect(template).toContain('<div id="app"><h1>');
+  });
+
+  it('jede indexierbare Seite hat je Sprache genau eine nichtleere H1', () => {
+    for (const page of indexablePages()) {
+      for (const locale of ['de', 'en'] as const) {
+        const found = h1s(renderPageHtml(template, page, locale));
+        expect(found, `${page.path} ${locale}`).toEqual([escape(pageH1(page, locale))]);
+        expect(found[0]?.length, `${page.path} ${locale}`).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('H1-Schlüssel verweisen auf die Überschriften der Vue-Seiten', () => {
+    const views: Record<string, string> = {
+      home: 'HomeView.vue',
+      editor: 'EditorView.vue',
+      batch: 'BatchView.vue',
+      gallery: 'GalleryView.vue',
+      guide: 'GuideView.vue',
+      about: 'AboutView.vue',
+      faq: 'FaqView.vue',
+      formatAdvisor: 'FormatAdvisorView.vue',
+      pdfToImage: 'PdfToImageView.vue',
+      download: 'DownloadView.vue',
+    };
+    for (const [name, file] of Object.entries(views)) {
+      const key = (routeSeo[name as keyof typeof routeSeo] as PageSeo).h1Key;
+      expect(key, name).toBeTruthy();
+      const source = readFileSync(resolve(__dirname, '../../src/views', file), 'utf8');
+      expect(source, name).toContain(key!);
+    }
+    for (const conversion of formatConversions) {
+      expect(messageAt('de', formatConversionSeo(conversion).h1Key!)).not.toBe('');
+    }
+  });
+
+  it('Container mit fremdem Inhalt bricht ab', () => {
+    expect(() =>
+      setAppH1(template.replace('<div id="app">', '<div id="app"><p>x</p>'), 'H')
+    ).toThrow(/app/);
   });
 });

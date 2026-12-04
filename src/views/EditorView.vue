@@ -1,5 +1,6 @@
 <template>
   <div class="editor-view">
+    <h1 class="sr-only">{{ $t('editor.pageTitle') }}</h1>
     <div class="editor-container">
       <!-- Toolbar -->
       <EditorToolbar

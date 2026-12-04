@@ -444,6 +444,7 @@ const de = {
     },
   },
   editor: {
+    pageTitle: 'Bilder online bearbeiten und konvertieren',
     toolbar: {
       upload: 'Hochladen',
       replaceImage: 'Bild ersetzen',
