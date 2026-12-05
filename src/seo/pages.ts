@@ -30,6 +30,8 @@ export interface PageSeo extends SeoTexts {
   path: string;
   /** Englische Texte (Sprache über ?lang=en). */
   en?: SeoTexts;
+  /** i18n-Schlüssel der sichtbaren H1 (Punktpfad, z. B. 'faq.title'); steht auch im statischen HTML. */
+  h1Key?: string;
   /** Seite nicht indexieren (robots: noindex, nofollow). */
   noIndex?: boolean;
 }
@@ -74,6 +76,7 @@ export function conversionUsesServer({ from }: Pick<FormatConversion, 'from'>): 
 /** SEO-Texte der statischen Routen, Schlüssel = Routenname. */
 export const routeSeo = {
   home: {
+    h1Key: 'home.title',
     title: 'Bilder konvertieren online',
     description:
       'Bilder konvertieren online und kostenlos: JPG zu WebP, WebP in JPG, PNG in JPG, JPG in PDF. Bildformat ändern, komprimieren und zuschneiden direkt im Browser.',
@@ -87,6 +90,7 @@ export const routeSeo = {
     },
   },
   editor: {
+    h1Key: 'editor.pageTitle',
     title: 'Bild-Editor',
     description:
       'Online Bild-Editor: Bilder bearbeiten mit Filtern, Effekten, Helligkeit, Kontrast und Sättigung. Formate konvertieren zwischen JPG, PNG, WebP, TIFF, GIF und PDF. Kostenlos im Browser.',
@@ -99,6 +103,7 @@ export const routeSeo = {
     },
   },
   batch: {
+    h1Key: 'batch.title',
     title: 'Mehrere Bilder umwandeln',
     description:
       'Hunderte Bilder gleichzeitig konvertieren: Wählen Sie Zielformat, Qualität und Größe. Batch-Verarbeitung für PNG, JPG, WebP und mehr – schnell und kostenlos.',
@@ -112,6 +117,7 @@ export const routeSeo = {
     },
   },
   gallery: {
+    h1Key: 'gallery.title',
     title: 'Galerie',
     description:
       'Bildergalerie mit bearbeiteten Bildern. Verwalten und vergleichen Sie Ihre konvertierten und bearbeiteten Bilder im Bildkonverter Pro.',
@@ -124,6 +130,7 @@ export const routeSeo = {
     },
   },
   guide: {
+    h1Key: 'guide.title',
     title: 'Anleitung',
     description:
       'Schritt-für-Schritt-Anleitung zum Bildkonverter Pro: Bilder hochladen, bearbeiten, konvertieren und exportieren. Tipps zu Filtern, Zuschneiden und Formatwahl.',
@@ -137,6 +144,7 @@ export const routeSeo = {
     },
   },
   about: {
+    h1Key: 'about.title',
     title: 'Über uns',
     description:
       'Über Bildkonverter Pro von KodiniTools: Datenschutz-fokussierte Bildbearbeitung mit lokaler Verarbeitung im Browser. Server in Deutschland, DSGVO-konform.',
@@ -149,6 +157,7 @@ export const routeSeo = {
     },
   },
   faq: {
+    h1Key: 'faq.title',
     title: 'Häufige Fragen (FAQ)',
     description:
       'Antworten auf häufig gestellte Fragen zum Bildkonverter Pro: Unterstützte Formate, Datenschutz, Filter, Zuschneiden, Drehen und Download.',
@@ -161,6 +170,7 @@ export const routeSeo = {
     },
   },
   formatAdvisor: {
+    h1Key: 'advisor.title',
     title: 'Formatberater für Bilder',
     description:
       'Welches Bildformat passt? Bild hochladen, Verwendungszweck wählen und eine Empfehlung mit Einstellungen für Website, Shop, Druck und mehr erhalten, die der Editor gleich übernimmt.',
@@ -174,6 +184,7 @@ export const routeSeo = {
     },
   },
   pdfToImage: {
+    h1Key: 'pdf.title',
     title: 'PDF in Bilder umwandeln',
     description:
       'PDF-Seiten kostenlos in Bilder umwandeln: Seiten auswählen, Auflösung von 72 bis 600 DPI wählen und als JPG, PNG oder WebP speichern. Die PDF bleibt auf Ihrem Gerät.',
@@ -187,6 +198,7 @@ export const routeSeo = {
     },
   },
   download: {
+    h1Key: 'download.title',
     title: 'Für Windows herunterladen',
     description:
       'Bildkonverter Pro als kostenlose Windows-App: Installer (.exe) oder MSI-Paket für Windows 10 und 11. Bilder bearbeiten, konvertieren und Hintergründe entfernen – lokal auf dem PC.',
@@ -217,6 +229,7 @@ export function formatConversionSeo({ pair, from, to }: FormatConversion): PageS
       : `${from}-Dateien kostenlos in ${to} umwandeln. Die Umwandlung läuft in Ihrem Browser, das Bild wird nicht hochgeladen.`,
     keywords: `${from} zu ${to}, ${from} in ${to} umwandeln, ${from} konvertieren, ${pair} Konverter, Bildformat ändern`,
     path: `/konvertieren/${pair}`,
+    h1Key: `conversion.${pair}.title`,
     en: {
       title: `Convert ${from} to ${to}`,
       description: server

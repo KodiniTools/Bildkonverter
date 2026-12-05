@@ -443,6 +443,7 @@ const en: LocaleMessages = {
     },
   },
   editor: {
+    pageTitle: 'Edit and convert images online',
     toolbar: {
       upload: 'Upload',
       replaceImage: 'Replace image',
