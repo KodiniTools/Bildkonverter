@@ -1170,8 +1170,8 @@ const de = {
       methods: {
         dragDrop: 'Ziehen Sie ein Bild direkt in den Editor (Drag & Drop)',
         fileSelect: 'Klicken Sie auf "Bild hochladen" und wählen Sie eine Datei aus',
-        url: 'Laden Sie ein Bild über eine URL',
-        demo: 'Verwenden Sie das Demo-Bild zum Ausprobieren',
+        clipboard: 'Fügen Sie ein Bild mit Ctrl+V aus der Zwischenablage ein',
+        gallery: 'Übernehmen Sie ein Bild aus der Galerie in den Editor',
       },
     },
     filters: {
@@ -1196,7 +1196,7 @@ const de = {
         description: 'Wandelt das Bild in Schwarz-Weiß um',
       },
       sepia: {
-        title: 'Sepia/Wärme',
+        title: 'Sepia',
         description: 'Verleiht dem Bild einen warmen, nostalgischen Braunton',
       },
       sharpness: {
@@ -1207,26 +1207,16 @@ const de = {
     presets: {
       title: 'Voreinstellungen (Presets)',
       description:
-        'Wählen Sie eine fertige Voreinstellung für schnelle Bildeffekte. Sie können auch eigene Presets erstellen und speichern.',
-      list: {
-        original: 'Original',
-        vibrant: 'Lebhaft',
-        vintage: 'Vintage',
-        blackWhite: 'Schwarz-Weiß',
-        dramatic: 'Dramatisch',
-        soft: 'Weich',
-        warm: 'Warm',
-        cool: 'Kühl',
-      },
-      tip: 'Tipp: Erstellen Sie eigene Presets, um Ihre Lieblingseinstellungen zu speichern und schnell anzuwenden.',
+        'Wählen Sie eine fertige Voreinstellung für schnelle Bildeffekte. Hier sehen Sie eine Auswahl. Eigene Presets können Sie zusätzlich speichern.',
+      tip: 'Tipp: Speichern Sie Ihre Lieblingseinstellungen als eigenes Preset. Eigene Presets lassen sich als Datei exportieren und wieder importieren.',
     },
     crop: {
       title: 'Zuschneiden',
       description:
         'Mit der Zuschneiden-Funktion können Sie einen bestimmten Bereich Ihres Bildes auswählen und den Rest entfernen.',
       steps: {
-        step1: 'Klicken Sie auf den "Zuschneiden"-Button in der Werkzeugleiste',
-        step2: 'Ziehen Sie mit der Maus einen Rahmen um den gewünschten Bereich',
+        step1: 'Klicken Sie rechts im Reiter „Bild“ auf „Zuschneiden“',
+        step2: 'Ziehen Sie mit der Maus oder dem Finger einen Rahmen um den gewünschten Bereich',
         step3: 'Passen Sie den Rahmen bei Bedarf an',
         step4: 'Klicken Sie auf "Bestätigen", um das Bild zuzuschneiden',
       },
@@ -1236,7 +1226,7 @@ const de = {
       description: 'Drehen, spiegeln und zoomen Sie Ihr Bild nach Belieben.',
       rotate: {
         title: 'Drehen',
-        description: 'Drehen Sie das Bild um 90° oder 180° in jede Richtung',
+        description: 'Drehen Sie das Bild in 90°-Schritten, um 180° oder frei mit dem Regler',
       },
       flip: {
         title: 'Spiegeln',
@@ -1278,15 +1268,17 @@ const de = {
       title: 'Exportieren & Herunterladen',
       description: 'Speichern Sie Ihr bearbeitetes Bild in verschiedenen Formaten.',
       steps: {
-        step1: 'Klicken Sie auf den "Download"-Button',
-        step2: 'Wählen Sie das gewünschte Dateiformat',
-        step3: 'Das Bild wird automatisch heruntergeladen',
+        step1: 'Wählen Sie links unter „Format“ das Dateiformat und bei Bedarf die Qualität',
+        step2: 'Klicken Sie auf „Download“',
+        step3:
+          'Wählen Sie den Speicherort. Unterstützt Ihr Browser das nicht, landet die Datei im Download-Ordner',
       },
       formatsTitle: 'Verfügbare Exportformate',
     },
     gallery: {
       title: 'Galerie',
-      description: 'In der Galerie können Sie mehrere Bilder speichern und verwalten.',
+      description:
+        'In der Galerie sammeln und verwalten Sie mehrere Bilder. Die Bilder bleiben, bis Sie die Seite neu laden oder schließen.',
       features: {
         upload: 'Laden Sie mehrere Bilder auf einmal hoch',
         preview: 'Zeigen Sie Bilder in einer Vorschau an',
@@ -1300,25 +1292,24 @@ const de = {
       description:
         'Im Collage-Modus können Sie mehrere Bilder übereinander platzieren und eine kreative Komposition erstellen.',
       features: {
-        addLayer: 'Weitere Bilder als Ebenen hinzufügen',
+        manage: 'Ebenen duplizieren, ausblenden oder löschen',
         drag: 'Ebenen frei auf der Leinwand positionieren',
         resize: 'Größe jeder Ebene unabhängig anpassen',
         order: 'Reihenfolge der Ebenen ändern',
         background: 'Hintergrundfarbe der Leinwand wählen',
-        merge: 'Alle Ebenen zum fertigen Bild zusammenfügen',
+        merge: 'Beim Download werden alle Ebenen zu einem Bild zusammengefügt',
       },
-      tip: 'Tipp: Aktivieren Sie den Collage-Modus über den Button in der Editor-Toolbar.',
+      tip: 'Tipp: Wählen Sie in der Galerie über „Mehrfachauswahl“ mindestens zwei Bilder und klicken Sie auf „Collage erstellen“.',
     },
     mobile: {
       title: 'Mobile Bedienung',
-      description:
-        'Der Editor ist vollständig für Touch-Geräte optimiert – alle Funktionen sind auch auf Smartphones und Tablets verfügbar.',
+      description: 'Der Editor lässt sich auch auf Smartphones und Tablets per Touch bedienen.',
       gestures: {
         title: 'Touch-Gesten',
         pinch: 'Zwei Finger zum Zoomen spreizen oder zusammenführen',
-        drag: 'Mit einem Finger das Bild verschieben',
+        drag: 'Mit einem Finger Texte, Formen und Collage-Ebenen verschieben',
         doubleTap: 'Doppel-Tap auf Text zum Bearbeiten',
-        longPress: 'Langer Druck öffnet Bearbeitungsoptionen',
+        longPress: 'Langer Druck auf einen Text öffnet die Textbearbeitung',
         tap: 'Auf Text tippen, um ihn auszuwählen',
       },
     },
@@ -1335,26 +1326,26 @@ const de = {
       link: 'Zur Stapelverarbeitung',
     },
     privacy: {
-      title: 'Datenschutz & lokale Verarbeitung',
+      title: 'Datenschutz & Verarbeitung',
       description:
-        'Alle Bildbearbeitungen erfolgen direkt in Ihrem Browser – keine Bilder werden auf Server hochgeladen. Ihre Daten bleiben jederzeit auf Ihrem Gerät.',
+        'Die Bearbeitung und gängige Formate wie JPG, PNG, WebP und PDF laufen direkt in Ihrem Browser. Für TIFF, GIF, AVIF, SVG und Kamera-RAW wird Ihr Bild verschlüsselt an unseren Server in Deutschland gesendet, dort umgewandelt und nicht gespeichert.',
       features: {
-        local: 'Vollständig lokale Verarbeitung im Browser',
-        noUpload: 'Keine Uploads auf externe Server',
+        local: 'Bearbeitung sowie JPG, PNG, WebP und PDF direkt im Browser',
+        server: 'TIFF, GIF, AVIF, SVG und RAW über unseren Server in Deutschland',
         noAccount: 'Kein Konto oder Login erforderlich',
-        offline: 'Funktioniert auch offline nach dem ersten Laden',
+        noStorage: 'Der Server speichert Ihre Bilder nicht',
       },
     },
     history: {
       title: 'Verlauf (Rückgängig/Wiederholen)',
       description:
-        'Alle Ihre Bearbeitungsschritte werden gespeichert. Sie können jederzeit Änderungen rückgängig machen oder wiederherstellen.',
+        'Der Editor merkt sich bis zu 50 Bearbeitungsschritte. Sie können Änderungen rückgängig machen oder wiederherstellen.',
       undo: 'Rückgängig',
       redo: 'Wiederholen',
       shortcuts: {
-        addText: 'Text hinzufügen',
-        escape: 'Auswahl aufheben / Abbrechen',
-        delete: 'Ausgewähltes Element löschen',
+        flip: 'Horizontal oder vertikal spiegeln',
+        escape: 'Zeichenwerkzeug beenden',
+        delete: 'Ausgewählten Text oder ausgewählte Form löschen',
         pasteImage: 'Bild aus Zwischenablage einfügen',
       },
     },

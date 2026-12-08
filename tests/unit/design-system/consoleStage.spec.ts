@@ -14,9 +14,10 @@ const css = read('src/styles/kodini-console-stage5.css');
 const layout = read('src/design-system/bildkonverter-layout.css');
 const main = read('src/main.ts');
 
-const DARK = '#app .editor-view';
-const LIGHT = ":root[data-theme='light'] #app .editor-view";
-const DARK_TOKENS = ":root:not([data-theme='light']) #app .editor-view .editor-container";
+const DARK = '#app :is(.editor-view, .gallery-view, .guide-view)';
+const LIGHT = ":root[data-theme='light'] #app :is(.editor-view, .gallery-view, .guide-view)";
+const DARK_TOKENS =
+  ":root:not([data-theme='light'])\n  #app\n  :is(.editor-view .editor-container, .gallery-view, .guide-view)";
 
 const dark = parseBlock(css, DARK);
 const light = { ...dark, ...parseBlock(css, LIGHT) };
@@ -47,7 +48,7 @@ describe('Konsolen-Etappe: Einbindung und Geltungsbereich', () => {
     expect(stage5).toBeGreaterThan(stage4);
   });
 
-  it('jede Regel gilt nur im Editor (#app .editor-view)', () => {
+  it('jede Regel gilt nur im Editor; nur die Variablen auch für Galerie und Anleitung', () => {
     const body = css.replace(/\/\*[\s\S]*?\*\//g, '');
     const selectors = [...body.matchAll(/(^|[{}])\s*([^{}@]+?)\s*\{/g)].map((m) => m[2] ?? '');
     expect(selectors.length).toBeGreaterThan(30);
@@ -55,7 +56,7 @@ describe('Konsolen-Etappe: Einbindung und Geltungsbereich', () => {
       // Selektorlisten nur an Kommas außerhalb von :is(...) trennen
       for (const selector of group.split(/,(?![^()]*\))/)) {
         expect(selector.replace(/\s+/g, ' ').trim()).toMatch(
-          /^(:root(\[data-theme='light'\]|:not\(\[data-theme='light'\]\)) )?#app \.editor-view\b/
+          /^(:root(\[data-theme='light'\]|:not\(\[data-theme='light'\]\)) )?#app (\.editor-view\b|:is\(\.editor-view( \.editor-container)?, \.gallery-view, \.guide-view\)$)/
         );
       }
     }

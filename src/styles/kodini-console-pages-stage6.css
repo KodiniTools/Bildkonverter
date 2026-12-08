@@ -1,0 +1,498 @@
+/*
+ * Etappe 6: Galerie und Anleitung im Konsolen-Look (gleiches Muster wie der Editor,
+ * Etappe 5). Die Konsolen-Variablen (--eq-*) und die dunklen Tokens stehen in
+ * kodini-console-stage5.css und gelten dort auch für .gallery-view und .guide-view.
+ *
+ * Zuordnung:
+ *   Seite (.gallery-view, .guide-view)        = Konsole
+ *   Kopf (.page-header, .hero-section)        = gebürstete Metallplatte
+ *   Galerie-Raster, leere Galerie             = Display mit Raster
+ *   Bildkarten, Abschnitte der Anleitung      = „Bildschirm“-Module
+ *   Karten in der Anleitung                   = Display-Flächen
+ *   Hauptaktionen, Schritt-Nummern            = Goldknöpfe
+ *
+ * Jede Regel ist auf #app .gallery-view bzw. #app .guide-view begrenzt
+ * (geprüft in tests/unit/design-system/consolePagesStage.spec.ts).
+ * Barrierefreiheit wie in Etappe 5: Text >= 4,5:1, Bedienelemente und Fokus >= 3:1.
+ * Goldknöpfe im hellen Theme: weisse Schrift mit dunkler Kontur (Variante B).
+ */
+
+/* Helles Theme: Textfarben der Komponenten auf die geprüften Konsolen-Farben legen */
+:root[data-theme='light'] #app :is(.gallery-view, .guide-view) {
+  --ds-text: var(--eq-console-text);
+  --ds-text-2: var(--eq-console-muted);
+  --ds-text-3: var(--eq-console-muted);
+}
+
+/* ---------- Konsole: die ganze Seite ist ein Gerät ---------- */
+#app :is(.gallery-view, .guide-view) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 14px;
+  min-height: 0;
+  margin-block: 24px 48px;
+  padding: 14px;
+  border: 1px solid var(--eq-console-border);
+  border-radius: 26px;
+  background: var(--eq-console-bg);
+  box-shadow:
+    var(--eq-console-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: var(--eq-console-text);
+}
+
+#app .gallery-view {
+  width: min(1400px, calc(100% - 32px));
+}
+
+:root[data-theme='light'] #app :is(.gallery-view, .guide-view) {
+  box-shadow:
+    var(--eq-console-shadow),
+    inset 0 1px 0 #ffffff;
+}
+
+#app :is(.gallery-view, .guide-view) :focus-visible {
+  outline: 2px solid var(--eq-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* ---------- Kopf: gebürstete Metallplatte ---------- */
+#app :is(.gallery-view .page-header, .guide-view .hero-section) {
+  margin: 0;
+  border: 1px solid var(--eq-plate-border);
+  border-radius: 12px;
+  background: var(--eq-metal-plate);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 4px 14px rgba(0, 0, 0, 0.45);
+  color: var(--eq-plate-text);
+}
+
+:root[data-theme='light'] #app :is(.gallery-view .page-header, .guide-view .hero-section) {
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 2px 6px rgba(20, 33, 58, 0.12);
+}
+
+#app .gallery-view .page-header {
+  padding: 10px 18px;
+}
+
+#app .guide-view .hero-section {
+  padding: 40px 24px;
+}
+
+#app .gallery-view .page-header :is(h1, p, .app-icon),
+#app .guide-view .hero-section :is(h1, .subtitle, .hero-content) {
+  color: var(--eq-plate-text);
+}
+
+#app .gallery-view .image-count-badge,
+#app .guide-view .hero-badge {
+  border: 1px solid var(--eq-plate-field-border);
+  background: var(--eq-plate-field);
+  color: #1b2230;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Auf der hellen Metallplatte ist der Fokus in beiden Themes dunkelblau */
+#app :is(.gallery-view .page-header, .guide-view .hero-section) :focus-visible {
+  outline-color: var(--eq-plate-focus);
+}
+
+/* ---------- Konsolen-Buttons ---------- */
+#app
+  :is(.gallery-view, .guide-view)
+  :is(
+    .tb-btn:not(.tb-btn--primary, .tb-btn--accent),
+    .btn-hero-secondary,
+    .section-link-btn,
+    kbd,
+    .format-badge
+  ) {
+  border: 1px solid var(--eq-console-btn-border);
+  background: var(--eq-console-btn);
+  color: var(--eq-console-text);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme='light']
+  #app
+  :is(.gallery-view, .guide-view)
+  :is(
+    .tb-btn:not(.tb-btn--primary, .tb-btn--accent),
+    .btn-hero-secondary,
+    .section-link-btn,
+    kbd,
+    .format-badge
+  ) {
+  box-shadow: 0 1px 2px rgba(20, 33, 58, 0.12);
+}
+
+#app
+  :is(.gallery-view, .guide-view)
+  :is(.tb-btn:not(.tb-btn--primary, .tb-btn--accent), .btn-hero-secondary, .section-link-btn) {
+  border-radius: 10px;
+  font-weight: 400;
+}
+
+#app
+  :is(.gallery-view, .guide-view)
+  :is(
+    .tb-btn:not(.tb-btn--primary, .tb-btn--accent),
+    .btn-hero-secondary,
+    .section-link-btn
+  ):hover:not(:disabled) {
+  border-color: #8c6a33;
+  background: var(--eq-console-btn-hover);
+  color: var(--eq-console-text);
+}
+
+#app .gallery-view .tb-btn:is(.tb-btn--danger, .tb-btn--danger-ghost),
+#app .gallery-view .tb-btn:is(.tb-btn--danger, .tb-btn--danger-ghost):hover:not(:disabled) {
+  color: var(--eq-danger);
+}
+
+/* Eingeschaltete Mehrfachauswahl: Goldrahmen wie der gewählte Reiter im Editor */
+#app .gallery-view .tb-btn.tb-btn--active,
+#app .gallery-view .tb-btn.tb-btn--active:hover:not(:disabled) {
+  border-color: var(--eq-console-gold);
+  background: var(--eq-console-btn);
+  background-color: var(--eq-active-bg);
+  color: var(--eq-console-gold);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 0 1px rgba(233, 194, 124, 0.25);
+}
+
+:root[data-theme='light'] #app .gallery-view .tb-btn.tb-btn--active,
+:root[data-theme='light'] #app .gallery-view .tb-btn.tb-btn--active:hover:not(:disabled) {
+  background: var(--eq-active-bg);
+  color: #5c3d0b;
+  box-shadow: inset 0 0 0 1px #734d10;
+}
+
+/* ---------- Goldknöpfe: Hauptaktionen und Schritt-Nummern ---------- */
+#app
+  :is(.gallery-view, .guide-view)
+  :is(
+    .tb-btn--primary,
+    .tb-btn--accent,
+    .btn.btn-primary,
+    .btn-hero-primary,
+    .cta-button,
+    .step-number
+  ) {
+  border: 1px solid var(--eq-knob-border);
+  background: var(--eq-knob-face);
+  color: var(--eq-on-knob);
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+#app
+  :is(.gallery-view, .guide-view)
+  :is(.tb-btn--primary, .tb-btn--accent, .btn.btn-primary, .btn-hero-primary, .cta-button) {
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+#app
+  :is(.gallery-view, .guide-view)
+  :is(
+    .tb-btn--primary,
+    .tb-btn--accent,
+    .btn.btn-primary,
+    .btn-hero-primary,
+    .cta-button
+  ):hover:not(:disabled) {
+  border-color: var(--eq-knob-border);
+  background: var(--eq-knob-face-hover);
+  color: var(--eq-on-knob);
+}
+
+:root[data-theme='light']
+  #app
+  :is(.gallery-view, .guide-view)
+  :is(
+    .tb-btn--primary,
+    .tb-btn--accent,
+    .btn.btn-primary,
+    .btn-hero-primary,
+    .cta-button,
+    .step-number
+  ) {
+  box-shadow:
+    0 2px 4px rgba(20, 33, 58, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  text-shadow: var(--bild-layout-knob-contour);
+}
+
+:root[data-theme='light']
+  #app
+  :is(.gallery-view, .guide-view)
+  :is(.tb-btn--primary, .tb-btn--accent, .btn.btn-primary, .btn-hero-primary, .cta-button)
+  svg {
+  filter: var(--bild-layout-knob-icon-contour);
+}
+
+/* ---------- Galerie: Werkzeugleiste und Hinweis ---------- */
+#app .gallery-view .toolbar {
+  margin: 0;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+}
+
+#app .gallery-view .toolbar__separator {
+  background: var(--eq-screen-border);
+}
+
+#app .gallery-view .paste-hint {
+  margin: 0;
+  padding: 0 4px;
+  color: var(--eq-console-muted);
+}
+
+#app .gallery-view .paste-hint .app-icon {
+  color: var(--eq-console-gold);
+}
+
+/* ---------- Galerie: Display mit Raster ---------- */
+#app .gallery-view :is(.gallery-grid, .empty-state) {
+  padding: 14px;
+  border: 1px solid var(--eq-lcd-border);
+  border-radius: 14px;
+  background: var(--eq-lcd-grid), var(--eq-lcd-bg);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+:root[data-theme='light'] #app .gallery-view :is(.gallery-grid, .empty-state) {
+  box-shadow: none;
+}
+
+#app .gallery-view .empty-state {
+  padding-block: 64px;
+  color: var(--eq-console-muted);
+}
+
+#app .gallery-view .empty-state h2 {
+  color: var(--eq-console-text);
+}
+
+#app .gallery-view .empty-state :is(p, .empty-state__shortcut) {
+  color: var(--eq-console-muted);
+}
+
+#app .gallery-view .empty-state__icon {
+  color: var(--eq-console-gold);
+}
+
+/* Bildkarten als „Bildschirm“-Module */
+#app .gallery-view .gallery-card {
+  border-radius: 12px;
+  background: var(--eq-screen-bg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+:root[data-theme='light'] #app .gallery-view .gallery-card {
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+#app .gallery-view .gallery-card:not(.selected, .multi-selected) {
+  border-color: var(--eq-screen-border);
+}
+
+#app .gallery-view .gallery-card:not(.selected, .multi-selected):hover {
+  border-color: #8c6a33;
+}
+
+#app .gallery-view .gallery-card:is(.selected, .multi-selected) {
+  border-color: var(--eq-console-gold);
+  outline-color: var(--eq-console-gold);
+}
+
+#app .gallery-view .gallery-card__thumb {
+  background-color: var(--eq-lcd-bg);
+}
+
+#app .gallery-view .gallery-card__info {
+  border-color: var(--eq-screen-border);
+}
+
+#app .gallery-view .gallery-card__name {
+  color: var(--eq-console-text);
+}
+
+#app .gallery-view :is(.gallery-card__meta, .gallery-card__date) {
+  color: var(--eq-console-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+#app .gallery-view :is(.gallery-card__meta, .gallery-card__date) .app-icon {
+  color: var(--eq-console-muted);
+}
+
+/* ---------- Anleitung: Abschnitte als „Bildschirm“-Module ---------- */
+#app .guide-view :is(.section, .cta-section) {
+  border: 1px solid var(--eq-screen-border);
+  border-radius: 14px;
+  background: var(--eq-screen-bg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.4);
+  color: var(--eq-console-text);
+}
+
+:root[data-theme='light'] #app .guide-view :is(.section, .cta-section) {
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+#app .guide-view :is(.section, .cta-section) :is(h2, h3) {
+  color: var(--eq-console-text);
+  letter-spacing: 0.01em;
+}
+
+/* Karten in den Abschnitten: Display-Flächen */
+#app
+  .guide-view
+  :is(
+    .feature-card,
+    .filter-card,
+    .preset-card,
+    .transform-card,
+    .gesture-card,
+    .privacy-card,
+    .visual-card,
+    .dual-section-card,
+    .feature-list-item,
+    .export-formats,
+    .cta-content,
+    .tip-box,
+    .shortcut-item,
+    .settings-option
+  ) {
+  border: 1px solid var(--eq-lcd-border);
+  background: var(--eq-lcd-bg);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+:root[data-theme='light']
+  #app
+  .guide-view
+  :is(
+    .feature-card,
+    .filter-card,
+    .preset-card,
+    .transform-card,
+    .gesture-card,
+    .privacy-card,
+    .visual-card,
+    .dual-section-card,
+    .feature-list-item,
+    .export-formats,
+    .cta-content,
+    .tip-box,
+    .shortcut-item,
+    .settings-option
+  ) {
+  box-shadow: none;
+}
+
+#app
+  .guide-view
+  :is(
+    .feature-card,
+    .filter-card,
+    .preset-card,
+    .transform-card,
+    .gesture-card,
+    .privacy-card,
+    .feature-list-item,
+    .settings-option
+  ):hover {
+  border-color: #8c6a33;
+}
+
+/* Schaubilder: Display mit Raster */
+#app .guide-view .visual-card {
+  background: var(--eq-lcd-grid), var(--eq-lcd-bg);
+}
+
+/* Symbolfelder: kleine Konsolen-Tasten mit goldenem Symbol */
+#app
+  .guide-view
+  :is(
+    .section-icon,
+    .feature-card-icon,
+    .filter-icon,
+    .preset-icon,
+    .transform-icon,
+    .gesture-icon,
+    .privacy-icon,
+    .settings-option-icon,
+    .visual-icon-large
+  ) {
+  border: 1px solid var(--eq-console-btn-border);
+  background: var(--eq-console-btn);
+  color: var(--eq-console-gold);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+#app .guide-view .feature-list-item .app-icon {
+  color: var(--eq-console-gold);
+}
+
+#app .guide-view .step-line {
+  background: var(--eq-screen-border);
+}
+
+#app .guide-view .numbered-steps li {
+  border-color: var(--eq-screen-border);
+}
+
+/* ---------- Mehr Kontrast gewünscht ---------- */
+@media (prefers-contrast: more) {
+  #app :is(.gallery-view, .guide-view) :is(.gallery-card, .section, .cta-section) {
+    box-shadow: none;
+  }
+}
+
+/* ---------- Erzwungene Farben (Windows-Kontrastmodus) ---------- */
+@media (forced-colors: active) {
+  #app .gallery-view .tb-btn.tb-btn--active {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  #app .gallery-view .gallery-card:is(.selected, .multi-selected) {
+    outline-color: Highlight;
+  }
+}
+
+/* ---------- Schmale Ansicht ---------- */
+@media (max-width: 560px) {
+  #app :is(.gallery-view, .guide-view) {
+    gap: 10px;
+    margin-block: 12px 24px;
+    padding: 8px;
+    border-radius: 18px;
+  }
+
+  #app .gallery-view {
+    width: calc(100% - 16px);
+  }
+
+  #app .gallery-view :is(.gallery-grid, .empty-state) {
+    padding: 8px;
+  }
+
+  #app .guide-view .hero-section {
+    padding: 24px 12px;
+  }
+}

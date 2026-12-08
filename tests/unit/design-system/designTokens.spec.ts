@@ -96,9 +96,16 @@ const ALLOWED_Z_INDEX = new Set([
  * Radien und eigene Farben (Metallplatte, Goldknöpfe). Sie stehen gesammelt in dieser
  * einen Datei und gelten nur unter #app .editor-view; Geltungsbereich und Kontraste
  * prüft consoleStage.spec.ts. Schrift, Ebenen und --ds-* Verweise werden weiter geprüft.
+ * Etappe 6 (Kodini 2026-12-08: Galerie und Anleitung im selben Muster) kommt als zweite
+ * Datei dazu, begrenzt auf #app .gallery-view und #app .guide-view
+ * (consolePagesStage.spec.ts).
  */
-const CONSOLE_STAGE = 'styles/kodini-console-stage5.css: ';
-const notConsoleStage = (hit: string): boolean => !hit.startsWith(CONSOLE_STAGE);
+const CONSOLE_STAGES = [
+  'styles/kodini-console-stage5.css: ',
+  'styles/kodini-console-pages-stage6.css: ',
+];
+const notConsoleStage = (hit: string): boolean =>
+  !CONSOLE_STAGES.some((stage) => hit.startsWith(stage));
 
 function collect(dir: string, out: string[] = []): string[] {
   for (const entry of readdirSync(dir)) {
