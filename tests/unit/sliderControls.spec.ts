@@ -38,6 +38,19 @@ describe('SliderField', () => {
     expect(w.find('.slider-field__reset').exists()).toBe(true);
   });
 
+  it('gibt den Füllstand der Spur als CSS-Variablen aus (vom Anfang bzw. vom Nullpunkt)', () => {
+    const style = (props: Record<string, unknown>) =>
+      mountField(props).find('input[type="range"]').attributes('style');
+    expect(style({ modelValue: 50, min: 0, max: 200 })).toContain('--slider-fill-start: 0%');
+    expect(style({ modelValue: 50, min: 0, max: 200 })).toContain('--slider-fill-end: 25%');
+    // Bereich um null: Füllung zwischen Nullpunkt (50 %) und Daumen
+    expect(style({ modelValue: -90, min: -180, max: 180 })).toContain('--slider-fill-start: 25%');
+    expect(style({ modelValue: -90, min: -180, max: 180 })).toContain('--slider-fill-end: 50%');
+    expect(style({ modelValue: 90, min: -180, max: 180 })).toContain('--slider-fill-end: 75%');
+    // Werte außerhalb des Bereichs bleiben auf der Spur
+    expect(style({ modelValue: 500, min: 0, max: 200 })).toContain('--slider-fill-end: 100%');
+  });
+
   it('hat ohne Standardwert keinen Reset-Button', () => {
     expect(mountField().find('.slider-field__reset').exists()).toBe(false);
   });
