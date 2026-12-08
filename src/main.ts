@@ -14,6 +14,7 @@ import './styles/kodini-header-stage2.css';
 import './styles/kodini-controls-stage3.css';
 import './styles/kodini-workspace-stage4.css';
 import './styles/kodini-console-stage5.css';
+import './styles/kodini-console-pages-stage6.css';
 import { logger } from '@/utils/logger';
 
 /**
