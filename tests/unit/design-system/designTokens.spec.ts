@@ -89,6 +89,16 @@ const ALLOWED_Z_INDEX = new Set([
   'components/gallery/GalleryPreviewDialog.vue: z-index: 10000',
 ]);
 
+/**
+ * Bewusste Ausnahme (Etappe 5, Entscheidung Kodini 2026-12-08): Der Konsolen-Look des
+ * Editors nach dem Vorbild des MP3 Konverters braucht Verläufe, eigene Schatten, größere
+ * Radien und eigene Farben (Metallplatte, Goldknöpfe). Sie stehen gesammelt in dieser
+ * einen Datei und gelten nur unter #app .editor-view; Geltungsbereich und Kontraste
+ * prüft consoleStage.spec.ts. Schrift, Ebenen und --ds-* Verweise werden weiter geprüft.
+ */
+const CONSOLE_STAGE = 'styles/kodini-console-stage5.css: ';
+const notConsoleStage = (hit: string): boolean => !hit.startsWith(CONSOLE_STAGE);
+
 function collect(dir: string, out: string[] = []): string[] {
   for (const entry of readdirSync(dir)) {
     const full = join(dir, entry);
@@ -162,7 +172,9 @@ describe('Design-Tokens in allen Styles', () => {
     const hits = find(
       /#[0-9a-f]{3,8}\b|rgba?\([^)]*\)|hsla?\([^)]*\)/gi,
       (m) => !NEUTRAL.test(m[0].toLowerCase())
-    ).filter((hit) => !ALLOWED_COLORS.has(hit));
+    )
+      .filter(notConsoleStage)
+      .filter((hit) => !ALLOWED_COLORS.has(hit));
     expect(hits).toEqual([]);
   });
 
@@ -185,7 +197,9 @@ describe('Design-Tokens in allen Styles', () => {
     const hits = find(
       /border(-[a-z]+)*-radius:\s*([^;]+)/g,
       (m) => !/^calc\(/.test((m[2] ?? '').trim()) && /\b[1-9][0-9]*(px|%|rem)/.test(m[2] ?? '')
-    ).filter((hit) => !ALLOWED_RADII.has(hit));
+    )
+      .filter(notConsoleStage)
+      .filter((hit) => !ALLOWED_RADII.has(hit));
     expect(hits).toEqual([]);
   });
 
@@ -197,7 +211,9 @@ describe('Design-Tokens in allen Styles', () => {
       if (value === 'inset var(--ds-focus-ring)') return false;
       // 1-px-Rahmen und 2-px-Einfügemarke (Drag & Drop in UiFileList)
       return !/^inset 0 (0 0 1px|-?2px 0) var\(--ds-[\w-]+\)$/.test(value);
-    }).filter((hit) => !ALLOWED_SHADOWS.has(hit));
+    })
+      .filter(notConsoleStage)
+      .filter((hit) => !ALLOWED_SHADOWS.has(hit));
     expect(shadows).toEqual([]);
     expect(
       find(/text-shadow:|backdrop-filter:|drop-shadow\(/g).filter(
@@ -210,7 +226,9 @@ describe('Design-Tokens in allen Styles', () => {
     const hits = find(
       /[a-z-]*gradient\([^;]*/g,
       (m) => !/transparent|rgba?\(\s*(0\s*,\s*0\s*,\s*0|255\s*,\s*255\s*,\s*255)/.test(m[0])
-    ).filter((hit) => !ALLOWED_GRADIENTS.has(hit));
+    )
+      .filter(notConsoleStage)
+      .filter((hit) => !ALLOWED_GRADIENTS.has(hit));
     expect(hits).toEqual([]);
   });
 

@@ -10,6 +10,7 @@
         type="range"
         class="slider-field__range"
         :class="trackClass"
+        :style="fillStyle"
         :min="min"
         :max="max"
         :step="step"
@@ -121,6 +122,24 @@ const trackClass = computed(() => {
   const spansZero = props.min < 0 && props.max > 0;
   const variant = props.variant === 'default' && spansZero ? 'center' : props.variant;
   return variant === 'default' ? null : `slider-field__range--${variant}`;
+});
+
+/**
+ * Füllstand der Spur in Prozent als CSS-Variablen (für Themes, die den Wert auf
+ * der Spur zeigen, siehe kodini-console-stage5.css). Bereiche um null füllen
+ * vom Nullpunkt bis zum Daumen, alle anderen vom Anfang bis zum Daumen.
+ */
+const fillStyle = computed(() => {
+  const span = props.max - props.min;
+  if (!(span > 0)) return undefined;
+  const percent = (value: number): number =>
+    Math.min(100, Math.max(0, ((value - props.min) / span) * 100));
+  const thumb = percent(Number.isFinite(props.modelValue) ? props.modelValue : props.min);
+  const origin = props.min < 0 && props.max > 0 ? percent(0) : 0;
+  return {
+    '--slider-fill-start': `${Math.min(origin, thumb)}%`,
+    '--slider-fill-end': `${Math.max(origin, thumb)}%`,
+  };
 });
 
 function onRangeInput(event: Event) {
