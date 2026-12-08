@@ -122,7 +122,7 @@
         <div class="presets-showcase">
           <div v-for="preset in presets" :key="preset" class="preset-card">
             <div class="preset-icon"><AppIcon :name="getPresetIcon(preset)" :size="20" /></div>
-            <span class="preset-name">{{ $t(`guide.presets.list.${preset}`) }}</span>
+            <span class="preset-name">{{ $t(`presets.${preset}`) }}</span>
           </div>
         </div>
         <div class="tip-box tip-box-light">
@@ -276,7 +276,7 @@
             <h3>{{ $t('guide.export.formatsTitle') }}</h3>
             <div class="format-badges-row">
               <span
-                v-for="format in ['PNG', 'JPEG', 'WebP', 'GIF', 'TIFF', 'PDF']"
+                v-for="format in exportFormats"
                 :key="format"
                 class="format-badge format-badge-large"
               >
@@ -445,7 +445,7 @@
               <div v-for="shortcut in historyShortcuts" :key="shortcut.label" class="shortcut-item">
                 <div class="shortcut-keys">
                   <template v-for="(key, i) in shortcut.keys" :key="key">
-                    <span v-if="i > 0" class="shortcut-plus">+</span>
+                    <span v-if="i > 0" class="shortcut-plus">{{ shortcut.separator ?? '+' }}</span>
                     <kbd>{{ key }}</kbd>
                   </template>
                 </div>
@@ -495,23 +495,22 @@
 <script setup lang="ts">
 import GuideSectionHeader from '@/components/guide/GuideSectionHeader.vue';
 import AppIcon from '@/components/ui/AppIcon.vue';
+import { FORMAT_INFO, SUPPORTED_FORMATS } from '@/utils/formatInfo';
 
-const presets = [
-  'original',
-  'vibrant',
-  'vintage',
-  'blackWhite',
-  'dramatic',
-  'soft',
-  'warm',
-  'cool',
-];
+// Exportformate aus der Format-Liste des Editors; jpg und tif sind nur zweite Schreibweisen.
+const exportFormats = SUPPORTED_FORMATS.filter(
+  (format) => format !== 'jpg' && format !== 'tif'
+).map((format) => FORMAT_INFO[format].name);
+
+// Auswahl aus den echten Presets des Editors (composables/presets/defaultPresets.ts);
+// die Namen kommen aus presets.<id>, damit Anleitung und Editor gleich heißen.
+const presets = ['normal', 'vivid', 'vintage', 'bw', 'dramatic', 'soft', 'warm', 'cold'];
 
 const uploadMethods = {
   dragDrop: { icon: 'fas fa-mouse-pointer' },
   fileSelect: { icon: 'fas fa-folder-open' },
-  url: { icon: 'fas fa-link' },
-  demo: { icon: 'fas fa-image' },
+  clipboard: { icon: 'fas fa-clipboard' },
+  gallery: { icon: 'fas fa-images' },
 };
 
 const filters = [
@@ -555,7 +554,7 @@ const galleryFeatures = [
 ];
 
 const collageFeatures = [
-  { key: 'addLayer', icon: 'fas fa-plus-circle' },
+  { key: 'manage', icon: 'fas fa-clone' },
   { key: 'drag', icon: 'fas fa-arrows-alt' },
   { key: 'resize', icon: 'fas fa-expand-arrows-alt' },
   { key: 'order', icon: 'fas fa-layer-group' },
@@ -580,16 +579,16 @@ const batchFeatures = [
 
 const privacyFeatures = [
   { key: 'local', icon: 'fas fa-laptop' },
-  { key: 'noUpload', icon: 'fas fa-ban' },
+  { key: 'server', icon: 'fas fa-cloud-upload-alt' },
   { key: 'noAccount', icon: 'fas fa-user-slash' },
-  { key: 'offline', icon: 'fas fa-wifi' },
+  { key: 'noStorage', icon: 'fas fa-shield-alt' },
 ];
 
 // Tastenkürzel im Abschnitt "Verlauf" (Texte unter guide.history.*)
 const historyShortcuts = [
   { keys: ['Ctrl', 'Z'], label: 'guide.history.undo' },
   { keys: ['Ctrl', 'Y'], label: 'guide.history.redo' },
-  { keys: ['T'], label: 'guide.history.shortcuts.addText' },
+  { keys: ['H', 'V'], separator: '/', label: 'guide.history.shortcuts.flip' },
   { keys: ['Esc'], label: 'guide.history.shortcuts.escape' },
   { keys: ['Del'], label: 'guide.history.shortcuts.delete' },
   { keys: ['Ctrl', 'V'], label: 'guide.history.shortcuts.pasteImage' },
@@ -602,14 +601,14 @@ const settingsOptions = [
 
 function getPresetIcon(preset: string) {
   const icons: Partial<Record<string, string>> = {
-    original: 'palette',
-    vibrant: 'paint-brush',
+    normal: 'palette',
+    vivid: 'paint-brush',
     vintage: 'image',
-    blackWhite: 'adjust',
+    bw: 'adjust',
     dramatic: 'bolt',
     soft: 'cloud',
     warm: 'sun',
-    cool: 'moon',
+    cold: 'moon',
   };
   return icons[preset] || 'magic';
 }

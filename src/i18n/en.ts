@@ -1167,8 +1167,8 @@ const en: LocaleMessages = {
       methods: {
         dragDrop: 'Drag an image directly into the editor (Drag & Drop)',
         fileSelect: 'Click "Upload Image" and select a file',
-        url: 'Load an image via URL',
-        demo: 'Use the demo image to try out',
+        clipboard: 'Paste an image from the clipboard with Ctrl+V',
+        gallery: 'Send an image from the gallery to the editor',
       },
     },
     filters: {
@@ -1192,7 +1192,7 @@ const en: LocaleMessages = {
         description: 'Converts the image to black and white',
       },
       sepia: {
-        title: 'Sepia/Warmth',
+        title: 'Sepia',
         description: 'Gives the image a warm, nostalgic brown tone',
       },
       sharpness: {
@@ -1203,26 +1203,16 @@ const en: LocaleMessages = {
     presets: {
       title: 'Presets',
       description:
-        'Choose a ready-made preset for quick image effects. You can also create and save your own presets.',
-      list: {
-        original: 'Original',
-        vibrant: 'Vibrant',
-        vintage: 'Vintage',
-        blackWhite: 'Black & White',
-        dramatic: 'Dramatic',
-        soft: 'Soft',
-        warm: 'Warm',
-        cool: 'Cool',
-      },
-      tip: 'Tip: Create your own presets to save your favorite settings and apply them quickly.',
+        'Choose a ready-made preset for quick image effects. This is a selection. You can also save your own presets.',
+      tip: 'Tip: Save your favorite settings as your own preset. Your presets can be exported to a file and imported again.',
     },
     crop: {
       title: 'Crop',
       description:
         'Use the crop function to select a specific area of your image and remove the rest.',
       steps: {
-        step1: 'Click the "Crop" button in the toolbar',
-        step2: 'Draw a frame around the desired area with your mouse',
+        step1: 'Click "Crop" in the "Image" tab on the right',
+        step2: 'Draw a frame around the desired area with your mouse or finger',
         step3: 'Adjust the frame if needed',
         step4: 'Click "Confirm" to crop the image',
       },
@@ -1232,7 +1222,7 @@ const en: LocaleMessages = {
       description: 'Rotate, flip, and zoom your image as you like.',
       rotate: {
         title: 'Rotate',
-        description: 'Rotate the image by 90° or 180° in any direction',
+        description: 'Rotate the image in 90° steps, by 180° or freely with the slider',
       },
       flip: {
         title: 'Flip',
@@ -1274,15 +1264,17 @@ const en: LocaleMessages = {
       title: 'Export & Download',
       description: 'Save your edited image in various formats.',
       steps: {
-        step1: 'Click the "Download" button',
-        step2: 'Choose the desired file format',
-        step3: 'The image will be downloaded automatically',
+        step1: 'Choose the file format under "Format" on the left and, if needed, the quality',
+        step2: 'Click "Download"',
+        step3:
+          'Choose where to save. If your browser does not support this, the file goes to your downloads folder',
       },
       formatsTitle: 'Available Export Formats',
     },
     gallery: {
       title: 'Gallery',
-      description: 'In the gallery you can store and manage multiple images.',
+      description:
+        'In the gallery you collect and manage multiple images. The images stay until you reload or close the page.',
       features: {
         upload: 'Upload multiple images at once',
         preview: 'View images in a preview',
@@ -1296,25 +1288,24 @@ const en: LocaleMessages = {
       description:
         'In collage mode you can place multiple images on top of each other to create a creative composition.',
       features: {
-        addLayer: 'Add more images as layers',
+        manage: 'Duplicate, hide or delete layers',
         drag: 'Freely position layers on the canvas',
         resize: 'Resize each layer independently',
         order: 'Change the order of layers',
         background: 'Choose the canvas background color',
-        merge: 'Merge all layers into the final image',
+        merge: 'On download, all layers are merged into one image',
       },
-      tip: 'Tip: Activate collage mode via the button in the editor toolbar.',
+      tip: 'Tip: In the gallery, use "Multi-Select" to pick at least two images and click "Create Collage".',
     },
     mobile: {
       title: 'Mobile Controls',
-      description:
-        'The editor is fully optimized for touch devices – all features are available on smartphones and tablets.',
+      description: 'The editor can also be used by touch on smartphones and tablets.',
       gestures: {
         title: 'Touch Gestures',
         pinch: 'Spread or pinch two fingers to zoom',
-        drag: 'Drag with one finger to pan the image',
+        drag: 'Drag texts, shapes and collage layers with one finger',
         doubleTap: 'Double-tap on text to edit it',
-        longPress: 'Long press opens editing options',
+        longPress: 'Long press on a text opens text editing',
         tap: 'Tap on text to select it',
       },
     },
@@ -1331,25 +1322,26 @@ const en: LocaleMessages = {
       link: 'Go to Batch Processing',
     },
     privacy: {
-      title: 'Privacy & Local Processing',
+      title: 'Privacy & Processing',
       description:
-        'All image processing happens directly in your browser – no images are uploaded to servers. Your data stays on your device at all times.',
+        'Editing and common formats such as JPG, PNG, WebP and PDF run directly in your browser. For TIFF, GIF, AVIF, SVG and camera RAW, your image is sent encrypted to our server in Germany, converted there and not stored.',
       features: {
-        local: 'Fully local processing in the browser',
-        noUpload: 'No uploads to external servers',
+        local: 'Editing and JPG, PNG, WebP and PDF directly in the browser',
+        server: 'TIFF, GIF, AVIF, SVG and RAW via our server in Germany',
         noAccount: 'No account or login required',
-        offline: 'Works offline after the first load',
+        noStorage: 'The server does not store your images',
       },
     },
     history: {
       title: 'History (Undo/Redo)',
-      description: 'All your editing steps are saved. You can undo or redo changes at any time.',
+      description:
+        'The editor remembers up to 50 editing steps. You can undo or redo changes at any time.',
       undo: 'Undo',
       redo: 'Redo',
       shortcuts: {
-        addText: 'Add text',
-        escape: 'Deselect / Cancel',
-        delete: 'Delete selected element',
+        flip: 'Flip horizontally or vertically',
+        escape: 'Exit the drawing tool',
+        delete: 'Delete the selected text or shape',
         pasteImage: 'Paste image from clipboard',
       },
     },
