@@ -122,13 +122,27 @@ describe.each([
 describe('Konsolen-Etappe: gefüllte Goldbuttons', () => {
   const gradient = (token: string) => layout.match(new RegExp(`${token}:\\s*([^;]+);`))?.[1] ?? '';
 
-  it('hell: dunkelgoldener Verlauf mit weisser Schrift, jeder Stopp >= 4,5:1', () => {
+  it('hell: heller Goldknopf mit weisser Schrift und dunkler Kontur (Variante B)', () => {
+    // Entscheidung Kodini 2026-12-08: Weiss auf Hellgold erreicht als Farbpaar 4,5:1 nicht.
+    // Dafür tragen Schrift und Symbole eine dunkle Kontur; sie muss zu Weiss >= 4,5:1 haben.
     expect(light['--eq-on-knob']).toBe('#ffffff');
-    expect(light['--eq-knob-face']).toBe('var(--bild-layout-gold-gradient)');
-    expect(light['--eq-knob-face-hover']).toBe('var(--bild-layout-gold-gradient-hover)');
-    for (const token of ['--bild-layout-gold-gradient', '--bild-layout-gold-gradient-hover']) {
-      expect(worst('#ffffff', gradient(token)), token).toBeGreaterThanOrEqual(4.5);
-    }
+    expect(light['--eq-knob-face']).toBe('var(--bild-layout-knob-gold)');
+    expect(light['--eq-knob-face-hover']).toBe('var(--bild-layout-knob-gold-hover)');
+    const contour = gradient('--bild-layout-knob-contour');
+    expect(stops(contour).length).toBeGreaterThanOrEqual(2);
+    expect(worst('#ffffff', contour)).toBeGreaterThanOrEqual(4.5);
+    expect(worst('#ffffff', gradient('--bild-layout-knob-icon-contour'))).toBeGreaterThanOrEqual(
+      4.5
+    );
+    const body = css.replace(/\s+/g, ' ');
+    expect(body).toMatch(
+      /:root\[data-theme='light'\] #app \.editor-view :is\([^)]*\.tb-btn--primary[^)]*\) \{ text-shadow: var\(--bild-layout-knob-contour\); \}/
+    );
+    expect(body).toMatch(/svg \{ filter: var\(--bild-layout-knob-icon-contour\); \}/);
+    // Rahmen grenzt den hellen Knopf von der hellen Konsole ab
+    expect(
+      worst(color(light, '--eq-knob-border'), light['--eq-console-bg'])
+    ).toBeGreaterThanOrEqual(3);
   });
 
   it('dunkel: heller Goldknopf mit dunkler Schrift, jeder Stopp >= 4,5:1', () => {

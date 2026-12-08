@@ -234,6 +234,29 @@ body
   background-image: var(--bild-layout-gold-gradient-hover) !important;
 }
 
+/* Helles Theme: aktive Sprache als heller Goldknopf mit weisser Schrift und dunkler
+   Kontur, wie die Goldknöpfe des Editors (Entscheidung Kodini 2026-12-08, Variante B) */
+:root[data-theme='light']
+  body
+  > :not(#app):not(#overlay-root):not(script):not(.cookie-banner):not(.cookie-consent):not(
+    [class*='cookie']
+  )
+  .global-nav-lang-switcher
+  .global-nav-lang-btn.active {
+  background-image: var(--bild-layout-knob-gold) !important;
+  text-shadow: var(--bild-layout-knob-contour) !important;
+}
+
+:root[data-theme='light']
+  body
+  > :not(#app):not(#overlay-root):not(script):not(.cookie-banner):not(.cookie-consent):not(
+    [class*='cookie']
+  )
+  .global-nav-lang-switcher
+  .global-nav-lang-btn.active:hover {
+  background-image: var(--bild-layout-knob-gold-hover) !important;
+}
+
 html {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;

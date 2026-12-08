@@ -10,8 +10,10 @@
  * (geprüft in tests/unit/design-system/consoleStage.spec.ts).
  *
  * Barrierefreiheit: Textpaare >= 4,5:1, Bedienelemente und Fokus >= 3:1 (WCAG 2.1 AA).
- * Gefüllte Goldbuttons: im hellen Theme dunkelgold mit weisser Schrift (wie in
- * allen KodiniTools), im dunklen Theme heller Goldknopf mit dunkler Schrift.
+ * Gefüllte Goldbuttons sind in beiden Themes helle Goldknöpfe: im dunklen Theme mit
+ * dunkler Schrift, im hellen Theme mit weisser Schrift und dunkler Kontur
+ * (Entscheidung Kodini 2026-12-08, Variante B). Weiss auf Hellgold erreicht als
+ * Farbpaar 4,5:1 nicht; die Kontur (#4a2f0a, zu Weiss 12:1) hält die Schrift lesbar.
  */
 
 /* ---------- Konsolen-Variablen (wie .converter-page.eq-look) ---------- */
@@ -84,9 +86,9 @@
   --eq-lcd-grid:
     repeating-linear-gradient(90deg, rgba(20, 33, 58, 0.05) 0 1px, transparent 1px 11.11%),
     repeating-linear-gradient(0deg, rgba(20, 33, 58, 0.05) 0 1px, transparent 1px 25%);
-  --eq-knob-face: var(--bild-layout-gold-gradient);
-  --eq-knob-face-hover: var(--bild-layout-gold-gradient-hover);
-  --eq-knob-border: #4a2f0a;
+  --eq-knob-face: var(--bild-layout-knob-gold);
+  --eq-knob-face-hover: var(--bild-layout-knob-gold-hover);
+  --eq-knob-border: #7a5218;
   --eq-on-knob: #ffffff;
   --eq-rail-dark: #5a6373;
   --eq-rail-blue: #0f5aa8;
@@ -283,6 +285,38 @@
   box-shadow:
     0 2px 4px rgba(20, 33, 58, 0.25),
     inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* Helles Theme: weisse Schrift und Symbole mit dunkler Kontur auf dem hellen Goldknopf */
+:root[data-theme='light']
+  #app
+  .editor-view
+  :is(
+    .tb-btn--primary,
+    .tb-btn--success,
+    .ui-button--primary,
+    .ui-icon-button--primary,
+    .btn.btn-success,
+    .transform-btn.crop-confirm-btn,
+    .distort-btn.primary
+  ) {
+  text-shadow: var(--bild-layout-knob-contour);
+}
+
+:root[data-theme='light']
+  #app
+  .editor-view
+  :is(
+    .tb-btn--primary,
+    .tb-btn--success,
+    .ui-button--primary,
+    .ui-icon-button--primary,
+    .btn.btn-success,
+    .transform-btn.crop-confirm-btn,
+    .distort-btn.primary
+  )
+  svg {
+  filter: var(--bild-layout-knob-icon-contour);
 }
 
 /* ---------- „Größe ändern“: gebürstete Metallplatte ---------- */
