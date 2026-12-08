@@ -57,4 +57,16 @@ describe('Button-Verlauf', () => {
       'background-image: var(--bild-layout-gold-gradient-hover) !important;'
     );
   });
+
+  it('aktive Sprache im hellen Theme: heller Goldknopf, weisse Schrift mit dunkler Kontur', () => {
+    const body = globalScss.replace(/\s+/g, ' ');
+    expect(body).toMatch(
+      /:root\[data-theme='light'\] body > [^{]*\.global-nav-lang-btn\.active \{ background-image: var\(--bild-layout-knob-gold\) !important; text-shadow: var\(--bild-layout-knob-contour\) !important; \}/
+    );
+    const contour = tokens.match(/--bild-layout-knob-contour:\s*([^;]+);/)?.[1] ?? '';
+    const colors = contour.match(/#[0-9a-f]{6}/gi) ?? [];
+    expect(colors.length).toBeGreaterThanOrEqual(2);
+    for (const color of colors)
+      expect(1.05 / (luminance(color) + 0.05)).toBeGreaterThanOrEqual(4.5);
+  });
 });

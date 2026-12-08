@@ -11,6 +11,25 @@
      KodiniTools (Equalizer-19-Muster); weisse Schrift bleibt in jedem Stopp >= 4,5:1 */
   --bild-layout-gold-gradient: linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%);
   --bild-layout-gold-gradient-hover: linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%);
+  /* Heller Goldknopf (Konsolen-Look, Vorbild MP3 Konverter). Im hellen Theme trägt er
+     weisse Schrift mit dunkler Kontur (Entscheidung Kodini 2026-12-08, Variante B):
+     das reine Farbpaar Weiss/Hellgold erreicht 4,5:1 nicht, die Kontur hält die Schrift lesbar. */
+  --bild-layout-knob-gold: linear-gradient(
+    180deg,
+    #f7dca0 0%,
+    #d9a856 38%,
+    #b07a2c 62%,
+    #e2b56a 100%
+  );
+  --bild-layout-knob-gold-hover: linear-gradient(
+    180deg,
+    #fbe6b8 0%,
+    #e2b56a 38%,
+    #bd8838 62%,
+    #ebc17c 100%
+  );
+  --bild-layout-knob-contour: 0 0 2px #4a2f0a, 0 1px 2px #4a2f0a, 0 0 1px #4a2f0a;
+  --bild-layout-knob-icon-contour: drop-shadow(0 0 1px #4a2f0a) drop-shadow(0 1px 1px #4a2f0a);
   /* Startseiten-Überschrift: Gold für den Einstieg, Logo-Blau für den Produktnamen.
      Im dunklen Theme hellere Töne, sonst kaum lesbar auf Navy (#0a1324). */
   --bild-hero-title-gold: #c9984d;

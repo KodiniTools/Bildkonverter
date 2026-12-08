@@ -71,7 +71,8 @@ const ALLOWED_SHADOWS = new Set([
   // Altlast: doppelter Auswahlring bzw. 2-px-Innenlinie, gemeldet
   'components/features/shapes/ColorField.vue: box-shadow: 0 0 0 2px var(--ds-surface-1), 0 0 0 3px var(--ds-accent)',
   'views/FaqView.vue: box-shadow: inset 0 0 0 2px var(--ds-accent)',
-  // Druckansicht setzt Schatten zurück (text-shadow: none)
+  // Druckansicht setzt Schatten zurück (text-shadow: none); aktive Sprache im hellen Theme:
+  // dunkle Kontur um die weisse Schrift auf dem hellen Goldknopf (Kodini 2026-12-08, Variante B)
   'styles/global.scss: text-shadow:',
 ]);
 const ALLOWED_Z_INDEX = new Set([
@@ -216,9 +217,9 @@ describe('Design-Tokens in allen Styles', () => {
       .filter((hit) => !ALLOWED_SHADOWS.has(hit));
     expect(shadows).toEqual([]);
     expect(
-      find(/text-shadow:|backdrop-filter:|drop-shadow\(/g).filter(
-        (hit) => !ALLOWED_SHADOWS.has(hit)
-      )
+      find(/text-shadow:|backdrop-filter:|drop-shadow\(/g)
+        .filter(notConsoleStage)
+        .filter((hit) => !ALLOWED_SHADOWS.has(hit))
     ).toEqual([]);
   });
 
