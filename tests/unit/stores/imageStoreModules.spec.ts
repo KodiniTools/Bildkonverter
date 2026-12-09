@@ -1,8 +1,9 @@
 /** imageStore nach der Aufteilung: gleiche API, Teilmodule unter stores/image/ */
 import { createPinia, setActivePinia } from 'pinia';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { ref, shallowRef } from 'vue';
+import { ref, shallowRef, toRaw } from 'vue';
 import { useImageStore } from '@/stores/imageStore';
+import { DEFAULT_FILTERS } from '@/composables/useFilterManagement';
 import type {
   DrawSetting,
   DrawTool,
@@ -74,6 +75,7 @@ const API = [
   'undo',
   'redo',
   'serializeImageLayers',
+  'replaceImageLayerImage',
   'restoreImageLayers',
 ];
 
@@ -208,13 +210,33 @@ describe('useImageLayers', () => {
     l.deleteImageLayer(dup.id);
     expect(ctx.selectedLayerId.value).toBe('a');
 
-    // Aufrufer (useLayerPanel.updateFilter) übergeben immer den vollständigen Filtersatz
+    // Aufrufer übergeben immer den vollständigen Filtersatz
     const filters = { ...ctx.imageLayers.value.at(-1)!.filters, contrast: 120 };
     l.updateImageLayer('a', { filters });
     expect(ctx.imageLayers.value.at(-1)!.filters).toMatchObject({ brightness: 100, contrast: 120 });
 
     expect(l.serializeImageLayers().every((x) => x.image === null)).toBe(true);
     expect(l.imageLayerCount.value).toBe(2);
+  });
+
+  it('neue Ebenen haben den vollen Filtersatz des Editors', () => {
+    expect(layer('a').filters).toEqual(DEFAULT_FILTERS);
+  });
+
+  it('ersetzt das Bild einer Ebene, Lage und Filter bleiben', () => {
+    const ctx = context();
+    const l = useImageLayers(ctx);
+    ctx.imageLayers.value = [layer('a', { x: 7, width: 33 })];
+    ctx.imageLayers.value[0]!.filters.exposure = 20;
+    const next = img(100, 50);
+    expect(l.replaceImageLayerImage('a', next, 'blob:neu')).toBe(true);
+    const a = ctx.imageLayers.value[0]!;
+    expect(toRaw(a.image)).toBe(next);
+    expect(a.url).toBe('blob:neu');
+    expect(a.x).toBe(7);
+    expect(a.width).toBe(33);
+    expect(a.filters.exposure).toBe(20);
+    expect(l.replaceImageLayerImage('fehlt', next, 'blob:x')).toBe(false);
   });
 });
 

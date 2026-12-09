@@ -4,11 +4,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { computed, reactive, ref, type Component } from 'vue';
 import { createI18n } from 'vue-i18n';
 import de from '@/i18n/de';
+import { DEFAULT_FILTERS } from '@/composables/useFilterManagement';
 import { LAYER_PANEL_KEY } from '@/composables/useLayerPanel';
 import { useLayerPanelContext, type ImageLayer } from '@/composables/layers/useLayerPanelContext';
 import LayersTab from '@/components/features/layer-control/LayersTab.vue';
 import LayerListSection from '@/components/features/layer-control/LayerListSection.vue';
-import LayerBackgroundSection from '@/components/features/layer-control/LayerBackgroundSection.vue';
 import LayerTransformSection from '@/components/features/layer-control/LayerTransformSection.vue';
 import LayerShadowSection from '@/components/features/layer-control/LayerShadowSection.vue';
 
@@ -27,7 +27,7 @@ const layer = (id: string, patch: Partial<ImageLayer> = {}): ImageLayer => ({
   visible: true,
   flipX: false,
   flipY: false,
-  filters: { brightness: 100, contrast: 100, saturation: 100, grayscale: 0 },
+  filters: { ...DEFAULT_FILTERS },
   ...patch,
 });
 
@@ -43,16 +43,10 @@ function context(selectedId: string | null = 'b') {
     activeTab: ref('layers'),
     maintainAspectRatio: ref(true),
     openSections: reactive({
-      canvas: true,
       transform: true,
-      filters: true,
       border: true,
       shadow: true,
     }),
-    quickColors: [
-      { value: '#ffffff', label: 'Weiß' },
-      { value: 'transparent', label: 'Transparent' },
-    ],
     selectedLayer: computed(() => layers.value.find((l) => l.id === selectedId) ?? null),
     reversedLayers: computed(() => [...layers.value].reverse()),
     layerBorder: computed(() => ({ width: 0, color: '#000000', radius: 0 })),
@@ -65,7 +59,6 @@ function context(selectedId: string | null = 'b') {
       opacity: 50,
     }),
     toggleSection: vi.fn(),
-    updateBackgroundColor: vi.fn(),
     selectLayer: vi.fn(),
     toggleVisibility: vi.fn(),
     deleteLayer: vi.fn(),
@@ -75,10 +68,8 @@ function context(selectedId: string | null = 'b') {
     updateSize: vi.fn(),
     rotateBy: vi.fn(),
     toggleFlip: vi.fn(),
-    updateFilter: vi.fn(),
     updateBorder: vi.fn(),
     updateShadow: vi.fn(),
-    resetLayerFilters: vi.fn(),
   };
 }
 
@@ -126,18 +117,6 @@ describe('LayerListSection', () => {
   });
 });
 
-describe('LayerBackgroundSection', () => {
-  it('setzt Hintergrundfarbe aus Schnellfarbe und Textfeld', async () => {
-    const { w, ctx } = mountWith(LayerBackgroundSection);
-    await w.findAll('.color-swatch')[1]!.trigger('click');
-    expect(ctx.updateBackgroundColor).toHaveBeenCalledWith('transparent');
-    await w.get('input.color-text-input').setValue('#123456');
-    expect(ctx.updateBackgroundColor).toHaveBeenCalledWith('#123456');
-    await w.get('.section-header').trigger('click');
-    expect(ctx.toggleSection).toHaveBeenCalledWith('canvas');
-  });
-});
-
 describe('LayerTransformSection', () => {
   it('rundet Position/Größe und meldet Eingaben', async () => {
     const { w, ctx } = mountWith(LayerTransformSection);
@@ -167,15 +146,16 @@ describe('LayerShadowSection', () => {
 });
 
 describe('LayersTab', () => {
-  it('zeigt ohne Auswahl nur Liste, Hintergrund und Hinweis', () => {
+  it('zeigt ohne Auswahl nur Liste und Hinweis', () => {
     const { w } = mountWith(LayersTab, context(null));
-    expect(w.findAll('.panel-section')).toHaveLength(3);
+    expect(w.findAll('.panel-section')).toHaveLength(2);
     expect(w.find('.hint-text').exists()).toBe(true);
   });
 
-  it('zeigt mit Auswahl alle sechs Abschnitte', () => {
+  it('zeigt mit Auswahl Liste, Transformieren, Umrandung und Schatten (Filter und Hintergrund stellen die Editor-Panels ein)', () => {
     const { w } = mountWith(LayersTab);
-    expect(w.findAll('.panel-section')).toHaveLength(6);
+    expect(w.findAll('.panel-section')).toHaveLength(4);
+    expect(w.text()).not.toContain('Filter zurücksetzen');
     expect(w.find('.hint-text').exists()).toBe(false);
   });
 });

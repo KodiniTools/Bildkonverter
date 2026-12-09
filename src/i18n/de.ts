@@ -484,6 +484,10 @@ const de = {
       opacity: 'Deckkraft',
       hint: 'Bild laden um Hintergrund anzupassen',
     },
+    layerTarget: {
+      active: 'Die Werkzeuge hier bearbeiten die Ebene „{name}“.',
+      none: 'Wähle rechts eine Ebene aus, um sie mit den Werkzeugen hier zu bearbeiten.',
+    },
     detach: {
       on: 'Als freie Ebene aktiv',
       off: 'Bild vom Hintergrund lösen',
@@ -1488,7 +1492,9 @@ const de = {
         'Diese Stelle ist zu dunkel oder zu hell. Bitte eine helle, graue Stelle wählen.',
       backgroundRemoved: 'Hintergrund entfernt. Der Export ist auf PNG mit Transparenz gestellt.',
       backgroundRemoveFailed: 'Der Hintergrund konnte nicht entfernt werden.',
-      backgroundCollage: 'Hintergrund entfernen geht nur im Einzelbild, nicht in der Collage.',
+      backgroundRemovedLayer: 'Hintergrund der Ebene entfernt.',
+      backgroundCollage: 'Bitte wähle zuerst rechts eine Ebene aus.',
+      whiteBalanceOutsideLayer: 'Bitte klicke auf eine Stelle der ausgewählten Ebene.',
       shared: 'Bild geteilt',
       shareFailed: 'Teilen fehlgeschlagen',
       shareUnsupported:
@@ -1602,18 +1608,6 @@ const de = {
       duplicate: 'Duplizieren',
       confirmDelete: 'Möchten Sie diesen Layer wirklich löschen?',
     },
-    background: {
-      title: 'Hintergrund',
-      color: 'Hintergrundfarbe',
-      transparent: 'Transparent',
-      white: 'Weiß',
-      black: 'Schwarz',
-      lightGray: 'Hellgrau',
-      gray: 'Grau',
-      red: 'Rot',
-      green: 'Grün',
-      blue: 'Blau',
-    },
     transform: {
       title: 'Transformieren',
       position: 'Position',
@@ -1626,14 +1620,6 @@ const de = {
       horizontal: 'Horizontal',
       vertical: 'Vertikal',
       opacity: 'Deckkraft',
-    },
-    filters: {
-      title: 'Filter',
-      brightness: 'Helligkeit',
-      contrast: 'Kontrast',
-      saturation: 'Sättigung',
-      grayscale: 'Graustufen',
-      reset: 'Filter zurücksetzen',
     },
     border: {
       title: 'Umrandung',

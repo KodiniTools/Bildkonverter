@@ -14,8 +14,9 @@ type Remove = (
   onProgress: (p: { phase: string; fraction?: number }) => void
 ) => Promise<unknown>;
 
-function setup(remove: Remove) {
+function setup(remove: Remove, extra: Record<string, unknown> = {}) {
   const deps = {
+    ...extra,
     currentImage: ref<unknown>({ naturalWidth: 4, naturalHeight: 3 }),
     isCollageMode: ref(false),
     background: ref({ color: '#ffffff', opacity: 100 }),
@@ -108,7 +109,51 @@ describe('useBackgroundRemoval', () => {
     expect(toast.error).toHaveBeenCalledWith('toast.editor.backgroundRemoveFailed');
   });
 
-  it('tut nichts ohne Bild und weist in der Collage darauf hin', async () => {
+  it('Collage: ersetzt nur das Bild der ausgewählten Ebene, Hintergrund und Format bleiben', async () => {
+    const layerImage = { naturalWidth: 8, naturalHeight: 6 };
+    const replace = vi.fn(() => true);
+    const remove = vi.fn(async () => ({
+      toBlob: (cb: (b: Blob | null) => void) => cb(new Blob(['x'], { type: 'image/png' })),
+    }));
+    const createObjectURL = vi.fn(() => 'blob:ebene-1');
+    const original = URL.createObjectURL;
+    URL.createObjectURL = createObjectURL;
+    try {
+      const { deps, api } = setup(remove as unknown as Remove, {
+        getLayerTarget: () => ({ image: layerImage, replace }),
+      });
+      deps.isCollageMode.value = true;
+      deps.currentImage.value = null;
+      expect(await api.removeImageBackground()).toBe(true);
+      expect(remove).toHaveBeenCalledWith(layerImage, expect.any(Function));
+      expect(replace).toHaveBeenCalledWith(
+        { src: 'blob:ebene-1', naturalWidth: 4, naturalHeight: 3 },
+        'blob:ebene-1'
+      );
+      expect(deps.background.value.opacity).toBe(100);
+      expect(deps.outputFormat.value).toBe('jpeg');
+      expect(deps.exportTransparent.value).toBe(false);
+      expect(deps.saveHistory).toHaveBeenCalledTimes(1);
+      expect(toast.success).toHaveBeenCalledWith('toast.editor.backgroundRemovedLayer');
+    } finally {
+      URL.createObjectURL = original;
+    }
+  });
+
+  it('Collage: Ebene inzwischen gelöscht → keine Historie', async () => {
+    const remove = vi.fn(async () => ({
+      toBlob: (cb: (b: Blob | null) => void) => cb(null),
+      toDataURL: () => 'data:image/png;base64,BBB',
+    }));
+    const { deps, api } = setup(remove as unknown as Remove, {
+      getLayerTarget: () => ({ image: {}, replace: () => false }),
+    });
+    deps.isCollageMode.value = true;
+    expect(await api.removeImageBackground()).toBe(false);
+    expect(deps.saveHistory).not.toHaveBeenCalled();
+  });
+
+  it('tut nichts ohne Bild und weist in der Collage ohne Ebene darauf hin', async () => {
     const remove = vi.fn() as unknown as Remove;
     const { deps, api } = setup(remove);
     deps.isCollageMode.value = true;

@@ -1,5 +1,6 @@
 import { computed } from 'vue';
 import { logger } from '@/utils/logger';
+import { DEFAULT_FILTERS } from '@/composables/useFilterManagement';
 import type { ImageLayer, ImageStoreContext, LayerSource } from './types';
 
 /** Seitenlänge des Ebenen-Vorschaubilds in px */
@@ -31,16 +32,8 @@ export function createImageLayer(
     opacity: 100,
     visible: true,
     locked: false,
-    // Filter pro Layer
-    filters: {
-      brightness: 100,
-      contrast: 100,
-      saturation: 100,
-      grayscale: 0,
-      sepia: 0,
-      blur: 0,
-      hue: 0,
-    },
+    // Filter pro Layer: dieselben Werte wie die Editor-Panels
+    filters: { ...DEFAULT_FILTERS },
     // Umrandung
     border: {
       width: 0,
@@ -174,6 +167,25 @@ export function useImageLayers({
     draw();
   }
 
+  /**
+   * Ersetzt das Bild einer Ebene (z. B. nach „Hintergrund entfernen“).
+   * Lage, Größe und Filter der Ebene bleiben erhalten.
+   */
+  function replaceImageLayerImage(layerId: ImageLayer['id'], img: HTMLImageElement, url: string) {
+    const layer = imageLayers.value.find((l) => l.id === layerId);
+    if (!layer) {
+      logger.warn(`Layer mit ID ${layerId} nicht gefunden`);
+      return false;
+    }
+    layer.image = img;
+    layer.url = url;
+    layer.originalWidth = img.width;
+    layer.originalHeight = img.height;
+    layer.thumbnail = createLayerThumbnail(img, url);
+    draw();
+    return true;
+  }
+
   /** Löscht einen Bild-Layer; die Auswahl wandert auf die oberste Ebene */
   function deleteImageLayer(layerId: ImageLayer['id']) {
     const index = imageLayers.value.findIndex((l) => l.id === layerId);
@@ -290,7 +302,12 @@ export function useImageLayers({
           img.onerror = reject;
           img.src = layerData.url;
         });
-        restored.push({ ...layerData, image: img });
+        // Ältere Stände kennen nur einen Teil der Filter
+        restored.push({
+          ...layerData,
+          filters: { ...DEFAULT_FILTERS, ...layerData.filters },
+          image: img,
+        });
       } catch (e) {
         logger.warn('Layer konnte nicht wiederhergestellt werden:', e);
       }
@@ -307,6 +324,7 @@ export function useImageLayers({
     addImageLayer,
     addImageLayersFromGallery,
     updateImageLayer,
+    replaceImageLayerImage,
     deleteImageLayer,
     selectImageLayer,
     moveImageLayerOrder,

@@ -65,12 +65,16 @@ const TONAL_DEFAULTS = {
   tint: 0,
 };
 
-// Einfacher Ein-Eintrag-Cache, damit renderImage() und
-// renderImageForExport() (bzw. Crop) denselben Puffer wiederverwenden.
-let _cache: { key: string | null; canvas: HTMLCanvasElement | null } = {
-  key: null,
-  canvas: null,
-};
+/** Höchstzahl gemerkter Bilder (Hauptbild bzw. je Collage-Ebene eines) */
+export const ADJUSTMENT_CACHE_SIZE = 8;
+
+// Cache je Bild (Quelle + Größe): zuletzt berechnetes Ergebnis mit seinem
+// Schlüssel (Bild + Reglerwerte). renderImage() und renderImageForExport()
+// (bzw. Crop) verwenden so denselben Puffer; im Collage-Modus hat jede Ebene
+// ihren eigenen Eintrag. Passt der Schlüssel nicht mehr, dient der Eintrag im
+// asynchronen Modus als Platzhalter, bis der Worker das neue Ergebnis liefert.
+// Reihenfolge der Map = zuletzt benutzt zuletzt (LRU).
+let _cache = new Map<string, { key: string; canvas: HTMLCanvasElement }>();
 
 /**
  * Prüft, ob mindestens eine echte Tonwert-Anpassung aktiv ist.
@@ -153,17 +157,10 @@ export function applyPixelAdjustments(imgData: ImageData, f: FilterValues): void
   applyDetailAdjustments(imgData.data, imgData.width, imgData.height, f);
 }
 
-// Zuletzt fertig berechnete Quelle je Bild (Quelle + Größe). Dient im
-// asynchronen Modus als Platzhalter, bis der Worker das neue Ergebnis liefert.
-let _lastGood: { imageKey: string | null; canvas: HTMLCanvasElement | null } = {
-  imageKey: null,
-  canvas: null,
-};
-
-// Asynchroner Modus: höchstens ein Worker-Auftrag gleichzeitig; neue Anfragen
-// ersetzen eine wartende (nur die jüngste Filtereinstellung zählt).
+// Asynchroner Modus: höchstens ein Worker-Auftrag gleichzeitig; je Bild wartet
+// höchstens ein Auftrag, ein neuer ersetzt ihn (nur die jüngste Einstellung zählt).
 let _inFlightKey: string | null = null;
-let _queued: WorkerJob | null = null;
+let _queued = new Map<string, WorkerJob>();
 const _readyListeners = new Set<() => void>();
 
 /**
@@ -219,8 +216,22 @@ function sourcePixels(image: AdjustableImage, w: number, h: number, imageKey: st
 }
 
 function store(key: string, imageKey: string, canvas: HTMLCanvasElement): void {
-  _cache = { key, canvas };
-  _lastGood = { imageKey, canvas };
+  _cache.delete(imageKey);
+  _cache.set(imageKey, { key, canvas });
+  while (_cache.size > ADJUSTMENT_CACHE_SIZE) {
+    const oldest = _cache.keys().next().value as string;
+    _cache.delete(oldest);
+  }
+}
+
+/** Eintrag eines Bildes lesen und als zuletzt benutzt markieren */
+function cached(imageKey: string) {
+  const entry = _cache.get(imageKey);
+  if (entry) {
+    _cache.delete(imageKey);
+    _cache.set(imageKey, entry);
+  }
+  return entry;
 }
 
 async function runWorkerJob(job: WorkerJob): Promise<void> {
@@ -246,10 +257,12 @@ async function runWorkerJob(job: WorkerJob): Promise<void> {
     logger.warn('Pixelbasierte Anpassung im Worker nicht möglich:', e);
   } finally {
     _inFlightKey = null;
-    const next = _queued;
-    _queued = null;
-    if (next && next.key !== _cache.key && next.generation === _generation) {
-      runWorkerJob(next);
+    for (const [imageKey, next] of _queued) {
+      _queued.delete(imageKey);
+      if (next.generation === _generation && _cache.get(imageKey)?.key !== next.key) {
+        runWorkerJob(next);
+        break;
+      }
     }
   }
 }
@@ -265,6 +278,7 @@ let _generation = 0;
  * - Bei Erfolg ist `el` ein Offscreen-Canvas in Bild-Auflösung.
  * - Schlägt die Pixelverarbeitung fehl (tainted canvas), wird auf die
  *   CSS-Näherung zurückgefallen, damit nichts kaputtgeht.
+ * - `slot` trennt den Cache je Collage-Ebene (gleiches Bild, andere Werte).
  * - Mit `{ async: true }` (Live-Vorschau) rechnet der Web Worker. Bis sein
  *   Ergebnis da ist, wird das zuletzt berechnete Ergebnis desselben Bildes
  *   gezeigt (sonst die CSS-Näherung); danach meldet onAdjustmentReady.
@@ -275,7 +289,7 @@ let _generation = 0;
 export function getAdjustedImage(
   image: AdjustableImage,
   filters: FilterValues,
-  { async = false }: { async?: boolean } = {}
+  { async = false, slot }: { async?: boolean; slot?: string | number } = {}
 ): AdjustedImage {
   const effect = buildEffectFilterString(filters);
 
@@ -289,10 +303,14 @@ export function getAdjustedImage(
     return { el: image, cssFilter: effect };
   }
 
-  const imageKey = imageKeyOf(image, w, h);
+  // Eigener Cache-Platz je Collage-Ebene: Duplikate teilen sich das Bildobjekt,
+  // haben aber eigene Reglerwerte und dürfen sich nicht gegenseitig verdrängen
+  const imageKey =
+    slot === undefined ? imageKeyOf(image, w, h) : `${slot}#${imageKeyOf(image, w, h)}`;
   const key = `${imageKey}|${tonalSignature(filters)}`;
-  if (_cache.key === key && _cache.canvas) {
-    return { el: _cache.canvas, cssFilter: effect };
+  const entry = cached(imageKey);
+  if (entry && entry.key === key) {
+    return { el: entry.canvas, cssFilter: effect };
   }
 
   if (async && isImageWorkerAvailable()) {
@@ -306,8 +324,9 @@ export function getAdjustedImage(
       generation: _generation,
     };
     if (_inFlightKey === null) runWorkerJob(job);
-    else _queued = _inFlightKey === key ? null : job;
-    const placeholder = _lastGood.imageKey === imageKey ? _lastGood.canvas : null;
+    else if (_inFlightKey === key) _queued.delete(imageKey);
+    else _queued.set(imageKey, job);
+    const placeholder = entry ? entry.canvas : null;
     return placeholder
       ? { el: placeholder, cssFilter: effect }
       : { el: image, cssFilter: buildApproxFilterString(filters) };
@@ -331,10 +350,9 @@ export function getAdjustedImage(
  * Invalidiert den internen Cache (z. B. wenn ein neues Bild geladen wird).
  */
 export function clearAdjustmentCache(): void {
-  _cache = { key: null, canvas: null };
-  _lastGood = { imageKey: null, canvas: null };
+  _cache = new Map();
   _source = { imageKey: null, data: null };
-  _queued = null;
+  _queued = new Map();
   _generation++;
 }
 

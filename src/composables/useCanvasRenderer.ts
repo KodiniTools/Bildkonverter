@@ -5,6 +5,7 @@
 
 import type { Ref } from 'vue';
 import { drawTextBlock, measureTextBlock } from '@/utils/textRender';
+import { drawVignette, withVignette } from '@/utils/vignette';
 import { getAdjustedImage } from '@/utils/imageAdjustments';
 import { logger } from '@/utils/logger';
 import { drawShape, getShapeHandles, SHAPE_CORNERS } from '@/utils/shapes';
@@ -299,17 +300,31 @@ export function useCanvasRenderer({
    * Zeichnet eine einzelne Bild-Ebene (Collage-Modus) mit Deckkraft, Filtern,
    * Rotation, Spiegelung, Schatten, abgerundeten Ecken und Umrandung.
    */
-  /** image = layer.image, bereits auf „geladen“ geprüft (siehe renderCollage) */
-  function drawImageLayer(ctx: Ctx, layer: ImageLayer, image: HTMLImageElement): void {
+  /**
+   * image = layer.image, bereits auf „geladen“ geprüft (siehe renderCollage)
+   * @param preview Live-Vorschau: Tonwerte rechnet der Web Worker (wie beim Hauptbild)
+   */
+  function drawImageLayer(
+    ctx: Ctx,
+    layer: ImageLayer,
+    image: HTMLImageElement,
+    preview = false
+  ): void {
     ctx.save();
 
     // Deckkraft
     ctx.globalAlpha = layer.opacity / 100;
 
-    // Echte, pixelbasierte Tonwert-Anpassungen (Helligkeit, Kontrast,
-    // Sättigung) werden in die Ebenen-Quelle gebacken; Effekt-Filter
-    // (Graustufen, Sepia) bleiben CSS-Filter – wie beim Hauptbild.
-    const { el: layerSource, cssFilter: layerCssFilter } = getAdjustedImage(image, layer.filters);
+    // Dieselben Anpassungen wie beim Hauptbild (linke Editor-Panels):
+    // Tonwerte, Weißabgleich, Kurven und Details pixelbasiert in die
+    // Ebenen-Quelle gebacken, Effekt-Filter als CSS-Filter, die Vignette
+    // innerhalb der Ebene.
+    const { el: adjustedSource, cssFilter: layerCssFilter } = getAdjustedImage(
+      image,
+      layer.filters,
+      { async: preview, slot: layer.id }
+    );
+    const layerSource = withVignette(adjustedSource, layer.filters.vignette ?? 0);
     ctx.filter = layerCssFilter;
 
     // Rotation um Mittelpunkt
@@ -450,7 +465,7 @@ export function useCanvasRenderer({
         return;
       }
 
-      drawImageLayer(ctx, layer, image);
+      drawImageLayer(ctx, layer, image, showSelection);
 
       if (showSelection && layer.id === imageStore.selectedLayerId) {
         drawLayerSelection(ctx, layer);
@@ -648,20 +663,7 @@ export function useCanvasRenderer({
 
     // Vignette-Overlay (Teil des Bildes, daher auch im Export)
     if (filters.value.vignette > 0) {
-      ctx.save();
-      const vignetteStrength = filters.value.vignette / 100;
-      const cx = cv.width / 2;
-      const cy = cv.height / 2;
-      const radius = Math.max(cx, cy) * (1.5 - vignetteStrength * 0.5);
-
-      const gradient = ctx.createRadialGradient(cx, cy, radius * 0.3, cx, cy, radius);
-      gradient.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      gradient.addColorStop(0.5, `rgba(0, 0, 0, ${vignetteStrength * 0.3})`);
-      gradient.addColorStop(1, `rgba(0, 0, 0, ${vignetteStrength * 0.8})`);
-
-      ctx.fillStyle = gradient;
-      ctx.fillRect(0, 0, cv.width, cv.height);
-      ctx.restore();
+      drawVignette(ctx, 0, 0, cv.width, cv.height, filters.value.vignette);
     }
 
     // Filter zurücksetzen und Transformation zurücknehmen, bevor Texte gezeichnet werden

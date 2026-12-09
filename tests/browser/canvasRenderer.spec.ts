@@ -34,6 +34,31 @@ const nextAdjustment = () =>
     });
   });
 
+/**
+ * Vorschau so oft zeichnen, bis der Worker nichts mehr nachliefert
+ * (Collage: jede Ebene mit Tonwerten hat einen eigenen Auftrag)
+ */
+async function settlePreview(renderer: { renderImage: () => void }) {
+  for (let i = 0; i < 10; i++) {
+    let fired = false;
+    const ready = new Promise<void>((resolve) => {
+      const off = onAdjustmentReady(() => {
+        off();
+        fired = true;
+        resolve();
+      });
+      setTimeout(() => {
+        off();
+        resolve();
+      }, 400);
+    });
+    renderer.renderImage();
+    await ready;
+    if (!fired) return;
+  }
+  throw new Error('Vorschau kommt nicht zur Ruhe');
+}
+
 let imgA: HTMLImageElement, imgB: HTMLImageElement;
 beforeAll(async () => {
   imgA = await makeImage(320, 240, 0);
@@ -232,14 +257,15 @@ describe('useCanvasRenderer – Collage', () => {
     },
   ];
 
-  it('Export entspricht der Vorschau ohne Auswahlrahmen', () => {
+  it('Export entspricht der Vorschau ohne Auswahlrahmen', async () => {
     const { canvasEl, renderer } = setup({
       collage: true,
       layers: layers(),
       texts: [TEXT],
       canvasBackgroundColor: '#eeeeee',
     });
-    renderer.renderImage();
+    // Tonwerte der Ebenen rechnet in der Vorschau der Worker
+    await settlePreview(renderer);
     const preview = snapshot(canvasEl);
     renderer.renderImageForExport();
     expect(diffPixels(preview, canvasEl)).toBe(0);
@@ -272,6 +298,75 @@ describe('useCanvasRenderer – Collage', () => {
     });
     r2.renderImageForExport(true);
     expect(pixelAt(withBg, 2, 2)[3]).toBe(0);
+  });
+
+  /** Ebene mit vollem Editor-Filtersatz (wie die linken Panels ihn setzen) */
+  const editorLayer = (id: string, image: HTMLImageElement, filters: Partial<EditorFilters>) => ({
+    id,
+    name: id,
+    visible: true,
+    image,
+    x: 100,
+    y: 75,
+    width: 200,
+    height: 150,
+    opacity: 100,
+    rotation: 0,
+    flipX: false,
+    flipY: false,
+    filters: { ...DEFAULT_FILTERS, ...filters },
+    border: { width: 0, color: '#000000', radius: 0 },
+    shadow: { enabled: false },
+  });
+
+  it('wendet die Editor-Filter (Belichtung, Kurven, Schärfen) auf die Ebene an', () => {
+    const neutral = setup({ collage: true, layers: [editorLayer('E', imgA, {})] });
+    neutral.renderer.renderImageForExport();
+    const before = snapshot(neutral.canvasEl);
+    for (const filters of [
+      { exposure: 40 },
+      { curveRgb: '0,0 128,200 255,255' },
+      { sharpness: 80 },
+      { temperature: 60 },
+    ]) {
+      const { canvasEl, renderer } = setup({
+        collage: true,
+        layers: [editorLayer('E', imgA, filters)],
+      });
+      renderer.renderImageForExport();
+      expect(diffPixels(before, canvasEl), JSON.stringify(filters)).toBeGreaterThan(0);
+      // Außerhalb der Ebene bleibt der Hintergrund unverändert
+      expect(pixelAt(canvasEl, 5, 5)).toEqual(pixelAt(before, 5, 5));
+    }
+  });
+
+  it('die Vignette einer Ebene bleibt innerhalb der Ebene', () => {
+    const { canvasEl, renderer } = setup({
+      collage: true,
+      layers: [editorLayer('E', imgA, { vignette: 100 })],
+      canvasBackgroundColor: '#ffffff',
+    });
+    renderer.renderImageForExport();
+    const neutral = setup({ collage: true, layers: [editorLayer('E', imgA, {})] });
+    neutral.renderer.renderImageForExport();
+    // Ecke der Ebene abgedunkelt, Mitte und Canvas-Hintergrund nicht
+    const corner = pixelAt(canvasEl, 102, 77);
+    const cornerNeutral = pixelAt(neutral.canvasEl, 102, 77);
+    expect(corner[0] + corner[1] + corner[2]).toBeLessThan(
+      cornerNeutral[0] + cornerNeutral[1] + cornerNeutral[2] - 60
+    );
+    expect(pixelAt(canvasEl, 50, 40)).toEqual([255, 255, 255, 255]);
+    expect(pixelAt(canvasEl, 200, 150)).toEqual(pixelAt(neutral.canvasEl, 200, 150));
+  });
+
+  it('Duplikate mit gleichem Bild und eigenen Werten stören sich nicht (Vorschau = Export)', async () => {
+    const a = editorLayer('A', imgA, { exposure: 50 });
+    const b = { ...editorLayer('B', imgA, { exposure: -50 }), x: 0, y: 0, width: 100, height: 75 };
+    const { canvasEl, renderer } = setup({ collage: true, layers: [a, b] });
+    await settlePreview(renderer);
+    const preview = snapshot(canvasEl);
+    renderer.renderImageForExport();
+    expect(diffPixels(preview, canvasEl)).toBe(0);
   });
 
   it('ohne Ebenen fällt der Collage-Modus auf das Einzelbild zurück', () => {

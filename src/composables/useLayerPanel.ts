@@ -114,25 +114,12 @@ export function useLayerPanel(props: LayerPanelProps, emit: LayerPanelEmit) {
     }
   );
 
+  // Filter und Canvas-Hintergrund stellen die linken Editor-Panels ein
   const openSections = reactive({
-    canvas: true,
     transform: true,
-    filters: false,
     border: false,
     shadow: false,
   });
-
-  // Schnellfarben für Hintergrund
-  const quickColors = computed(() => [
-    { value: 'transparent', label: t('layerPanel.background.transparent') },
-    { value: '#ffffff', label: t('layerPanel.background.white') },
-    { value: '#000000', label: t('layerPanel.background.black') },
-    { value: '#f0f0f0', label: t('layerPanel.background.lightGray') },
-    { value: '#808080', label: t('layerPanel.background.gray') },
-    { value: '#ff0000', label: t('layerPanel.background.red') },
-    { value: '#00ff00', label: t('layerPanel.background.green') },
-    { value: '#0000ff', label: t('layerPanel.background.blue') },
-  ]);
 
   // System-Fonts als Fallback
   const systemFonts = [
@@ -185,12 +172,6 @@ export function useLayerPanel(props: LayerPanelProps, emit: LayerPanelEmit) {
 
   function toggleSection(section: keyof typeof openSections) {
     openSections[section] = !openSections[section];
-  }
-
-  function updateBackgroundColor(color: string) {
-    imageStore.canvasBackgroundColor = color;
-    emit('render');
-    debouncedSaveState('Hintergrundfarbe geändert');
   }
 
   function selectLayer(layerId: ImageLayer['id'] | null) {
@@ -283,15 +264,6 @@ export function useLayerPanel(props: LayerPanelProps, emit: LayerPanelEmit) {
     }
   }
 
-  function updateFilter(filterName: string, value: number) {
-    if (selectedLayer.value) {
-      const newFilters = { ...selectedLayer.value.filters, [filterName]: value };
-      imageStore.updateImageLayer(selectedLayer.value.id, { filters: newFilters });
-      emit('render');
-      debouncedSaveState(`Layer-Filter ${filterName} geändert`);
-    }
-  }
-
   function updateBorder<K extends keyof LayerBorder>(property: K, value: LayerBorder[K]) {
     if (selectedLayer.value) {
       const currentBorder = selectedLayer.value.border || { width: 0, color: '#000000', radius: 0 };
@@ -318,28 +290,6 @@ export function useLayerPanel(props: LayerPanelProps, emit: LayerPanelEmit) {
       imageStore.updateImageLayer(selectedLayer.value.id, { shadow: newShadow });
       emit('render');
       debouncedSaveState('Layer-Schatten geändert');
-    }
-  }
-
-  function resetLayerFilters() {
-    if (selectedLayer.value) {
-      imageStore.updateImageLayer(selectedLayer.value.id, {
-        filters: {
-          brightness: 100,
-          contrast: 100,
-          saturation: 100,
-          grayscale: 0,
-          sepia: 0,
-          blur: 0,
-          hue: 0,
-        },
-        rotation: 0,
-        opacity: 100,
-        border: { width: 0, color: '#000000', radius: 0 },
-        shadow: { enabled: false, offsetX: 5, offsetY: 5, blur: 10, color: '#000000', opacity: 50 },
-      });
-      emit('render');
-      saveStateNow('Layer-Filter zurückgesetzt');
     }
   }
 
@@ -447,7 +397,6 @@ export function useLayerPanel(props: LayerPanelProps, emit: LayerPanelEmit) {
     availableFonts,
     systemFonts,
     // Computeds
-    quickColors,
     selectedLayer,
     reversedLayers,
     selectedText,
@@ -457,7 +406,6 @@ export function useLayerPanel(props: LayerPanelProps, emit: LayerPanelEmit) {
     // Section handling
     toggleSection,
     // Layer actions
-    updateBackgroundColor,
     selectLayer,
     toggleVisibility,
     deleteLayer,
@@ -467,10 +415,8 @@ export function useLayerPanel(props: LayerPanelProps, emit: LayerPanelEmit) {
     updateSize,
     rotateBy,
     toggleFlip,
-    updateFilter,
     updateBorder,
     updateShadow,
-    resetLayerFilters,
     // Text actions
     addText,
     selectText,

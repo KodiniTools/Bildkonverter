@@ -1,5 +1,6 @@
 import type { Ref, ShallowRef } from 'vue';
 import type { DrawTool, Shape } from '@/utils/shapes';
+import type { EditorFilters } from '@/composables/useFilterManagement';
 
 /** Form-Objekt und Zeichenwerkzeuge: Modell in utils/shapes */
 export type { DrawTool, Shape };
@@ -51,8 +52,8 @@ export interface ImageLayer {
   opacity: number;
   visible: boolean;
   locked: boolean;
-  filters: Record<'brightness' | 'contrast' | 'saturation' | 'grayscale', number> &
-    Record<string, number>;
+  /** Dieselben Filterwerte wie das Hauptbild im Editor (linke Panels) */
+  filters: EditorFilters;
   border: { width: number; color: string; radius: number };
   shadow: {
     enabled: boolean;

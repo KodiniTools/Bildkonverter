@@ -161,6 +161,7 @@ export const useImageStore = defineStore('image', () => {
     addImageLayer: layerActions.addImageLayer,
     addImageLayersFromGallery: layerActions.addImageLayersFromGallery,
     updateImageLayer: layerActions.updateImageLayer,
+    replaceImageLayerImage: layerActions.replaceImageLayerImage,
     deleteImageLayer: layerActions.deleteImageLayer,
     selectImageLayer: layerActions.selectImageLayer,
     moveImageLayerOrder: layerActions.moveImageLayerOrder,

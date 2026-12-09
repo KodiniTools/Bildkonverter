@@ -2,9 +2,7 @@
   <!-- LAYERS TAB -->
   <div v-show="activeTab === 'layers'" class="tab-content">
     <LayerListSection />
-    <LayerBackgroundSection />
     <LayerTransformSection />
-    <LayerFiltersSection />
     <LayerBorderSection />
     <LayerShadowSection />
 
@@ -21,9 +19,7 @@
 <script setup lang="ts">
 import AppIcon from '@/components/ui/AppIcon.vue';
 import LayerListSection from './LayerListSection.vue';
-import LayerBackgroundSection from './LayerBackgroundSection.vue';
 import LayerTransformSection from './LayerTransformSection.vue';
-import LayerFiltersSection from './LayerFiltersSection.vue';
 import LayerBorderSection from './LayerBorderSection.vue';
 import LayerShadowSection from './LayerShadowSection.vue';
 import { useLayerPanelContext } from '@/composables/layers/useLayerPanelContext';

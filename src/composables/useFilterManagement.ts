@@ -72,6 +72,26 @@ function asFilters(values: PresetFilters | Partial<EditorFilters>): EditorFilter
   return values as EditorFilters;
 }
 
+/** Filterwerte eines Presets: Standardwerte, überschrieben mit den Preset-Werten */
+export function filtersFromPreset(preset: { filters?: PresetFilters }): EditorFilters {
+  return asFilters({ ...DEFAULT_FILTERS, ...preset.filters });
+}
+
+/**
+ * Setzt mehrere Filter auf einmal; unbekannte Schlüssel werden ignoriert,
+ * die übrigen Werte aus `base` bleiben erhalten.
+ */
+export function mergeAdjustments(
+  base: EditorFilters,
+  values: PresetFilters | Partial<EditorFilters>
+): EditorFilters {
+  const next: PresetFilters = { ...base };
+  for (const [key, value] of Object.entries(values)) {
+    if (key in DEFAULT_FILTERS) next[key] = value;
+  }
+  return asFilters(next);
+}
+
 /**
  * Composable für Filter-Management
  */
@@ -139,7 +159,7 @@ export function useFilterManagement(options: FilterManagementOptions = {}) {
    */
   function applyPreset(preset: { id: string; filters?: PresetFilters }): void {
     // Kombiniere Standard-Werte mit Preset-Werten
-    filters.value = asFilters({ ...DEFAULT_FILTERS, ...preset.filters });
+    filters.value = filtersFromPreset(preset);
     currentPreset.value = preset.id;
 
     if (onFilterChange) {
@@ -153,11 +173,7 @@ export function useFilterManagement(options: FilterManagementOptions = {}) {
    * @param values - Teilmenge der Filterwerte
    */
   function applyAdjustments(values: PresetFilters | Partial<EditorFilters>): void {
-    const next: PresetFilters = { ...filters.value };
-    for (const [key, value] of Object.entries(values)) {
-      if (key in DEFAULT_FILTERS) next[key] = value;
-    }
-    filters.value = asFilters(next);
+    filters.value = mergeAdjustments(filters.value, values);
     currentPreset.value = null;
 
     if (onFilterChange) {

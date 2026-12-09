@@ -8,6 +8,7 @@
 import { ref, watch, type Ref } from 'vue';
 import { loadImage } from '@/utils/fileUtils';
 import { logger } from '@/utils/logger';
+import { canvasColorFromBackground } from '@/utils/canvasBackground';
 import type { useImageStore } from '@/stores/imageStore';
 import type { useTransform } from '@/composables/useTransform';
 import type { useResizeManager } from '@/composables/useResizeManager';
@@ -70,8 +71,7 @@ export function useEditorDetach({
   // Hintergrundfarbe des Canvas mit dem Hintergrund-Panel synchronisieren, damit
   // der Collage-Renderer denselben Hintergrund zeigt.
   function syncCanvasBackground() {
-    imageStore.canvasBackgroundColor =
-      background.value.opacity > 0 ? background.value.color : 'transparent';
+    imageStore.canvasBackgroundColor = canvasColorFromBackground(background.value);
   }
 
   async function detachImageFromBackground() {
