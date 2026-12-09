@@ -1,4 +1,5 @@
 import { getAdjustedImage } from '@/utils/imageAdjustments';
+import { withVignette } from '@/utils/vignette';
 import { drawLayerSelection } from '@/composables/useCanvasRenderer';
 import { drawText, drawTextSelection, normalizeText } from '@/utils/textUtils';
 import { drawShape } from '@/utils/shapes';
@@ -26,10 +27,12 @@ export function useImageDraw(state: DrawState) {
 
       // Echte, pixelbasierte Tonwert-Anpassungen in die Ebenen-Quelle backen;
       // Effekt-Filter (Graustufen, Sepia) bleiben CSS-Filter.
-      const { el: layerSource, cssFilter: layerCssFilter } = getAdjustedImage(
+      const { el: adjustedSource, cssFilter: layerCssFilter } = getAdjustedImage(
         layer.image as HTMLImageElement,
-        layer.filters
+        layer.filters,
+        { async: true, slot: layer.id }
       );
+      const layerSource = withVignette(adjustedSource, layer.filters.vignette ?? 0);
       context.filter = layerCssFilter;
 
       // Rotation um Mittelpunkt

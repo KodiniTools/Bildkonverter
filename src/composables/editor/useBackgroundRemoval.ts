@@ -32,8 +32,26 @@ export interface BackgroundRemovalDeps {
   updateImageSize?: () => void;
   saveHistory: () => void;
   t: Translate;
+  /**
+   * Collage-Modus: ausgewählte Ebene, deren Bild ersetzt wird
+   * (null = keine Ebene ausgewählt)
+   */
+  getLayerTarget?: () => LayerRemovalTarget | null;
   /** Ersatz für removeBackground (Tests) */
   remove?: typeof removeBackground;
+}
+
+/** Bild-Ebene, deren Hintergrund entfernt wird */
+export interface LayerRemovalTarget {
+  image: HTMLImageElement;
+  /** Ergebnis übernehmen (Bild + URL); false, wenn die Ebene fehlt */
+  replace: (img: HTMLImageElement, url: string) => boolean;
+}
+
+/** Ergebnis als Blob-URL (kurz, auch für Verlauf und Autosave geeignet) */
+async function canvasToUrl(canvas: HTMLCanvasElement): Promise<string> {
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
+  return blob ? URL.createObjectURL(blob) : canvas.toDataURL('image/png');
 }
 
 export function useBackgroundRemoval({
@@ -46,6 +64,7 @@ export function useBackgroundRemoval({
   updateImageSize,
   saveHistory,
   t,
+  getLayerTarget,
   remove = removeBackground,
 }: BackgroundRemovalDeps) {
   const busy = ref(false);
@@ -64,11 +83,9 @@ export function useBackgroundRemoval({
 
   /** @returns {Promise<boolean>} true, wenn der Hintergrund entfernt wurde */
   async function removeImageBackground() {
-    if (busy.value || !currentImage.value) return false;
-    if (isCollageMode?.value) {
-      window.$toast?.info(t('toast.editor.backgroundCollage'));
-      return false;
-    }
+    if (busy.value) return false;
+    if (isCollageMode?.value) return removeLayerBackground();
+    if (!currentImage.value) return false;
     busy.value = true;
     phase.value = null;
     fraction.value = null;
@@ -92,6 +109,45 @@ export function useBackgroundRemoval({
       return true;
     } catch (error) {
       logger.error('Hintergrund entfernen fehlgeschlagen:', error);
+      window.$toast?.error(t('toast.editor.backgroundRemoveFailed'));
+      return false;
+    } finally {
+      busy.value = false;
+      phase.value = null;
+      fraction.value = null;
+    }
+  }
+
+  /**
+   * Collage: Hintergrund der ausgewählten Ebene entfernen. Lage, Größe und
+   * Filter der Ebene bleiben, der Canvas-Hintergrund und das Exportformat
+   * bleiben unverändert (die übrigen Ebenen liegen darauf).
+   */
+  async function removeLayerBackground() {
+    const target = getLayerTarget?.() ?? null;
+    if (!target) {
+      window.$toast?.info(t('toast.editor.backgroundCollage'));
+      return false;
+    }
+    busy.value = true;
+    phase.value = null;
+    fraction.value = null;
+    try {
+      const result = await remove(target.image, (p) => {
+        phase.value = p.phase;
+        fraction.value = p.fraction ?? null;
+      });
+      const url = await canvasToUrl(result);
+      const img = await loadImage(url);
+      if (!target.replace(img, url)) return false;
+
+      renderImage();
+      if (updateImageSize) updateImageSize();
+      saveHistory();
+      window.$toast?.success(t('toast.editor.backgroundRemovedLayer'));
+      return true;
+    } catch (error) {
+      logger.error('Hintergrund der Ebene entfernen fehlgeschlagen:', error);
       window.$toast?.error(t('toast.editor.backgroundRemoveFailed'));
       return false;
     } finally {

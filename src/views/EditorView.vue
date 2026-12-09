@@ -90,8 +90,8 @@
             @update:export-transparent="exportTransparent = $event"
           />
           <BackgroundPanel
-            :background="background"
-            :disabled="!currentImage"
+            :background="layerTools.panelBackground.value"
+            :disabled="layerTools.backgroundDisabled.value"
             @update-background="setBackground"
             @render="renderImage"
             @save-history="saveHistory"
@@ -101,10 +101,15 @@
             :disabled="!currentImage"
             @toggle="handleToggleDetach"
           />
+          <!-- Collage: Die Panels darunter wirken auf die ausgewählte Ebene -->
+          <LayerTargetHint
+            v-if="isCollageMode"
+            :layer-name="layerTools.activeLayer.value?.name ?? null"
+          />
           <AdjustmentsPanel
-            :filters="filters"
+            :filters="layerTools.panelFilters.value"
             :sections-open="sectionsOpen"
-            :disabled="!currentImage"
+            :disabled="layerTools.toolsDisabled.value"
             :bg-removal="bgRemovalState"
             @update-filter="setFilter"
             @toggle-section="toggleSection"
@@ -114,9 +119,9 @@
             @remove-background="removeImageBackground"
           />
           <LightColorPanel
-            :filters="filters"
+            :filters="layerTools.panelFilters.value"
             :sections-open="sectionsOpen"
-            :disabled="!currentImage"
+            :disabled="layerTools.toolsDisabled.value"
             :picking-white="pickingWhite"
             @update-filter="setFilter"
             @toggle-section="toggleSection"
@@ -125,18 +130,18 @@
             @toggle-pick-white="togglePickWhite"
           />
           <CurvesPanel
-            :filters="filters"
+            :filters="layerTools.panelFilters.value"
             :sections-open="sectionsOpen"
-            :disabled="!currentImage"
+            :disabled="layerTools.toolsDisabled.value"
             @update-filter="setFilter"
             @toggle-section="toggleSection"
             @render="renderImage"
             @save-history="saveHistory"
           />
           <EffectsPanel
-            :filters="filters"
+            :filters="layerTools.panelFilters.value"
             :sections-open="sectionsOpen"
-            :disabled="!currentImage"
+            :disabled="layerTools.toolsDisabled.value"
             @update-filter="setFilter"
             @toggle-section="toggleSection"
             @render="renderImage"
@@ -145,7 +150,10 @@
           <!-- Presets -->
           <div class="sidebar-section">
             <h3>{{ $t('editor.sidebar.presets') }}</h3>
-            <FilterPresets :filters="filters" @apply-preset="handlePresetApply" />
+            <FilterPresets
+              :filters="layerTools.panelFilters.value"
+              @apply-preset="handlePresetApply"
+            />
           </div>
         </aside>
 
@@ -442,9 +450,11 @@ import ExportPanel from '@/components/editor/sidebar/ExportPanel.vue';
 import BackgroundPanel from '@/components/editor/sidebar/BackgroundPanel.vue';
 import DetachPanel from '@/components/editor/sidebar/DetachPanel.vue';
 import AdjustmentsPanel from '@/components/editor/sidebar/AdjustmentsPanel.vue';
+import LayerTargetHint from '@/components/editor/sidebar/LayerTargetHint.vue';
 import { autoEnhanceFromImage, isNeutralEnhance } from '@/utils/autoEnhance';
 import { averageColor, whiteBalanceFromSample } from '@/utils/whiteBalance';
 import { useBackgroundRemoval } from '@/composables/editor/useBackgroundRemoval';
+import { useCollageLayerTools } from '@/composables/editor/useCollageLayerTools';
 import LightColorPanel from '@/components/editor/sidebar/LightColorPanel.vue';
 import CurvesPanel from '@/components/editor/sidebar/CurvesPanel.vue';
 import EffectsPanel from '@/components/editor/sidebar/EffectsPanel.vue';
@@ -528,13 +538,22 @@ const filterManagement = useFilterManagement({
 });
 const { filters, background, sectionsOpen, currentPreset } = filterManagement;
 
+// Ziel der linken Panels: Hauptbild bzw. im Collage-Modus die ausgewählte Ebene
+const layerTools = useCollageLayerTools({
+  isCollageMode,
+  currentImage,
+  filters,
+  background,
+  imageStore,
+});
+
 // Die Sidebar-Panels verändern ihre Props nicht, sondern melden Änderungen;
 // gesetzt wird hier, neu gezeichnet über das render-Ereignis der Panels.
 function setFilter(name: string, value: number | string) {
-  (filters.value as PresetFilters)[name] = value;
+  layerTools.setFilter(name, value);
 }
 function setBackground<K extends keyof EditorBackground>(property: K, value: EditorBackground[K]) {
-  background.value[property] = value;
+  layerTools.setBackground(property, value);
 }
 const toggleSection = filterManagement.toggleSection;
 
@@ -1065,27 +1084,39 @@ async function clearImage() {
 const pickingWhite = ref(false);
 
 function togglePickWhite() {
-  pickingWhite.value = !pickingWhite.value && Boolean(currentImage.value);
+  pickingWhite.value = !pickingWhite.value && !layerTools.toolsDisabled.value;
 }
 
 function pickWhitePoint(pos: { x: number; y: number }) {
   pickingWhite.value = false;
-  const ctx = canvas.value?.getContext('2d');
-  if (!ctx) return;
-  const x = Math.max(0, Math.round(pos.x) - 2);
-  const y = Math.max(0, Math.round(pos.y) - 2);
   let sample = null;
-  try {
-    sample = averageColor(ctx.getImageData(x, y, 5, 5).data);
-  } catch (e) {
-    logger.warn('Pipette: Leinwand nicht lesbar', e);
+  if (isCollageMode.value) {
+    // Collage: Probe aus der ausgewählten Ebene selbst (ohne Deckkraft,
+    // Hintergrund und darüberliegende Ebenen)
+    const result = layerTools.sampleLayerAt(pos);
+    if (result === 'outside') {
+      window.$toast?.warning(t('toast.editor.whiteBalanceOutsideLayer'));
+      return;
+    }
+    sample = result;
+  } else {
+    const ctx = canvas.value?.getContext('2d');
+    if (!ctx) return;
+    const x = Math.max(0, Math.round(pos.x) - 2);
+    const y = Math.max(0, Math.round(pos.y) - 2);
+    try {
+      sample = averageColor(ctx.getImageData(x, y, 5, 5).data);
+    } catch (e) {
+      logger.warn('Pipette: Leinwand nicht lesbar', e);
+    }
   }
-  const values = sample ? whiteBalanceFromSample(sample, filters.value) : null;
+  const values = sample ? whiteBalanceFromSample(sample, layerTools.panelFilters.value) : null;
   if (!values) {
     window.$toast?.warning(t('toast.editor.whiteBalanceUnsuitable'));
     return;
   }
-  filterManagement.applyAdjustments(values);
+  if (layerTools.applyLayerAdjustments(values)) renderImage();
+  else filterManagement.applyAdjustments(values);
   saveHistory();
   window.$toast?.success(t('toast.editor.whiteBalanceSet'));
 }
@@ -1093,10 +1124,11 @@ function pickWhitePoint(pos: { x: number; y: number }) {
 // Auto-Verbessern: Werte aus dem Histogramm des (ungefilterten) Bildes, gesetzt
 // als normale Reglerwerte – sichtbar, nachjustierbar und rückgängig zu machen.
 function handleAutoEnhance() {
-  if (!currentImage.value) return;
+  const image = layerTools.toolImage.value;
+  if (!image) return;
   let values;
   try {
-    values = autoEnhanceFromImage(currentImage.value);
+    values = autoEnhanceFromImage(image);
   } catch (e) {
     logger.warn('Auto-Verbessern nicht möglich:', e);
     window.$toast?.error(t('toast.editor.autoEnhanceFailed'));
@@ -1106,14 +1138,16 @@ function handleAutoEnhance() {
     window.$toast?.info(t('toast.editor.autoEnhanceNeutral'));
     return;
   }
-  filterManagement.applyAdjustments(values);
+  if (layerTools.applyLayerAdjustments(values)) renderImage();
+  else filterManagement.applyAdjustments(values);
   saveHistory();
   window.$toast?.success(t('toast.editor.autoEnhanced'));
 }
 
 function handlePresetApply(preset: { id: string; filters?: PresetFilters }) {
-  // Verwende filterManagement Composable
-  filterManagement.applyPreset(preset);
+  // Collage: Preset auf die ausgewählte Ebene, sonst aufs Hauptbild
+  if (layerTools.applyLayerPreset(preset)) renderImage();
+  else filterManagement.applyPreset(preset);
 
   // Speichere in History
   saveHistory();
@@ -1262,6 +1296,15 @@ const { bgRemovalState, removeImageBackground } = useBackgroundRemoval({
   updateImageSize,
   saveHistory,
   t,
+  getLayerTarget: () => {
+    const layer = layerTools.activeLayer.value;
+    if (!layer?.image) return null;
+    const id = layer.id;
+    return {
+      image: layer.image,
+      replace: (img, url) => imageStore.replaceImageLayerImage(id, img, url),
+    };
+  },
 });
 
 // ===== TEXT FUNCTIONS =====
