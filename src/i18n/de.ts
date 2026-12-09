@@ -1785,6 +1785,16 @@ const de = {
     confirmClear: 'Möchten Sie wirklich alle Dateien entfernen?',
     clearAllTitle: 'Alle Dateien entfernen?',
   },
+  blog: {
+    title: 'Blog',
+    subtitle: 'Beiträge rund um den Bildkonverter aus dem KodiniTools-Blog',
+    backHome: 'Zurück zur Startseite',
+    postsTitle: 'Beiträge zum Bildkonverter',
+    minutes: '{count} Min. Lesezeit',
+    readPost: 'Beitrag lesen',
+    allPosts: 'Alle Beiträge im KodiniTools-Blog',
+    newTab: '(öffnet in einem neuen Tab)',
+  },
   notFound: {
     title: 'Seite nicht gefunden',
     description:

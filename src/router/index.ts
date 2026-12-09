@@ -74,6 +74,12 @@ const router = createRouter({
       meta: { ...routeSeo.pdfToImage },
     },
     {
+      path: '/blog',
+      name: 'blog',
+      component: () => import('@/views/BlogView.vue'),
+      meta: { ...routeSeo.blog },
+    },
+    {
       path: '/download',
       name: 'download',
       component: () => import('@/views/DownloadView.vue'),

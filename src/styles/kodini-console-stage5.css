@@ -30,7 +30,8 @@
     .format-conversion-view,
     .faq-view,
     .about-view,
-    .download-view
+    .download-view,
+    .blog-view
   ) {
   --eq-console-bg: linear-gradient(180deg, #23262d, #16181d);
   --eq-console-border: #3b4658;
@@ -96,7 +97,8 @@
     .format-conversion-view,
     .faq-view,
     .about-view,
-    .download-view
+    .download-view,
+    .blog-view
   ) {
   --eq-console-bg: linear-gradient(180deg, #ffffff, #f1efe9);
   --eq-console-border: #b5ae9f;
@@ -157,7 +159,8 @@
     .format-conversion-view,
     .faq-view,
     .about-view,
-    .download-view
+    .download-view,
+    .blog-view
   ) {
   --ds-surface-0: #16181d;
   --ds-surface-1: #151a22;
@@ -606,7 +609,8 @@
       .format-conversion-view,
       .faq-view,
       .about-view,
-      .download-view
+      .download-view,
+      .blog-view
     ) {
     --eq-console-bg: var(--ds-surface-0);
     --eq-console-border: var(--ds-text);
