@@ -24,6 +24,22 @@ export function readRelative(baseUrl: string, relative: string): string {
 }
 
 /** Liest alle Custom Properties eines Blocks mit exakt diesem Selektor (keine verschachtelten Blöcke). */
+/**
+ * Schreibt jede Regel auf eine Zeile mit einzeiligem Selektor, damit parseBlock
+ * auch Selektoren findet, die Prettier über mehrere Zeilen umbricht.
+ */
+export function flattenCss(css: string): string {
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\( /g, '(')
+    .replace(/ \)/g, ')')
+    .replace(/([{}]) ?/g, '$1\n')
+    .split('\n')
+    .map((line) => line.trim())
+    .join('\n');
+}
+
 export function parseBlock(css: string, selector: string, fileName = 'CSS'): Declarations {
   const withoutComments = css.replace(/\/\*[\s\S]*?\*\//g, '');
   const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

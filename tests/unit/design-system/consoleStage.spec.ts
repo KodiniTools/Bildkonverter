@@ -7,21 +7,25 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { contrastRatio, parseBlock, type Declarations } from './tokenTestUtils';
+import { contrastRatio, flattenCss, parseBlock, type Declarations } from './tokenTestUtils';
 
 const read = (rel: string) => readFileSync(resolve(process.cwd(), rel), 'utf8');
 const css = read('src/styles/kodini-console-stage5.css');
 const layout = read('src/design-system/bildkonverter-layout.css');
 const main = read('src/main.ts');
 
-const DARK = '#app :is(.editor-view, .gallery-view, .guide-view)';
-const LIGHT = ":root[data-theme='light'] #app :is(.editor-view, .gallery-view, .guide-view)";
-const DARK_TOKENS =
-  ":root:not([data-theme='light'])\n  #app\n  :is(.editor-view .editor-container, .gallery-view, .guide-view)";
+/** Seiten im Konsolen-Look neben dem Editor: Etappe 6 (Galerie, Anleitung), Etappe 7 (übrige). */
+const OTHER_PAGES =
+  '.gallery-view, .guide-view, .batch-view, .format-advisor-view, .pdf-view, ' +
+  '.format-conversion-view, .faq-view, .about-view, .download-view';
+const DARK = `#app :is(.editor-view, ${OTHER_PAGES})`;
+const LIGHT = `:root[data-theme='light'] ${DARK}`;
+const DARK_TOKENS = `:root:not([data-theme='light']) #app :is(.editor-view .editor-container, ${OTHER_PAGES})`;
 
-const dark = parseBlock(css, DARK);
-const light = { ...dark, ...parseBlock(css, LIGHT) };
-const darkTokens = parseBlock(css, DARK_TOKENS);
+const flatCss = flattenCss(css);
+const dark = parseBlock(flatCss, DARK);
+const light = { ...dark, ...parseBlock(flatCss, LIGHT) };
+const darkTokens = parseBlock(flatCss, DARK_TOKENS);
 
 /** Alle #rrggbb-Stopps eines Werts (Verlauf oder Einzelfarbe). */
 const stops = (value: string | undefined): string[] => value?.match(/#[0-9a-f]{6}\b/gi) ?? [];
@@ -48,16 +52,19 @@ describe('Konsolen-Etappe: Einbindung und Geltungsbereich', () => {
     expect(stage5).toBeGreaterThan(stage4);
   });
 
-  it('jede Regel gilt nur im Editor; nur die Variablen auch für Galerie und Anleitung', () => {
+  it('jede Regel gilt nur im Editor; nur die Variablen auch für die übrigen Konsolen-Seiten', () => {
     const body = css.replace(/\/\*[\s\S]*?\*\//g, '');
     const selectors = [...body.matchAll(/(^|[{}])\s*([^{}@]+?)\s*\{/g)].map((m) => m[2] ?? '');
     expect(selectors.length).toBeGreaterThan(30);
     for (const group of selectors) {
       // Selektorlisten nur an Kommas außerhalb von :is(...) trennen
-      for (const selector of group.split(/,(?![^()]*\))/)) {
-        expect(selector.replace(/\s+/g, ' ').trim()).toMatch(
-          /^(:root(\[data-theme='light'\]|:not\(\[data-theme='light'\]\)) )?#app (\.editor-view\b|:is\(\.editor-view( \.editor-container)?, \.gallery-view, \.guide-view\)$)/
+      for (const raw of group.split(/,(?![^()]*\))/)) {
+        const selector = raw.replace(/\s+/g, ' ').replace(/\( /g, '(').replace(/ \)/g, ')').trim();
+        expect(selector).toMatch(
+          /^(:root(\[data-theme='light'\]|:not\(\[data-theme='light'\]\)) )?#app (\.editor-view\b|:is\(\.editor-view( \.editor-container)?, (.+)\)$)/
         );
+        const shared = selector.match(/:is\(\.editor-view(?: \.editor-container)?, (.+)\)$/);
+        if (shared) expect(shared[1]).toBe(OTHER_PAGES);
       }
     }
   });
