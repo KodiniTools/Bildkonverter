@@ -11,7 +11,7 @@
  * imageStore.saveState()/undo()/redo() dieselbe Historie nutzen.
  */
 import { nextTick, type Ref } from 'vue';
-import { useImageHistory } from '@/composables/useImageHistory';
+import { useImageHistory, type HistoryEntry } from '@/composables/useImageHistory';
 import { logger } from '@/utils/logger';
 import { context2d } from '@/utils/canvas2d';
 import type { useImageStore } from '@/stores/imageStore';
@@ -63,6 +63,12 @@ export interface EditorHistoryState {
  */
 export type RestorableState = Pick<EditorHistoryState, 'width' | 'height'> &
   Partial<Omit<EditorHistoryState, 'width' | 'height'>>;
+
+/** Beiseitegelegter Verlauf (suspendHistory/resumeHistory) */
+export interface SuspendedHistory {
+  entries: HistoryEntry<EditorHistoryState>[];
+  index: number;
+}
 
 export interface EditorHistoryDeps {
   canvas: Ref<HTMLCanvasElement | null>;
@@ -307,6 +313,27 @@ export function useEditorHistory({
     saveHistory(state.description || 'Projekt fortgesetzt');
   }
 
+  /**
+   * Historie beiseitelegen (z. B. während eine Collage-Ebene einzeln
+   * bearbeitet wird): gibt den bisherigen Verlauf zurück und beginnt leer.
+   */
+  function suspendHistory(): SuspendedHistory {
+    const stash = { entries: history.value, index: historyIndex.value };
+    imageHistory.clearHistory();
+    return stash;
+  }
+
+  /**
+   * Beiseitegelegten Verlauf wieder einsetzen und seinen aktuellen Eintrag
+   * wiederherstellen (Rückgängig/Wiederholen gehen danach wie zuvor weiter).
+   */
+  async function resumeHistory(stash: SuspendedHistory) {
+    history.value = stash.entries;
+    historyIndex.value = stash.index;
+    const state = stash.entries[stash.index];
+    if (state) await restoreState(state);
+  }
+
   const api = {
     history,
     historyIndex,
@@ -332,5 +359,5 @@ export function useEditorHistory({
     }
   }
 
-  return { ...api, unregisterHistory };
+  return { ...api, unregisterHistory, suspendHistory, resumeHistory };
 }
