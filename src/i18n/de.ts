@@ -484,6 +484,16 @@ const de = {
       opacity: 'Deckkraft',
       hint: 'Bild laden um Hintergrund anzupassen',
     },
+    layerEdit: {
+      title: 'Du bearbeitest die Ebene „{name}“ einzeln.',
+      hint: 'Alle Editor-Werkzeuge wirken jetzt nur auf dieses Bild.',
+      done: 'Fertig, zurück zur Collage',
+      cancel: 'Abbrechen',
+      discardTitle: 'Änderungen verwerfen?',
+      discardMessage:
+        'Die Änderungen an dieser Ebene gehen verloren. Die Collage bleibt, wie sie war.',
+      discardConfirm: 'Verwerfen',
+    },
     layerTarget: {
       active: 'Die Werkzeuge hier bearbeiten die Ebene „{name}“.',
       none: 'Wähle rechts eine Ebene aus, um sie mit den Werkzeugen hier zu bearbeiten.',
@@ -1493,6 +1503,9 @@ const de = {
       backgroundRemoved: 'Hintergrund entfernt. Der Export ist auf PNG mit Transparenz gestellt.',
       backgroundRemoveFailed: 'Der Hintergrund konnte nicht entfernt werden.',
       backgroundRemovedLayer: 'Hintergrund der Ebene entfernt.',
+      layerEditApplied: 'Ebene übernommen.',
+      layerEditFailed: 'Die Ebene konnte nicht bearbeitet werden.',
+      layerEditCropOpen: 'Bitte bestätige zuerst den Zuschnitt oder brich ihn ab.',
       backgroundCollage: 'Bitte wähle zuerst rechts eine Ebene aus.',
       whiteBalanceOutsideLayer: 'Bitte klicke auf eine Stelle der ausgewählten Ebene.',
       shared: 'Bild geteilt',
@@ -1606,6 +1619,9 @@ const de = {
       moveUp: 'Nach oben',
       moveDown: 'Nach unten',
       duplicate: 'Duplizieren',
+      edit: 'Im Editor bearbeiten',
+      editHint:
+        'Ebene einzeln öffnen: Zuschneiden, Neigen, Verzerren, Zeichnen und alle weiteren Editor-Werkzeuge',
       confirmDelete: 'Möchten Sie diesen Layer wirklich löschen?',
     },
     transform: {

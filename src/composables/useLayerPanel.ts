@@ -15,6 +15,7 @@ export interface LayerPanelProps {
 export interface LayerPanelEmit {
   (event: 'render' | 'preview'): void;
   (event: 'select-text', textId: StoreText['id']): void;
+  (event: 'edit-layer', layerId: ImageLayer['id']): void;
 }
 
 type LayerBorder = ImageLayer['border'];
@@ -380,6 +381,14 @@ export function useLayerPanel(props: LayerPanelProps, emit: LayerPanelEmit) {
     if (imageStore.canRedo) imageStore.redo();
   }
 
+  /** Ausgewählte Ebene einzeln im Editor öffnen (alle Editor-Werkzeuge) */
+  function editLayer() {
+    if (!selectedLayer.value) return;
+    // Ausstehende Änderung zuerst in den Verlauf, er wird beiseitegelegt
+    if (saveStateTimer) saveStateNow('Layer geändert');
+    emit('edit-layer', selectedLayer.value.id);
+  }
+
   // Preview Funktion
   function handlePreview() {
     emit('render');
@@ -411,6 +420,7 @@ export function useLayerPanel(props: LayerPanelProps, emit: LayerPanelEmit) {
     deleteLayer,
     moveLayer,
     duplicateLayer,
+    editLayer,
     updateLayerProperty,
     updateSize,
     rotateBy,

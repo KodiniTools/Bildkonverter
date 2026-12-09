@@ -474,6 +474,20 @@
   padding: 0;
 }
 
+/* „Im Editor bearbeiten“ der ausgewählten Ebene */
+.layer-edit-row {
+  padding: 0 var(--ds-space-2) var(--ds-space-2);
+  width: 100%;
+}
+
+.layer-edit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-2);
+  width: 100%;
+}
+
 .hint-text {
   display: flex;
   flex-direction: column;

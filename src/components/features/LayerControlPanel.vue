@@ -26,7 +26,7 @@ const props = defineProps({
   },
 });
 
-const emit = defineEmits(['render', 'add-text', 'select-text', 'preview']);
+const emit = defineEmits(['render', 'add-text', 'select-text', 'preview', 'edit-layer']);
 
 // Gesamte Panel-Logik ist nach @/composables/useLayerPanel ausgelagert.
 // Der zurückgegebene Kontext wird per provide/inject an die Tab-Komponenten

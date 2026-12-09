@@ -32,6 +32,15 @@
         </template>
       </EditorToolbar>
 
+      <!-- Collage-Ebene wird einzeln bearbeitet -->
+      <LayerEditBar
+        v-if="isEditingLayer && editingLayerName !== null"
+        :layer-name="editingLayerName"
+        :busy="layerEditBusy"
+        @done="finishLayerEdit"
+        @cancel="cancelLayerEdit()"
+      />
+
       <!-- Hero-Leiste: Grösse ändern – nur sichtbar, wenn ein Bild geladen ist
            (hochgeladen oder aus der Galerie/Collage hinzugefügt) -->
       <div v-if="currentImage || isCollageMode" class="resize-hero">
@@ -98,7 +107,7 @@
           />
           <DetachPanel
             :detached="detachedFromBackground"
-            :disabled="!currentImage"
+            :disabled="!currentImage || isEditingLayer"
             @toggle="handleToggleDetach"
           />
           <!-- Collage: Die Panels darunter wirken auf die ausgewählte Ebene -->
@@ -283,6 +292,7 @@
           @render="renderImage"
           @select-text="onSelectTextFromPanel"
           @preview="handleLayerPreview"
+          @edit-layer="startLayerEdit"
         />
 
         <!-- Rechte Spalte: TransformPanel (Text + Crop + Transform Features) - Normaler Modus -->
@@ -451,10 +461,12 @@ import BackgroundPanel from '@/components/editor/sidebar/BackgroundPanel.vue';
 import DetachPanel from '@/components/editor/sidebar/DetachPanel.vue';
 import AdjustmentsPanel from '@/components/editor/sidebar/AdjustmentsPanel.vue';
 import LayerTargetHint from '@/components/editor/sidebar/LayerTargetHint.vue';
+import LayerEditBar from '@/components/editor/toolbar/LayerEditBar.vue';
 import { autoEnhanceFromImage, isNeutralEnhance } from '@/utils/autoEnhance';
 import { averageColor, whiteBalanceFromSample } from '@/utils/whiteBalance';
 import { useBackgroundRemoval } from '@/composables/editor/useBackgroundRemoval';
 import { useCollageLayerTools } from '@/composables/editor/useCollageLayerTools';
+import { useLayerEdit } from '@/composables/editor/useLayerEdit';
 import LightColorPanel from '@/components/editor/sidebar/LightColorPanel.vue';
 import CurvesPanel from '@/components/editor/sidebar/CurvesPanel.vue';
 import EffectsPanel from '@/components/editor/sidebar/EffectsPanel.vue';
@@ -633,6 +645,8 @@ const {
   history,
   historyIndex,
   restoreSnapshot,
+  suspendHistory,
+  resumeHistory,
 } = useEditorHistory({
   canvas,
   currentImage,
@@ -823,6 +837,54 @@ const {
   onImageReady: (img) => loadImage(img, { replace: true }),
 });
 
+// Collage-Ebene vorübergehend als Einzelbild bearbeiten (alle Editor-Werkzeuge)
+const {
+  editingLayerName,
+  isEditingLayer,
+  layerEditBusy,
+  startLayerEdit,
+  finishLayerEdit,
+  cancelLayerEdit,
+} = useLayerEdit({
+  canvas,
+  currentImage,
+  originalImage,
+  originalImageDataUrl,
+  currentFileName,
+  currentImageFormat,
+  sourceFile,
+  exportTransparent,
+  isCollageMode,
+  detachedFromBackground,
+  filters,
+  background,
+  cropActive: crop.cropMode,
+  canUndo,
+  imageStore,
+  selectedTextId,
+  loadEditorImage: (img) => loadImage(img),
+  renderImage,
+  renderImageForExport,
+  saveHistory,
+  suspendHistory,
+  resumeHistory,
+  editSignature: () =>
+    JSON.stringify([
+      transform.transforms.value,
+      filters.value,
+      imageStore.texts.length,
+      imageStore.shapes.length,
+    ]),
+  confirmDiscard: () =>
+    confirmDialog(t('editor.layerEdit.discardMessage'), {
+      title: t('editor.layerEdit.discardTitle'),
+      confirmText: t('editor.layerEdit.discardConfirm'),
+      cancelText: t('confirm.cancel'),
+      variant: 'warning',
+    }),
+  t,
+});
+
 const formats = SUPPORTED_FORMATS;
 
 // Computed (canUndo, canRedo kommen jetzt vom imageHistory Composable)
@@ -1002,6 +1064,11 @@ function exitCollageMode() {
 
 async function clearImage() {
   if (!currentImage.value && !isCollageMode.value) return;
+  // Einzelbearbeitung einer Ebene: „Löschen“ verwirft sie, die Collage bleibt
+  if (isEditingLayer.value) {
+    await cancelLayerEdit();
+    return;
+  }
 
   const confirmMessage = isCollageMode.value
     ? t('confirm.editor.clearCollageMessage')

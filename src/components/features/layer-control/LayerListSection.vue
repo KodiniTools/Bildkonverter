@@ -80,6 +80,18 @@
               <AppIcon name="copy" />
             </button>
           </div>
+          <!-- Ebene einzeln mit allen Editor-Werkzeugen bearbeiten -->
+          <div v-if="layer.id === imageStore.selectedLayerId" class="layer-edit-row">
+            <button
+              class="btn btn-sm layer-edit-btn"
+              :title="$t('layerPanel.layers.editHint')"
+              data-testid="edit-layer"
+              @click.stop="editLayer"
+            >
+              <AppIcon name="edit" />
+              {{ $t('layerPanel.layers.edit') }}
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -99,6 +111,7 @@ const {
   deleteLayer,
   moveLayer,
   duplicateLayer,
+  editLayer,
 } = useLayerPanelContext();
 </script>
 

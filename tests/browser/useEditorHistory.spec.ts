@@ -436,4 +436,39 @@ describe('useEditorHistory.restoreSnapshot (Projekt fortsetzen)', () => {
     expect(s.canvasEl.width).toBe(300);
     expect(s.history.history.value).toHaveLength(1);
   });
+
+  it('suspendHistory/resumeHistory: Verlauf beiseitelegen und unverändert fortsetzen', async () => {
+    const s = setup();
+    s.isCollageMode.value = true;
+    s.imageStore.imageLayers = [{ id: 'l1', url: dataUrlImage.src, name: 'A' }];
+    s.imageStore.selectedLayerId = 'l1';
+    s.imageStore.texts = [{ id: 1, content: 'Collage-Text' }];
+    s.history.saveHistory('a');
+    s.filterManagement.filters.value.sepia = 30;
+    s.history.saveHistory('b');
+    s.history.undo();
+    await vi.waitFor(() => expect(s.filterManagement.filters.value.sepia).toBe(0));
+
+    const stash = s.history.suspendHistory();
+    expect(s.history.history.value).toHaveLength(0);
+    expect(s.history.canUndo.value).toBe(false);
+
+    // Einzelbearbeitung: anderer Modus, eigene Verlaufsschritte
+    s.isCollageMode.value = false;
+    s.imageStore.imageLayers = [];
+    s.imageStore.texts = [];
+    s.canvasEl.width = 50;
+    s.history.saveHistory('einzeln 1');
+    s.history.saveHistory('einzeln 2');
+
+    await s.history.resumeHistory(stash);
+    expect(s.isCollageMode.value).toBe(true);
+    expect(s.canvasEl.width).toBe(200);
+    expect(s.imageStore.imageLayers.map((l) => l.id)).toEqual(['l1']);
+    expect(s.imageStore.texts.map((t) => t.content)).toEqual(['Collage-Text']);
+    // Stand und Wiederholen wie vor dem Beiseitelegen
+    expect(s.history.history.value.map((h) => h.description)).toEqual(['a', 'b']);
+    expect(s.history.historyIndex.value).toBe(0);
+    expect(s.history.canRedo.value).toBe(true);
+  });
 });
