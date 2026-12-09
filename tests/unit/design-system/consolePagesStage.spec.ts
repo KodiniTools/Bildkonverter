@@ -9,7 +9,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { contrastRatio, parseBlock } from './tokenTestUtils';
+import { contrastRatio, flattenCss, parseBlock } from './tokenTestUtils';
 
 const read = (rel: string) => readFileSync(resolve(process.cwd(), rel), 'utf8');
 const css = read('src/styles/kodini-console-pages-stage6.css');
@@ -17,9 +17,11 @@ const stage5 = read('src/styles/kodini-console-stage5.css');
 const main = read('src/main.ts');
 const flat = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ');
 
-const SCOPE = '#app :is(.editor-view, .gallery-view, .guide-view)';
-const dark = parseBlock(stage5, SCOPE);
-const light = { ...dark, ...parseBlock(stage5, `:root[data-theme='light'] ${SCOPE}`) };
+const SCOPE =
+  '#app :is(.editor-view, .gallery-view, .guide-view, .batch-view, .format-advisor-view, .pdf-view, .format-conversion-view, .faq-view, .about-view, .download-view)';
+const stage5Flat = flattenCss(stage5);
+const dark = parseBlock(stage5Flat, SCOPE);
+const light = { ...dark, ...parseBlock(stage5Flat, `:root[data-theme='light'] ${SCOPE}`) };
 const stops = (value: string | undefined): string[] => value?.match(/#[0-9a-f]{6}\b/gi) ?? [];
 const worst = (foreground: string, surface: string | undefined): number => {
   const all = stops(surface);
@@ -48,9 +50,9 @@ describe('Konsolen-Etappe 6: Einbindung und Geltungsbereich', () => {
   });
 
   it('Etappe 5 stellt die Variablen und dunklen Tokens auch diesen Seiten bereit', () => {
-    expect(stage5).toContain(`\n${SCOPE} {`);
-    expect(stage5.replace(/\s+/g, ' ')).toContain(
-      ":root:not([data-theme='light']) #app :is(.editor-view .editor-container, .gallery-view, .guide-view) {"
+    expect(stage5Flat).toContain(`\n${SCOPE} {`);
+    expect(stage5Flat).toContain(
+      ":root:not([data-theme='light']) #app :is(.editor-view .editor-container, .gallery-view, .guide-view, .batch-view, .format-advisor-view, .pdf-view, .format-conversion-view, .faq-view, .about-view, .download-view) {"
     );
   });
 });

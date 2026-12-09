@@ -98,11 +98,13 @@ const ALLOWED_Z_INDEX = new Set([
  * prüft consoleStage.spec.ts. Schrift, Ebenen und --ds-* Verweise werden weiter geprüft.
  * Etappe 6 (Kodini 2026-12-08: Galerie und Anleitung im selben Muster) kommt als zweite
  * Datei dazu, begrenzt auf #app .gallery-view und #app .guide-view
- * (consolePagesStage.spec.ts).
+ * (consolePagesStage.spec.ts). Etappe 7 (Kodini 2026-12-09: übrige Unterseiten) ist die
+ * dritte Datei, begrenzt auf deren Ansichten (consoleSubpagesStage.spec.ts).
  */
 const CONSOLE_STAGES = [
   'styles/kodini-console-stage5.css: ',
   'styles/kodini-console-pages-stage6.css: ',
+  'styles/kodini-console-subpages-stage7.css: ',
 ];
 const notConsoleStage = (hit: string): boolean =>
   !CONSOLE_STAGES.some((stage) => hit.startsWith(stage));

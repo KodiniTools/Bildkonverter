@@ -7,7 +7,7 @@
  * Bewusste Ausnahme von den flachen Regeln der Komponenten: Konsole, Metallplatte
  * und Goldknöpfe brauchen Verläufe und eigene Schatten. Deshalb stehen sie hier,
  * und jede Regel ist auf #app .editor-view begrenzt; nur die Variablen gelten auch
- * für Galerie und Anleitung
+ * für Galerie und Anleitung (Etappe 6) und die übrigen Unterseiten (Etappe 7)
  * (geprüft in tests/unit/design-system/consoleStage.spec.ts).
  *
  * Barrierefreiheit: Textpaare >= 4,5:1, Bedienelemente und Fokus >= 3:1 (WCAG 2.1 AA).
@@ -18,8 +18,21 @@
  */
 
 /* ---------- Konsolen-Variablen (wie .converter-page.eq-look) ----------
-   Gelten auch für Galerie und Anleitung (Etappe 6, kodini-console-pages-stage6.css). */
-#app :is(.editor-view, .gallery-view, .guide-view) {
+   Gelten auch für Galerie und Anleitung (Etappe 6, kodini-console-pages-stage6.css)
+   und die übrigen Unterseiten (Etappe 7, kodini-console-subpages-stage7.css). */
+#app
+  :is(
+    .editor-view,
+    .gallery-view,
+    .guide-view,
+    .batch-view,
+    .format-advisor-view,
+    .pdf-view,
+    .format-conversion-view,
+    .faq-view,
+    .about-view,
+    .download-view
+  ) {
   --eq-console-bg: linear-gradient(180deg, #23262d, #16181d);
   --eq-console-border: #3b4658;
   --eq-console-text: #eef1f5;
@@ -71,7 +84,20 @@
   --eq-danger: #fca5a5;
 }
 
-:root[data-theme='light'] #app :is(.editor-view, .gallery-view, .guide-view) {
+:root[data-theme='light']
+  #app
+  :is(
+    .editor-view,
+    .gallery-view,
+    .guide-view,
+    .batch-view,
+    .format-advisor-view,
+    .pdf-view,
+    .format-conversion-view,
+    .faq-view,
+    .about-view,
+    .download-view
+  ) {
   --eq-console-bg: linear-gradient(180deg, #ffffff, #f1efe9);
   --eq-console-border: #b5ae9f;
   --eq-console-text: #14213a;
@@ -124,7 +150,18 @@
 /* Dunkles Theme: die Tokens der Bedienelemente auf Konsolen-Grau statt Marineblau */
 :root:not([data-theme='light'])
   #app
-  :is(.editor-view .editor-container, .gallery-view, .guide-view) {
+  :is(
+    .editor-view .editor-container,
+    .gallery-view,
+    .guide-view,
+    .batch-view,
+    .format-advisor-view,
+    .pdf-view,
+    .format-conversion-view,
+    .faq-view,
+    .about-view,
+    .download-view
+  ) {
   --ds-surface-0: #16181d;
   --ds-surface-1: #151a22;
   --ds-surface-2: #2a2c31;
@@ -561,7 +598,19 @@
 
 /* ---------- Mehr Kontrast gewünscht: flache Flächen, kräftige Rahmen ---------- */
 @media (prefers-contrast: more) {
-  #app :is(.editor-view, .gallery-view, .guide-view) {
+  #app
+    :is(
+      .editor-view,
+      .gallery-view,
+      .guide-view,
+      .batch-view,
+      .format-advisor-view,
+      .pdf-view,
+      .format-conversion-view,
+      .faq-view,
+      .about-view,
+      .download-view
+    ) {
     --eq-console-bg: var(--ds-surface-0);
     --eq-console-border: var(--ds-text);
     --eq-console-btn: var(--ds-surface-0);

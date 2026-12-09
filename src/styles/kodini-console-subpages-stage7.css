@@ -1,0 +1,896 @@
+/*
+ * Etappe 7: die restlichen Unterseiten im Konsolen-Look (gleiches Muster wie Editor,
+ * Etappe 5, sowie Galerie und Anleitung, Etappe 6). Die Konsolen-Variablen (--eq-*)
+ * und die dunklen Tokens stehen in kodini-console-stage5.css und gelten dort auch
+ * für diese Seiten: Stapel, Formatberater, PDF zu Bild, Formatseiten, FAQ, Über uns,
+ * Download.
+ *
+ * Zuordnung:
+ *   Seite (Wurzel der Ansicht)                        = Konsole
+ *   Kopf (Titel, Untertitel, Hinweise)                = gebürstete Metallplatte
+ *   Abschnitte, Einstellungen, Ergebnis               = „Bildschirm“-Module
+ *   Ablagefelder, PDF-Seiten, Dateiliste des Stapels  = Display mit Raster
+ *   Karten in den Abschnitten                         = Display-Flächen
+ *   Hauptaktionen, Schritt-Nummern                    = Goldknöpfe
+ *   Nebenaktionen, Auswahl-Chips, Links zu Formaten   = Konsolen-Tasten
+ *
+ * Jede Regel ist auf eine dieser Seiten unter #app begrenzt
+ * (geprüft in tests/unit/design-system/consoleSubpagesStage.spec.ts).
+ * Barrierefreiheit wie in Etappe 5 und 6: Text >= 4,5:1, Bedienelemente und Fokus >= 3:1.
+ * Goldknöpfe im hellen Theme: weisse Schrift mit dunkler Kontur (Variante B).
+ */
+
+/* Helles Theme: Textfarben der Komponenten auf die geprüften Konsolen-Farben legen */
+:root[data-theme='light']
+  #app
+  :is(
+    .batch-view,
+    .format-advisor-view,
+    .pdf-view,
+    .format-conversion-view,
+    .faq-view,
+    .about-view,
+    .download-view
+  ) {
+  --ds-text: var(--eq-console-text);
+  --ds-text-2: var(--eq-console-muted);
+  --ds-text-3: var(--eq-console-muted);
+}
+
+/* ---------- Konsole: die ganze Seite ist ein Gerät ---------- */
+#app
+  :is(
+    .batch-view,
+    .format-advisor-view,
+    .pdf-view,
+    .format-conversion-view,
+    .faq-view,
+    .about-view,
+    .download-view
+  ) {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(1200px, calc(100% - 32px));
+  max-width: none;
+  min-height: 0;
+  margin: 24px auto 48px;
+  padding: 14px;
+  border: 1px solid var(--eq-console-border);
+  border-radius: 26px;
+  background: var(--eq-console-bg);
+  box-shadow:
+    var(--eq-console-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: var(--eq-console-text);
+}
+
+:root[data-theme='light']
+  #app
+  :is(
+    .batch-view,
+    .format-advisor-view,
+    .pdf-view,
+    .format-conversion-view,
+    .faq-view,
+    .about-view,
+    .download-view
+  ) {
+  box-shadow:
+    var(--eq-console-shadow),
+    inset 0 1px 0 #ffffff;
+}
+
+#app
+  :is(
+    .batch-view,
+    .format-advisor-view,
+    .pdf-view,
+    .format-conversion-view,
+    .faq-view,
+    .about-view,
+    .download-view
+  )
+  > * {
+  margin-block: 0;
+}
+
+#app
+  :is(
+    .batch-view,
+    .format-advisor-view,
+    .pdf-view,
+    .format-conversion-view,
+    .faq-view,
+    .about-view,
+    .download-view
+  )
+  :focus-visible {
+  outline: 2px solid var(--eq-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* ---------- Kopf: gebürstete Metallplatte ---------- */
+#app
+  :is(
+    .batch-view .batch-header,
+    .format-advisor-view .advisor-intro,
+    .pdf-view .pdf-intro,
+    .format-conversion-view .conversion-hero,
+    :is(.faq-view, .about-view, .download-view) .hero-section
+  ) {
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 32px 24px;
+  border: 1px solid var(--eq-plate-border);
+  border-radius: 12px;
+  background: var(--eq-metal-plate);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 4px 14px rgba(0, 0, 0, 0.45);
+  color: var(--eq-plate-text);
+}
+
+:root[data-theme='light']
+  #app
+  :is(
+    .batch-view .batch-header,
+    .format-advisor-view .advisor-intro,
+    .pdf-view .pdf-intro,
+    .format-conversion-view .conversion-hero,
+    :is(.faq-view, .about-view, .download-view) .hero-section
+  ) {
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 2px 6px rgba(20, 33, 58, 0.12);
+}
+
+#app
+  :is(
+    .batch-view .batch-header,
+    .format-advisor-view .advisor-intro,
+    .pdf-view .pdf-intro,
+    .format-conversion-view .conversion-hero,
+    :is(.faq-view, .about-view, .download-view) .hero-section
+  )
+  :is(h1, p, .app-icon) {
+  color: var(--eq-plate-text);
+}
+
+#app
+  :is(
+    .batch-view .batch-header,
+    .format-advisor-view .advisor-intro,
+    .pdf-view .pdf-intro,
+    .format-conversion-view .conversion-hero,
+    :is(.faq-view, .about-view, .download-view) .hero-section
+  )
+  :is(.lead, .subtitle, .hero-description, .batch-subtitle, .privacy) {
+  max-width: 760px;
+}
+
+/* Zentrierte Köpfe: Textblock in der Mitte der Platte */
+#app
+  :is(
+    .batch-view .batch-header,
+    .format-conversion-view .conversion-hero,
+    :is(.faq-view, .about-view, .download-view) .hero-section
+  )
+  :is(.subtitle, .hero-description, .batch-subtitle) {
+  margin-inline: auto;
+}
+
+#app
+  :is(
+    .batch-view .batch-header,
+    .format-advisor-view .advisor-intro,
+    .pdf-view .pdf-intro,
+    .format-conversion-view .conversion-hero,
+    :is(.faq-view, .about-view, .download-view) .hero-section
+  )
+  .eyebrow {
+  border: 1px solid var(--eq-plate-field-border);
+  background: var(--eq-plate-field);
+  color: #1b2230;
+}
+
+/* Auf der hellen Metallplatte ist der Fokus in beiden Themes dunkelblau */
+#app
+  :is(
+    .batch-view .batch-header,
+    .format-advisor-view .advisor-intro,
+    .pdf-view .pdf-intro,
+    .format-conversion-view .conversion-hero,
+    :is(.faq-view, .about-view, .download-view) .hero-section
+  )
+  :focus-visible {
+  outline-color: var(--eq-plate-focus);
+}
+
+/* ---------- Module: Abschnitte als „Bildschirm“ ---------- */
+#app
+  :is(
+    .batch-view :is(.settings-panel, .files-list),
+    .format-advisor-view :is(.advisor-input, .advisor-result),
+    .pdf-view :is(.facts, .password, .settings, .file-bar, .select-bar),
+    .format-conversion-view
+      :is(.widget-container, .info-section, .format-details, .steps-section, .other-conversions),
+    .faq-view .faq-section,
+    .about-view :is(.content-section, .features-section, .tech-stack-section, .version-section),
+    .download-view :is(.files-section, .notes-section)
+  ) {
+  width: auto;
+  max-width: none;
+  margin: 0;
+  border: 1px solid var(--eq-screen-border);
+  border-radius: 14px;
+  background: var(--eq-screen-bg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.4);
+  color: var(--eq-console-text);
+}
+
+:root[data-theme='light']
+  #app
+  :is(
+    .batch-view :is(.settings-panel, .files-list),
+    .format-advisor-view :is(.advisor-input, .advisor-result),
+    .pdf-view :is(.facts, .password, .settings, .file-bar, .select-bar),
+    .format-conversion-view
+      :is(.widget-container, .info-section, .format-details, .steps-section, .other-conversions),
+    .faq-view .faq-section,
+    .about-view :is(.content-section, .features-section, .tech-stack-section, .version-section),
+    .download-view :is(.files-section, .notes-section)
+  ) {
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+#app
+  :is(
+    .batch-view :is(.settings-panel, .files-list),
+    .format-advisor-view :is(.advisor-input, .advisor-result),
+    .pdf-view :is(.facts, .password, .settings, .file-bar, .select-bar),
+    .format-conversion-view
+      :is(.widget-container, .info-section, .format-details, .steps-section, .other-conversions),
+    .faq-view .faq-section,
+    .about-view :is(.content-section, .features-section, .tech-stack-section, .version-section),
+    .download-view :is(.files-section, .notes-section)
+  )
+  :is(h2, h3, legend, dt, label) {
+  color: var(--eq-console-text);
+}
+
+#app
+  :is(
+    .batch-view :is(.settings-panel, .files-list),
+    .format-advisor-view :is(.advisor-input, .advisor-result),
+    .pdf-view :is(.facts, .password, .settings, .file-bar, .select-bar),
+    .format-conversion-view
+      :is(.widget-container, .info-section, .format-details, .steps-section, .other-conversions),
+    .faq-view .faq-section,
+    .about-view :is(.content-section, .features-section, .tech-stack-section, .version-section),
+    .download-view :is(.files-section, .notes-section)
+  )
+  :is(p, li, dd, .muted, .upload-hint, .size-note, .file-meta) {
+  color: var(--eq-console-muted);
+}
+
+#app
+  :is(
+    .batch-view :is(.settings-panel, .files-list),
+    .format-advisor-view :is(.advisor-input, .advisor-result),
+    .pdf-view :is(.facts, .password, .settings, .file-bar, .select-bar),
+    .format-conversion-view
+      :is(.widget-container, .info-section, .format-details, .steps-section, .other-conversions),
+    .faq-view .faq-section,
+    .about-view :is(.content-section, .features-section, .tech-stack-section, .version-section),
+    .download-view :is(.files-section, .notes-section)
+  )
+  :is(h2, h3, h3 > .app-icon) {
+  letter-spacing: 0.01em;
+}
+
+#app
+  :is(
+    .batch-view :is(.settings-panel, .files-list),
+    .format-advisor-view :is(.advisor-input, .advisor-result),
+    .pdf-view :is(.facts, .password, .settings, .file-bar, .select-bar),
+    .format-conversion-view
+      :is(.widget-container, .info-section, .format-details, .steps-section, .other-conversions),
+    .faq-view .faq-section,
+    .about-view :is(.content-section, .features-section, .tech-stack-section, .version-section),
+    .download-view :is(.files-section, .notes-section)
+  )
+  > h3
+  > .app-icon,
+#app :is(.download-view .note-item, .about-view .feature-item, .about-view .tech-card) > .app-icon {
+  color: var(--eq-console-gold);
+}
+
+/* Innenabstand für Module ohne eigenen Abstand */
+#app
+  :is(
+    .format-advisor-view :is(.advisor-input, .advisor-result),
+    .pdf-view :is(.facts, .password, .settings, .file-bar, .select-bar)
+  ) {
+  padding: 16px 18px;
+}
+
+#app .format-advisor-view .advisor-grid {
+  gap: 14px;
+  margin: 0;
+}
+
+#app .batch-view .files-list {
+  padding: 14px 18px 18px;
+}
+
+#app .format-advisor-view :is(.settings, .image-meta) {
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+
+/* ---------- Display mit Raster: Ablagefelder und Listen ---------- */
+#app
+  :is(
+    .batch-view .upload-zone,
+    .format-conversion-view .upload-zone,
+    .format-advisor-view .dropzone,
+    .pdf-view :is(.dropzone, .pages)
+  ) {
+  border: 1px solid var(--eq-lcd-border);
+  border-radius: 14px;
+  background: var(--eq-lcd-grid), var(--eq-lcd-bg);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  color: var(--eq-console-muted);
+}
+
+:root[data-theme='light']
+  #app
+  :is(
+    .batch-view .upload-zone,
+    .format-conversion-view .upload-zone,
+    .format-advisor-view .dropzone,
+    .pdf-view :is(.dropzone, .pages)
+  ) {
+  box-shadow: none;
+}
+
+#app
+  :is(
+    .batch-view .upload-zone,
+    .format-conversion-view .upload-zone,
+    .format-advisor-view .dropzone,
+    .pdf-view .dropzone
+  ) {
+  border-style: dashed;
+  border-color: var(--eq-console-btn-border);
+}
+
+#app
+  :is(
+    .batch-view .upload-zone,
+    .format-conversion-view .upload-zone,
+    .format-advisor-view .dropzone,
+    .pdf-view .dropzone
+  ):is(:hover, .drag-over, .dropzone--drag) {
+  border-color: var(--eq-console-gold);
+  background: var(--eq-lcd-grid), var(--eq-lcd-bg);
+}
+
+#app
+  :is(
+    .batch-view .upload-zone,
+    .format-conversion-view .upload-zone,
+    .format-advisor-view .dropzone,
+    .pdf-view .dropzone
+  )
+  :is(h2, h3, strong) {
+  color: var(--eq-console-text);
+}
+
+#app
+  :is(
+    .batch-view .upload-zone,
+    .format-conversion-view .upload-zone,
+    .format-advisor-view .dropzone,
+    .pdf-view .dropzone
+  )
+  :is(p, .upload-hint) {
+  color: var(--eq-console-muted);
+}
+
+#app
+  :is(
+    .batch-view .upload-zone,
+    .format-conversion-view .upload-zone,
+    .format-advisor-view .dropzone,
+    .pdf-view .dropzone
+  )
+  .app-icon {
+  color: var(--eq-console-gold);
+}
+
+#app .format-conversion-view .widget-container {
+  padding: 14px;
+}
+
+#app .pdf-view .pages {
+  padding: 14px;
+}
+
+#app .batch-view .files-grid {
+  padding: 14px;
+  border: 1px solid var(--eq-lcd-border);
+  border-radius: 14px;
+  background: var(--eq-lcd-grid), var(--eq-lcd-bg);
+}
+
+/* ---------- Karten in den Modulen: Display-Flächen ---------- */
+#app
+  :is(
+    .format-conversion-view :is(.info-card, .format-box, .preview-item),
+    .format-advisor-view :is(.settings, .image-meta),
+    .faq-view .faq-item,
+    .about-view :is(.content-card, .feature-item, .tech-card, .version-info),
+    .download-view :is(.file-card, .note-item)
+  ) {
+  border: 1px solid var(--eq-lcd-border);
+  background: var(--eq-lcd-bg);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  color: var(--eq-console-text);
+}
+
+:root[data-theme='light']
+  #app
+  :is(
+    .format-conversion-view :is(.info-card, .format-box, .preview-item),
+    .format-advisor-view :is(.settings, .image-meta),
+    .faq-view .faq-item,
+    .about-view :is(.content-card, .feature-item, .tech-card, .version-info),
+    .download-view :is(.file-card, .note-item)
+  ) {
+  box-shadow: none;
+}
+
+#app
+  :is(
+    .format-conversion-view :is(.info-card, .format-box, .preview-item),
+    .format-advisor-view :is(.settings, .image-meta),
+    .faq-view .faq-item,
+    .about-view :is(.content-card, .feature-item, .tech-card, .version-info),
+    .download-view :is(.file-card, .note-item)
+  )
+  :is(h2, h3, .faq-question, .faq-question__text, .file-name, .version-number) {
+  color: var(--eq-console-text);
+}
+
+#app
+  :is(
+    .format-conversion-view :is(.info-card, .format-box, .preview-item),
+    .format-advisor-view :is(.settings, .image-meta),
+    .faq-view .faq-item,
+    .about-view :is(.content-card, .feature-item, .tech-card, .version-info),
+    .download-view :is(.file-card, .note-item)
+  )
+  :is(p, .faq-answer, .version-date) {
+  color: var(--eq-console-muted);
+}
+
+#app
+  :is(
+    .faq-view .faq-item,
+    .download-view .file-card,
+    .about-view .content-card,
+    .format-conversion-view .info-card
+  ):hover {
+  border-color: #8c6a33;
+}
+
+#app :is(.faq-view .faq-item.active, .download-view .file-card--recommended) {
+  border-color: var(--eq-console-gold);
+}
+
+#app .faq-view .faq-question {
+  background: transparent;
+  color: var(--eq-console-text);
+}
+
+#app .faq-view .faq-question .app-icon {
+  color: var(--eq-console-gold);
+}
+
+/* Symbolfelder: kleine Konsolen-Tasten mit goldenem Symbol */
+#app :is(.about-view .card-icon, .download-view .card-icon, .format-conversion-view .info-icon) {
+  border: 1px solid var(--eq-console-btn-border);
+  background: var(--eq-console-btn);
+  color: var(--eq-console-gold);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+#app
+  :is(.about-view .card-icon, .download-view .card-icon, .format-conversion-view .info-icon)
+  .app-icon,
+#app .format-conversion-view .conversion-arrow {
+  color: var(--eq-console-gold);
+}
+
+#app :is(.download-view .badge, .format-advisor-view .chip, .format-advisor-view .eyebrow) {
+  border: 1px solid var(--eq-console-btn-border);
+  background: var(--eq-console-btn);
+  color: var(--eq-console-text);
+}
+
+/* ---------- Konsolen-Tasten ---------- */
+#app
+  :is(
+    .batch-view,
+    .format-advisor-view,
+    .pdf-view,
+    .format-conversion-view,
+    .faq-view,
+    .about-view,
+    .download-view
+  )
+  :is(
+    .btn.btn-secondary,
+    .ui-button--secondary,
+    .btn.btn-download:not(.btn-download-ready),
+    .btn.btn-zip:not(.btn-zip-ready),
+    .btn.btn-danger,
+    .use-chip,
+    .kind__btn,
+    .conversion-link,
+    .upload-formats
+  ) {
+  border: 1px solid var(--eq-console-btn-border);
+  border-radius: 10px;
+  background: var(--eq-console-btn);
+  color: var(--eq-console-text);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  font-weight: 400;
+}
+
+:root[data-theme='light']
+  #app
+  :is(
+    .batch-view,
+    .format-advisor-view,
+    .pdf-view,
+    .format-conversion-view,
+    .faq-view,
+    .about-view,
+    .download-view
+  )
+  :is(
+    .btn.btn-secondary,
+    .ui-button--secondary,
+    .btn.btn-download:not(.btn-download-ready),
+    .btn.btn-zip:not(.btn-zip-ready),
+    .btn.btn-danger,
+    .use-chip,
+    .kind__btn,
+    .conversion-link,
+    .upload-formats
+  ) {
+  box-shadow: 0 1px 2px rgba(20, 33, 58, 0.12);
+}
+
+#app
+  :is(
+    .batch-view,
+    .format-advisor-view,
+    .pdf-view,
+    .format-conversion-view,
+    .faq-view,
+    .about-view,
+    .download-view
+  )
+  :is(
+    .btn.btn-secondary,
+    .ui-button--secondary,
+    .btn.btn-download:not(.btn-download-ready),
+    .btn.btn-zip:not(.btn-zip-ready),
+    .btn.btn-danger,
+    .use-chip,
+    .kind__btn,
+    .conversion-link,
+    .upload-formats
+  ):hover:not(:disabled) {
+  border-color: #8c6a33;
+  background: var(--eq-console-btn-hover);
+  color: var(--eq-console-text);
+}
+
+#app :is(.batch-view .btn.btn-danger, .batch-view .btn.btn-danger:hover:not(:disabled)) {
+  color: var(--eq-danger);
+}
+
+/* Gedrückte Auswahl-Tasten (Verwendungszweck, Foto/Grafik): Goldrahmen wie der aktive Reiter */
+#app .format-advisor-view :is(.use-chip, .kind__btn)[aria-pressed='true'],
+#app .format-advisor-view :is(.use-chip, .kind__btn)[aria-pressed='true']:hover:not(:disabled) {
+  border-color: var(--eq-console-gold);
+  background: var(--eq-console-btn);
+  background-color: var(--eq-active-bg);
+  color: var(--eq-console-gold);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 0 1px rgba(233, 194, 124, 0.25);
+}
+
+:root[data-theme='light'] #app .format-advisor-view :is(.use-chip, .kind__btn)[aria-pressed='true'],
+:root[data-theme='light']
+  #app
+  .format-advisor-view
+  :is(.use-chip, .kind__btn)[aria-pressed='true']:hover:not(:disabled) {
+  background: var(--eq-active-bg);
+  color: #5c3d0b;
+  box-shadow: inset 0 0 0 1px #734d10;
+}
+
+/* Ausgewählte PDF-Seite: Goldrahmen */
+#app .pdf-view .page__thumb {
+  border-color: var(--eq-screen-border);
+  background: var(--eq-lcd-bg);
+}
+
+#app .pdf-view .page__thumb[aria-pressed='true'] {
+  border-color: var(--eq-console-gold);
+  outline-color: var(--eq-console-gold);
+}
+
+#app .pdf-view .page__check {
+  border-color: var(--eq-knob-border);
+}
+
+#app .pdf-view .page__thumb[aria-pressed='true'] .page__check {
+  background: var(--eq-knob-face);
+  color: var(--eq-on-knob);
+}
+
+/* Textlinks auf den Modulen */
+#app
+  :is(
+    .format-conversion-view .batch-link,
+    .format-advisor-view .quick-link,
+    .pdf-view .page__edit
+  ) {
+  color: var(--eq-console-gold);
+}
+
+/* ---------- Goldknöpfe: Hauptaktionen und Schritt-Nummern ---------- */
+#app
+  :is(
+    .batch-view,
+    .format-advisor-view,
+    .pdf-view,
+    .format-conversion-view,
+    .faq-view,
+    .about-view,
+    .download-view
+  )
+  :is(
+    .btn.btn-primary,
+    .ui-button--primary,
+    .website-link,
+    .btn.btn-download-ready,
+    .btn.btn-zip-ready
+  ),
+#app .format-conversion-view .step-number {
+  border: 1px solid var(--eq-knob-border);
+  background: var(--eq-knob-face);
+  color: var(--eq-on-knob);
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+#app
+  :is(
+    .batch-view,
+    .format-advisor-view,
+    .pdf-view,
+    .format-conversion-view,
+    .faq-view,
+    .about-view,
+    .download-view
+  )
+  :is(
+    .btn.btn-primary,
+    .ui-button--primary,
+    .website-link,
+    .btn.btn-download-ready,
+    .btn.btn-zip-ready
+  ) {
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+#app
+  :is(
+    .batch-view,
+    .format-advisor-view,
+    .pdf-view,
+    .format-conversion-view,
+    .faq-view,
+    .about-view,
+    .download-view
+  )
+  :is(
+    .btn.btn-primary,
+    .ui-button--primary,
+    .website-link,
+    .btn.btn-download-ready,
+    .btn.btn-zip-ready
+  ):hover:not(:disabled) {
+  border-color: var(--eq-knob-border);
+  background: var(--eq-knob-face-hover);
+  color: var(--eq-on-knob);
+}
+
+:root[data-theme='light']
+  #app
+  :is(
+    .batch-view,
+    .format-advisor-view,
+    .pdf-view,
+    .format-conversion-view,
+    .faq-view,
+    .about-view,
+    .download-view
+  )
+  :is(
+    .btn.btn-primary,
+    .ui-button--primary,
+    .website-link,
+    .btn.btn-download-ready,
+    .btn.btn-zip-ready
+  ),
+:root[data-theme='light'] #app .format-conversion-view .step-number {
+  box-shadow:
+    0 2px 4px rgba(20, 33, 58, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  text-shadow: var(--bild-layout-knob-contour);
+}
+
+:root[data-theme='light']
+  #app
+  :is(
+    .batch-view,
+    .format-advisor-view,
+    .pdf-view,
+    .format-conversion-view,
+    .faq-view,
+    .about-view,
+    .download-view
+  )
+  :is(
+    .btn.btn-primary,
+    .ui-button--primary,
+    .website-link,
+    .btn.btn-download-ready,
+    .btn.btn-zip-ready
+  )
+  svg {
+  filter: var(--bild-layout-knob-icon-contour);
+}
+
+/* ---------- Bedienelemente im Stapel: Regler und Schalter wie im Editor ---------- */
+#app .batch-view .slider-field__range:not(.slider-field__range--hue, .slider-field__range--warm) {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(
+    to right,
+    var(--eq-rail-dark) 0 var(--slider-fill-start, 0%),
+    var(--eq-rail-blue) var(--slider-fill-start, 0%) var(--slider-fill-end, 0%),
+    var(--eq-rail-dark) var(--slider-fill-end, 0%)
+  );
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.8),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme='light']
+  #app
+  .batch-view
+  .slider-field__range:not(.slider-field__range--hue, .slider-field__range--warm) {
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+#app .batch-view .slider-field__range::-webkit-slider-thumb {
+  width: 11px;
+  height: 22px;
+  border: 1px solid var(--eq-knob-border);
+  border-radius: 3px;
+  background:
+    linear-gradient(#4a2f0ab3, #4a2f0ab3) center / 1px 14px no-repeat,
+    var(--eq-knob-gold-side);
+  box-shadow:
+    0 2px 3px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  cursor: grab;
+}
+
+#app
+  .batch-view
+  .slider-field__range:not(
+    .slider-field__range--hue,
+    .slider-field__range--warm
+  )::-moz-range-track {
+  background: transparent;
+}
+
+#app .batch-view .slider-field__range::-moz-range-thumb {
+  width: 11px;
+  height: 22px;
+  border: 1px solid var(--eq-knob-border);
+  border-radius: 3px;
+  background: var(--eq-knob-gold-side);
+  cursor: grab;
+}
+
+#app :is(.batch-view, .pdf-view) .ui-switch__track--on,
+#app :is(.batch-view, .pdf-view) .ui-switch__track--on:hover:not(:disabled) {
+  background: var(--bild-layout-gold-gradient);
+  box-shadow: inset 0 0 0 1px var(--eq-knob-border);
+}
+
+/* ---------- Mehr Kontrast gewünscht ---------- */
+@media (prefers-contrast: more) {
+  #app
+    :is(
+      .batch-view :is(.settings-panel, .files-list),
+      .format-advisor-view :is(.advisor-input, .advisor-result),
+      .pdf-view :is(.facts, .password, .settings, .file-bar, .select-bar),
+      .format-conversion-view
+        :is(.widget-container, .info-section, .format-details, .steps-section, .other-conversions),
+      .faq-view .faq-section,
+      .about-view :is(.content-section, .features-section, .tech-stack-section, .version-section),
+      .download-view :is(.files-section, .notes-section)
+    ) {
+    box-shadow: none;
+  }
+}
+
+/* ---------- Erzwungene Farben (Windows-Kontrastmodus) ---------- */
+@media (forced-colors: active) {
+  #app .format-advisor-view :is(.use-chip, .kind__btn)[aria-pressed='true'],
+  #app .pdf-view .page__thumb[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+/* ---------- Schmale Ansicht ---------- */
+@media (max-width: 560px) {
+  #app
+    :is(
+      .batch-view,
+      .format-advisor-view,
+      .pdf-view,
+      .format-conversion-view,
+      .faq-view,
+      .about-view,
+      .download-view
+    ) {
+    gap: 10px;
+    width: calc(100% - 16px);
+    margin-block: 12px 24px;
+    padding: 8px;
+    border-radius: 18px;
+  }
+
+  #app
+    :is(
+      .batch-view .batch-header,
+      .format-advisor-view .advisor-intro,
+      .pdf-view .pdf-intro,
+      .format-conversion-view .conversion-hero,
+      :is(.faq-view, .about-view, .download-view) .hero-section
+    ) {
+    padding: 24px 12px;
+  }
+}
