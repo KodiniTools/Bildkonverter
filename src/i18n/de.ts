@@ -1741,7 +1741,7 @@ const de = {
     forwardColorExtractor: 'Farben extrahieren',
     forwardColorExtractorHint: 'Farbpalette aus dem Bild gewinnen',
     forwardVisualizer: 'Im Visualizer nutzen',
-    forwardVisualizerHint: 'Als Hintergrund im Audio-Visualizer verwenden',
+    forwardVisualizerHint: 'Unter „Eigene Bilder“ im Audio-Visualizer ablegen',
     forwardDismiss: 'Nein danke',
   },
 };
