@@ -1731,7 +1731,7 @@ const en: LocaleMessages = {
     forwardColorExtractor: 'Extract colors',
     forwardColorExtractorHint: 'Get a color palette from the image',
     forwardVisualizer: 'Use in Visualizer',
-    forwardVisualizerHint: 'Use it as a background in the audio visualizer',
+    forwardVisualizerHint: 'Add it to “My Images” in the audio visualizer',
     forwardDismiss: 'No thanks',
   },
 };
