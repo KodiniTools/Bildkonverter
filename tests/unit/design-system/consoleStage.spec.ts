@@ -130,34 +130,22 @@ describe.each([
 describe('Konsolen-Etappe: gefüllte Goldbuttons', () => {
   const gradient = (token: string) => layout.match(new RegExp(`${token}:\\s*([^;]+);`))?.[1] ?? '';
 
-  it('hell: heller Goldknopf mit weisser Schrift und dunkler Kontur (Variante B)', () => {
-    // Entscheidung Kodini 2026-12-08: Weiss auf Hellgold erreicht als Farbpaar 4,5:1 nicht.
-    // Dafür tragen Schrift und Symbole eine dunkle Kontur; sie muss zu Weiss >= 4,5:1 haben.
-    expect(light['--eq-on-knob']).toBe('#ffffff');
-    expect(light['--eq-knob-face']).toBe('var(--bild-layout-knob-gold)');
-    expect(light['--eq-knob-face-hover']).toBe('var(--bild-layout-knob-gold-hover)');
-    const contour = gradient('--bild-layout-knob-contour');
-    expect(stops(contour).length).toBeGreaterThanOrEqual(2);
-    expect(worst('#ffffff', contour)).toBeGreaterThanOrEqual(4.5);
-    expect(worst('#ffffff', gradient('--bild-layout-knob-icon-contour'))).toBeGreaterThanOrEqual(
-      4.5
-    );
+  it('Goldknöpfe sind Hellgold-Buttons (--btn-gold-*, Kodini 2026-12-14)', () => {
+    // Kontraste der Tokens prüft buttonGradient.spec.ts; hier nur die Verweise.
+    for (const vars of [dark, light]) {
+      expect(vars['--eq-knob-face']).toBe('var(--btn-gold-bg)');
+      expect(vars['--eq-knob-face-hover']).toBe('var(--btn-gold-bg-hover)');
+      expect(vars['--eq-on-knob']).toBe('var(--btn-gold-text)');
+    }
     const body = css.replace(/\s+/g, ' ');
     expect(body).toMatch(
-      /:root\[data-theme='light'\] #app \.editor-view :is\([^)]*\.tb-btn--primary[^)]*\) \{ text-shadow: var\(--bild-layout-knob-contour\); \}/
+      /:root\[data-theme='light'\] #app \.editor-view :is\([^)]*\.tb-btn--primary[^)]*\) \{ text-shadow: var\(--btn-gold-contour\); \}/
     );
-    expect(body).toMatch(/svg \{ filter: var\(--bild-layout-knob-icon-contour\); \}/);
-    // Rahmen grenzt den hellen Knopf von der hellen Konsole ab
-    expect(
-      worst(color(light, '--eq-knob-border'), light['--eq-console-bg'])
-    ).toBeGreaterThanOrEqual(3);
-  });
-
-  it('dunkel: heller Goldknopf mit dunkler Schrift, jeder Stopp >= 4,5:1', () => {
-    expect(dark['--eq-knob-face']).toBe('var(--eq-knob-gold)');
-    for (const face of ['--eq-knob-gold', '--eq-knob-face-hover']) {
-      expect(worst(color(dark, '--eq-on-knob'), dark[face]), face).toBeGreaterThanOrEqual(4.5);
-    }
+    expect(body).toMatch(/svg \{ filter: var\(--btn-gold-icon-contour\); \}/);
+    expect(body).toMatch(
+      /\.distort-btn\.primary \) \{ border: 1px solid var\(--btn-gold-border\);/
+    );
+    expect(layout).not.toMatch(/--bild-layout-knob/);
   });
 
   it('Schalter „an“: weisser Knopf auf dunkelgold >= 3:1', () => {

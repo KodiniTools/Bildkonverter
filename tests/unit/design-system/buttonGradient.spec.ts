@@ -1,72 +1,156 @@
 // @vitest-environment node
 /**
- * Gefüllte Gold-Buttons: dunkelgold mit weisser Schrift und dreistufigem
- * Verlauf nach Equalizer-19-Muster (bildkonverter-layout.css, kodini-controls-stage3.css).
+ * Gefüllte Gold-Buttons: Hellgold (Vorgabe Kodini 2026-12-14, Werte wie Kodinitools-Home
+ * #568 und Alarmtool #119). Dunkel: Schrift #2a1a04. Hell: weisse Schrift mit geschlossener
+ * 1-px-Kontur #2a1a04 (WCAG 2.2, „contrast ratio“, Note 5), Rahmen #7a5218 (1.4.11).
+ * Tokens: bildkonverter-layout.css; Ruhe/Hover: Etappen 1–7; Zustände: Etappe 8.
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { contrastRatio, flattenCss, parseBlock, type Declarations } from './tokenTestUtils';
 
 const read = (rel: string) => readFileSync(resolve(process.cwd(), rel), 'utf8');
-const tokens = read('src/design-system/bildkonverter-layout.css');
+const layout = flattenCss(read('src/design-system/bildkonverter-layout.css'));
 const controls = read('src/styles/kodini-controls-stage3.css');
+const stage8 = read('src/styles/kodini-gold-buttons-stage8.css');
 const globalScss = read('src/styles/global.scss');
+const main = read('src/main.ts');
 
-function luminance(hex: string): number {
-  const channel = (i: number): number => {
-    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
-    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  };
-  return 0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5);
-}
+const dark = parseBlock(layout, ':root');
+const light = { ...dark, ...parseBlock(layout, ":root[data-theme='light'], .light-theme") };
 
-describe('Button-Verlauf', () => {
-  it.each(['--bild-layout-gold-gradient', '--bild-layout-gold-gradient-hover'])(
-    '%s: dreistufig, jeder Stopp erreicht mit weisser Schrift 4,5:1',
-    (token) => {
-      const value = tokens.match(new RegExp(`${token}:\\s*([^;]+);`))?.[1] ?? '';
-      expect(value).toMatch(/^linear-gradient\(180deg,/);
-      const stops = value.match(/#[0-9a-f]{6}/gi) ?? [];
-      expect(stops).toHaveLength(3);
-      for (const stop of stops) expect(1.05 / (luminance(stop) + 0.05)).toBeGreaterThanOrEqual(4.5);
+const hex = (vars: Declarations, name: string): string => {
+  const value = vars[name] ?? '';
+  expect(value, name).toMatch(/^#[0-9a-f]{6}$/i);
+  return value;
+};
+const stops = (vars: Declarations, kind: '' | 'hover-' | 'active-'): string[] =>
+  [1, 2, 3].map((i) => hex(vars, `--btn-gold-${kind}${i}`));
+const contourColors = (value: string | undefined): string[] =>
+  value?.match(/#[0-9a-f]{6}\b/gi) ?? [];
+
+/** Alle gefüllten Buttons von App, Dialogen und Seiten. */
+const SELECTORS = [
+  '.ui-button--primary',
+  '.ui-icon-button--primary',
+  '.btn.btn-success',
+  '.export-dialog__btn--confirm',
+  '.tb-btn--success',
+  '.tb-btn--primary',
+  '.transform-btn.crop-confirm-btn',
+  '.distort-btn.primary',
+  '.website-link',
+  '.btn-hero-primary',
+  '.cta-button',
+];
+
+describe('Hellgold-Buttons: Tokens und Kontraste', () => {
+  it('Werte wie Kodinitools-Home #568', () => {
+    expect(stops(dark, '')).toEqual(['#f1deba', '#e3c798', '#d3ab6f']);
+    expect(stops(light, '')).toEqual(['#f7e8c9', '#ecd6ae', '#dcba85']);
+    expect(dark['--btn-gold-text']).toBe('#2a1a04');
+    expect(light['--btn-gold-text']).toBe('#ffffff');
+    expect(light['--btn-gold-border']).toBe('#7a5218');
+    expect(dark['--btn-gold-contour']).toBe('none');
+  });
+
+  it.each(['', 'hover-', 'active-'] as const)(
+    'dunkel: Schrift #2a1a04 auf jedem %sStopp >= 6,8:1',
+    (kind) => {
+      for (const stop of stops(dark, kind))
+        expect(contrastRatio(hex(dark, '--btn-gold-text'), stop), stop).toBeGreaterThanOrEqual(6.8);
     }
   );
 
-  it('alle gefüllten Buttons von App, Dialogen und Seiten nutzen den Verlauf', () => {
-    for (const selector of [
-      '.ui-button--primary',
-      '.ui-icon-button--primary',
-      '.btn.btn-success',
-      '.export-dialog__btn--confirm',
-      '.tb-btn--success',
-      '.tb-btn--primary',
-      '.transform-btn.crop-confirm-btn',
-      '.distort-btn.primary',
-      '.website-link',
-      '.btn-hero-primary',
-      '.cta-button',
-    ])
+  it.each(['', 'hover-', 'active-'] as const)(
+    'hell: Kontur auf jedem %sStopp >= 6,8:1, Weiss gegen Kontur >= 16:1',
+    (kind) => {
+      const contour = contourColors(light['--btn-gold-contour']);
+      expect(contour).toHaveLength(8);
+      for (const ink of new Set(contour)) {
+        expect(ink).toBe('#2a1a04');
+        for (const stop of stops(light, kind))
+          expect(contrastRatio(ink, stop), stop).toBeGreaterThanOrEqual(6.8);
+        expect(contrastRatio('#ffffff', ink)).toBeGreaterThanOrEqual(16);
+      }
+      expect(contourColors(light['--btn-gold-icon-contour'])).toHaveLength(4);
+    }
+  );
+
+  it('hell: Rahmen hebt die Fläche von hellen Seiten ab (>= 6,3:1), Fokus >= 3:1', () => {
+    // Seitenflächen (--ds-surface-0/-1)
+    for (const page of ['#f6f5f1', '#ffffff']) {
+      expect(contrastRatio(hex(light, '--btn-gold-border'), page), page).toBeGreaterThanOrEqual(
+        6.3
+      );
+      expect(contrastRatio(hex(light, '--btn-gold-focus'), page), page).toBeGreaterThanOrEqual(3);
+    }
+    // Karten und Konsole (--ds-surface-2, Konsolenverlauf unten): 5,7–6,0:1, über 3:1 (1.4.11)
+    for (const surface of ['#f0eee8', '#f1efe9', '#ece9e1']) {
+      expect(
+        contrastRatio(hex(light, '--btn-gold-border'), surface),
+        surface
+      ).toBeGreaterThanOrEqual(5.6);
+      expect(
+        contrastRatio(hex(light, '--btn-gold-focus'), surface),
+        surface
+      ).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it('dunkel: Goldfläche und Fokus heben sich von Navy ab (>= 3:1)', () => {
+    for (const page of ['#0a1324', '#111d33', '#182741', '#16181d']) {
+      expect(contrastRatio(hex(dark, '--btn-gold-3'), page), page).toBeGreaterThanOrEqual(3);
+      expect(contrastRatio(hex(dark, '--btn-gold-focus'), page), page).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it('Verläufe stehen in beiden Theme-Blöcken (var() wird am :root aufgelöst)', () => {
+    for (const vars of [dark, light])
+      for (const token of ['--btn-gold-bg', '--btn-gold-bg-hover', '--btn-gold-bg-active'])
+        expect(vars[token], token).toMatch(/^linear-gradient\(180deg, var\(--btn-gold-/);
+    const lightOnly = parseBlock(layout, ":root[data-theme='light'], .light-theme");
+    expect(lightOnly['--btn-gold-bg']).toBeDefined();
+  });
+});
+
+describe('Hellgold-Buttons: Regeln', () => {
+  it('alle gefüllten Buttons von App, Dialogen und Seiten nutzen die Tokens', () => {
+    for (const selector of SELECTORS) {
       expect(controls).toContain(selector);
-    expect(controls).toContain('background-image: var(--bild-layout-gold-gradient);');
-    expect(controls).toContain('background-image: var(--bild-layout-gold-gradient-hover);');
+      expect(stage8).toContain(selector);
+    }
+    expect(controls).toContain('background-image: var(--btn-gold-bg);');
+    expect(controls).toContain('background-image: var(--btn-gold-bg-hover);');
+    expect(controls).toContain('color: var(--btn-gold-text);');
+    expect(controls).toContain('text-shadow: var(--btn-gold-contour);');
+    expect(controls).not.toMatch(/--bild-layout-gold-gradient/);
   });
 
-  it('aktive Sprache der SSI-Navigation trägt den Verlauf', () => {
-    expect(globalScss).toContain('background-image: var(--bild-layout-gold-gradient) !important;');
-    expect(globalScss).toContain(
-      'background-image: var(--bild-layout-gold-gradient-hover) !important;'
+  it('Etappe 8 wird zuletzt geladen und deckt alle Zustände ab', () => {
+    const seven = main.indexOf("import './styles/kodini-console-subpages-stage7.css';");
+    const eight = main.indexOf("import './styles/kodini-gold-buttons-stage8.css';");
+    expect(seven).toBeGreaterThan(-1);
+    expect(eight).toBeGreaterThan(seven);
+    const flat = stage8.replace(/\s+/g, ' ');
+    expect(flat).toContain('min-height: 44px;');
+    expect(flat).toMatch(
+      /\):active:not\(:disabled, \[aria-disabled='true'\]\) \{ background-color: var\(--btn-gold-active-2\); background-image: var\(--btn-gold-bg-active\);/
     );
+    expect(flat).toMatch(
+      /\):focus-visible \{ outline: 3px solid var\(--btn-gold-focus\); outline-offset: 3px; \}/
+    );
+    expect(flat).toMatch(/\):is\(:disabled, \[aria-disabled='true'\]\) \{ border: 1px dashed/);
+    expect(flat).toContain('@media (forced-colors: active)');
+    expect(flat).toContain('svg { filter: var(--btn-gold-icon-contour); }');
   });
 
-  it('aktive Sprache im hellen Theme: heller Goldknopf, weisse Schrift mit dunkler Kontur', () => {
-    const body = globalScss.replace(/\s+/g, ' ');
-    expect(body).toMatch(
-      /:root\[data-theme='light'\] body > [^{]*\.global-nav-lang-btn\.active \{ background-image: var\(--bild-layout-knob-gold\) !important; text-shadow: var\(--bild-layout-knob-contour\) !important; \}/
-    );
-    const contour = tokens.match(/--bild-layout-knob-contour:\s*([^;]+);/)?.[1] ?? '';
-    const colors = contour.match(/#[0-9a-f]{6}/gi) ?? [];
-    expect(colors.length).toBeGreaterThanOrEqual(2);
-    for (const color of colors)
-      expect(1.05 / (luminance(color) + 0.05)).toBeGreaterThanOrEqual(4.5);
+  it('aktive Sprache der SSI-Navigation: Hellgold mit denselben Tokens', () => {
+    expect(globalScss).toContain('background-image: var(--btn-gold-bg) !important;');
+    expect(globalScss).toContain('background-image: var(--btn-gold-bg-hover) !important;');
+    expect(globalScss).toContain('color: var(--btn-gold-text) !important;');
+    expect(globalScss).toContain('text-shadow: var(--btn-gold-contour) !important;');
+    expect(globalScss).not.toMatch(/--bild-layout-(gold-gradient|knob)/);
   });
 });

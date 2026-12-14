@@ -11,10 +11,9 @@
  * (geprüft in tests/unit/design-system/consoleStage.spec.ts).
  *
  * Barrierefreiheit: Textpaare >= 4,5:1, Bedienelemente und Fokus >= 3:1 (WCAG 2.1 AA).
- * Gefüllte Goldbuttons sind in beiden Themes helle Goldknöpfe: im dunklen Theme mit
- * dunkler Schrift, im hellen Theme mit weisser Schrift und dunkler Kontur
- * (Entscheidung Kodini 2026-12-08, Variante B). Weiss auf Hellgold erreicht als
- * Farbpaar 4,5:1 nicht; die Kontur (#4a2f0a, zu Weiss 12:1) hält die Schrift lesbar.
+ * Gefüllte Goldbuttons sind in beiden Themes Hellgold-Buttons (--btn-gold-*, Vorgabe
+ * Kodini 2026-12-14): im dunklen Theme mit Schrift #2a1a04, im hellen Theme mit weisser
+ * Schrift und geschlossener 1-px-Kontur #2a1a04 (Weiss/Kontur 16,8:1, Kontur/Gold >= 6,9:1).
  */
 
 /* ---------- Konsolen-Variablen (wie .converter-page.eq-look) ----------
@@ -49,12 +48,13 @@
   --eq-lcd-grid:
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 11.11%),
     repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 25%);
-  --eq-knob-gold: linear-gradient(180deg, #f7dca0 0%, #d9a856 38%, #b07a2c 62%, #e2b56a 100%);
-  --eq-knob-face: var(--eq-knob-gold);
-  --eq-knob-face-hover: linear-gradient(180deg, #fbe6b8 0%, #e2b56a 38%, #bd8838 62%, #ebc17c 100%);
+  /* Goldknöpfe = Hellgold-Buttons (--btn-gold-*, bildkonverter-layout.css); die Tokens
+     wechseln mit dem Theme, deshalb hier nur einmal. */
+  --eq-knob-face: var(--btn-gold-bg);
+  --eq-knob-face-hover: var(--btn-gold-bg-hover);
   --eq-knob-gold-side: linear-gradient(90deg, #f7dca0 0%, #d9a856 38%, #b07a2c 62%, #e2b56a 100%);
   --eq-knob-border: #7a5218;
-  --eq-on-knob: #2a1a04;
+  --eq-on-knob: var(--btn-gold-text);
   --eq-rail-dark: #6b717c;
   --eq-rail-blue: #2f8ae8;
   --eq-plate-text: #1b2230;
@@ -114,10 +114,7 @@
   --eq-lcd-grid:
     repeating-linear-gradient(90deg, rgba(20, 33, 58, 0.05) 0 1px, transparent 1px 11.11%),
     repeating-linear-gradient(0deg, rgba(20, 33, 58, 0.05) 0 1px, transparent 1px 25%);
-  --eq-knob-face: var(--bild-layout-knob-gold);
-  --eq-knob-face-hover: var(--bild-layout-knob-gold-hover);
   --eq-knob-border: #7a5218;
-  --eq-on-knob: #ffffff;
   --eq-rail-dark: #5a6373;
   --eq-rail-blue: #0f5aa8;
   --eq-plate-text: #14213a;
@@ -285,7 +282,7 @@
     .transform-btn.crop-confirm-btn,
     .distort-btn.primary
   ) {
-  border: 1px solid var(--eq-knob-border);
+  border: 1px solid var(--btn-gold-border);
   border-radius: 12px;
   background: var(--eq-knob-face);
   color: var(--eq-on-knob);
@@ -306,7 +303,7 @@
     .transform-btn.crop-confirm-btn,
     .distort-btn.primary
   ):hover:not(:disabled) {
-  border-color: var(--eq-knob-border);
+  border-color: var(--btn-gold-border);
   background: var(--eq-knob-face-hover);
   color: var(--eq-on-knob);
 }
@@ -341,7 +338,7 @@
     .transform-btn.crop-confirm-btn,
     .distort-btn.primary
   ) {
-  text-shadow: var(--bild-layout-knob-contour);
+  text-shadow: var(--btn-gold-contour);
 }
 
 :root[data-theme='light']
@@ -357,7 +354,7 @@
     .distort-btn.primary
   )
   svg {
-  filter: var(--bild-layout-knob-icon-contour);
+  filter: var(--btn-gold-icon-contour);
 }
 
 /* ---------- „Größe ändern“: gebürstete Metallplatte ---------- */

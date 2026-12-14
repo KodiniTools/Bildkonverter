@@ -74,6 +74,14 @@ const ALLOWED_SHADOWS = new Set([
   // Druckansicht setzt Schatten zurück (text-shadow: none); aktive Sprache im hellen Theme:
   // dunkle Kontur um die weisse Schrift auf dem hellen Goldknopf (Kodini 2026-12-08, Variante B)
   'styles/global.scss: text-shadow:',
+  // Hellgold-Buttons (Kodini 2026-12-14, wie Kodinitools-Home #568): im hellen Theme
+  // weisse Schrift mit geschlossener 1-px-Kontur (--btn-gold-contour, dunkel `none`),
+  // Symbole per drop-shadow; gedrückt mit Innenschatten. Werte nur als Tokens.
+  'styles/kodini-layout-stage1.css: text-shadow:',
+  'styles/kodini-controls-stage3.css: text-shadow:',
+  'styles/kodini-workspace-stage4.css: text-shadow:',
+  'styles/kodini-gold-buttons-stage8.css: text-shadow:',
+  'styles/kodini-gold-buttons-stage8.css: box-shadow: var(--btn-gold-shadow-active)',
 ]);
 const ALLOWED_Z_INDEX = new Set([
   // Altlast: feste Ebenen statt --ds-z-*, gemeldet; ConfirmDialog/Toasts laufen seit Schritt 2b über UiDialog/UiToast

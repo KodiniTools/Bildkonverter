@@ -646,9 +646,10 @@
   border-color: var(--eq-knob-border);
 }
 
+/* Häkchen dunkel in beiden Themes: Weiss ohne Kontur bliebe auf Hellgold unter 3:1 */
 #app .pdf-view .page__thumb[aria-pressed='true'] .page__check {
   background: var(--eq-knob-face);
-  color: var(--eq-on-knob);
+  color: var(--btn-gold-ink);
 }
 
 /* Textlinks auf den Modulen */
@@ -680,7 +681,7 @@
     .btn.btn-zip-ready
   ),
 #app .format-conversion-view .step-number {
-  border: 1px solid var(--eq-knob-border);
+  border: 1px solid var(--btn-gold-border);
   background: var(--eq-knob-face);
   color: var(--eq-on-knob);
   box-shadow:
@@ -726,7 +727,7 @@
     .btn.btn-download-ready,
     .btn.btn-zip-ready
   ):hover:not(:disabled) {
-  border-color: var(--eq-knob-border);
+  border-color: var(--btn-gold-border);
   background: var(--eq-knob-face-hover);
   color: var(--eq-on-knob);
 }
@@ -753,7 +754,7 @@
   box-shadow:
     0 2px 4px rgba(20, 33, 58, 0.25),
     inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  text-shadow: var(--bild-layout-knob-contour);
+  text-shadow: var(--btn-gold-contour);
 }
 
 :root[data-theme='light']
@@ -775,7 +776,7 @@
     .btn.btn-zip-ready
   )
   svg {
-  filter: var(--bild-layout-knob-icon-contour);
+  filter: var(--btn-gold-icon-contour);
 }
 
 /* ---------- Bedienelemente im Stapel: Regler und Schalter wie im Editor ---------- */

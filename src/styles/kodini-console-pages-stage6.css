@@ -185,7 +185,7 @@
     .cta-button,
     .step-number
   ) {
-  border: 1px solid var(--eq-knob-border);
+  border: 1px solid var(--btn-gold-border);
   background: var(--eq-knob-face);
   color: var(--eq-on-knob);
   box-shadow:
@@ -209,7 +209,7 @@
     .btn-hero-primary,
     .cta-button
   ):hover:not(:disabled) {
-  border-color: var(--eq-knob-border);
+  border-color: var(--btn-gold-border);
   background: var(--eq-knob-face-hover);
   color: var(--eq-on-knob);
 }
@@ -228,7 +228,7 @@
   box-shadow:
     0 2px 4px rgba(20, 33, 58, 0.25),
     inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  text-shadow: var(--bild-layout-knob-contour);
+  text-shadow: var(--btn-gold-contour);
 }
 
 :root[data-theme='light']
@@ -236,7 +236,7 @@
   :is(.gallery-view, .guide-view)
   :is(.tb-btn--primary, .tb-btn--accent, .btn.btn-primary, .btn-hero-primary, .cta-button)
   svg {
-  filter: var(--bild-layout-knob-icon-contour);
+  filter: var(--btn-gold-icon-contour);
 }
 
 /* ---------- Galerie: Werkzeugleiste und Hinweis ---------- */
