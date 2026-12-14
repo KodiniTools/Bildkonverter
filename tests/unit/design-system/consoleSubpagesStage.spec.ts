@@ -134,12 +134,11 @@ describe('Konsolen-Etappe 7: Goldknöpfe und Bedienhilfen', () => {
     expect(tokens['--ds-text-3']).toBe('var(--eq-console-muted)');
   });
 
-  it('hell: Goldknöpfe tragen weisse Schrift mit dunkler Kontur (Variante B)', () => {
-    expect(light['--eq-on-knob']).toBe('#ffffff');
+  it('hell: Goldknöpfe tragen weisse Schrift mit 1-px-Kontur (Hellgold, Kodini 2026-12-14)', () => {
     expect(flat).toMatch(
-      /:root\[data-theme='light'\] #app :is\([^)]*\) :is\(\.btn\.btn-primary, \.ui-button--primary[^)]*\), :root\[data-theme='light'\] #app \.format-conversion-view \.step-number \{[^}]*text-shadow: var\(--bild-layout-knob-contour\); \}/
+      /:root\[data-theme='light'\] #app :is\([^)]*\) :is\(\.btn\.btn-primary, \.ui-button--primary[^)]*\), :root\[data-theme='light'\] #app \.format-conversion-view \.step-number \{[^}]*text-shadow: var\(--btn-gold-contour\); \}/
     );
-    expect(flat).toMatch(/svg \{\nfilter: var\(--bild-layout-knob-icon-contour\); \}/);
+    expect(flat).toMatch(/svg \{\nfilter: var\(--btn-gold-icon-contour\); \}/);
   });
 
   it('zeigt den Fokus als sichtbaren Rahmen, auf der Platte dunkelblau', () => {

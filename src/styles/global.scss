@@ -210,19 +210,20 @@ body
   color: var(--ds-accent) !important;
 }
 
-/* Aktive Sprache im Sprachumschalter der SSI-Navigation: dunkelgold mit weisser
-   Schrift wie der Hauptbutton. Gleicher Präfix wie die Regeln oben plus die
-   Button-Klassen, damit die Spezifität die transparenten Flächen und
-   --ds-text überstimmt. */
+/* Aktive Sprache im Sprachumschalter der SSI-Navigation: Hellgold wie die gefüllten
+   Buttons (--btn-gold-*; dunkel dunkle Schrift, hell weisse Schrift mit 1-px-Kontur).
+   Gleicher Präfix wie die Regeln oben plus die Button-Klassen, damit die Spezifität
+   die transparenten Flächen und --ds-text überstimmt. */
 body
   > :not(#app):not(#overlay-root):not(script):not(.cookie-banner):not(.cookie-consent):not(
     [class*='cookie']
   )
   .global-nav-lang-switcher
   .global-nav-lang-btn.active {
-  background-color: var(--bild-layout-gold) !important;
-  background-image: var(--bild-layout-gold-gradient) !important;
-  color: #fff !important;
+  background-color: var(--btn-gold-2) !important;
+  background-image: var(--btn-gold-bg) !important;
+  color: var(--btn-gold-text) !important;
+  text-shadow: var(--btn-gold-contour) !important;
 }
 
 body
@@ -231,30 +232,8 @@ body
   )
   .global-nav-lang-switcher
   .global-nav-lang-btn.active:hover {
-  background-image: var(--bild-layout-gold-gradient-hover) !important;
-}
-
-/* Helles Theme: aktive Sprache als heller Goldknopf mit weisser Schrift und dunkler
-   Kontur, wie die Goldknöpfe des Editors (Entscheidung Kodini 2026-12-08, Variante B) */
-:root[data-theme='light']
-  body
-  > :not(#app):not(#overlay-root):not(script):not(.cookie-banner):not(.cookie-consent):not(
-    [class*='cookie']
-  )
-  .global-nav-lang-switcher
-  .global-nav-lang-btn.active {
-  background-image: var(--bild-layout-knob-gold) !important;
-  text-shadow: var(--bild-layout-knob-contour) !important;
-}
-
-:root[data-theme='light']
-  body
-  > :not(#app):not(#overlay-root):not(script):not(.cookie-banner):not(.cookie-consent):not(
-    [class*='cookie']
-  )
-  .global-nav-lang-switcher
-  .global-nav-lang-btn.active:hover {
-  background-image: var(--bild-layout-knob-gold-hover) !important;
+  background-color: var(--btn-gold-hover-2) !important;
+  background-image: var(--btn-gold-bg-hover) !important;
 }
 
 html {

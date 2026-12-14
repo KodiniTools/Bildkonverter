@@ -1,0 +1,211 @@
+/*
+ * Etappe 8: Zustände der Hellgold-Buttons (Vorgabe Kodini 2026-12-14, Werte wie
+ * Kodinitools-Home #568). Fläche, Schrift und Kontur in Ruhe und beim Überfahren
+ * setzen die Etappen 1–7 über die Tokens --btn-gold-* (bildkonverter-layout.css).
+ * Hier stehen nur Gedrückt, Fokus, Deaktiviert, Windows-Kontrastmodus, die Kontur
+ * der Symbole und die Mindestgrösse für Touch (44 px, WCAG 2.5.5).
+ *
+ * :is(#app, #overlay-root) steht doppelt: das hebt die Spezifität über die
+ * seitenbezogenen Regeln der Konsolen-Etappen (z. B. :root[data-theme='light'] #app
+ * .editor-view …), ohne !important.
+ */
+
+:is(#app, #overlay-root):is(#app, #overlay-root)
+  :is(
+    .ui-button--primary,
+    .ui-icon-button--primary,
+    .btn.btn-primary,
+    .btn.btn-success,
+    .btn-primary,
+    .btn.btn-download-ready,
+    .btn.btn-zip-ready,
+    .export-dialog__btn--confirm,
+    .tb-btn--success,
+    .tb-btn--primary,
+    .tb-btn--accent,
+    .transform-btn.crop-confirm-btn,
+    .distort-btn.primary,
+    .website-link,
+    .btn-hero-primary,
+    .cta-button
+  ) {
+  min-height: 44px;
+}
+
+:is(#app, #overlay-root):is(#app, #overlay-root) .ui-icon-button--primary {
+  min-width: 44px;
+}
+
+:is(#app, #overlay-root)
+  :is(
+    .ui-button--primary,
+    .ui-icon-button--primary,
+    .btn.btn-primary,
+    .btn.btn-success,
+    .btn-primary,
+    .btn.btn-download-ready,
+    .btn.btn-zip-ready,
+    .export-dialog__btn--confirm,
+    .tb-btn--success,
+    .tb-btn--primary,
+    .tb-btn--accent,
+    .transform-btn.crop-confirm-btn,
+    .distort-btn.primary,
+    .website-link,
+    .btn-hero-primary,
+    .cta-button
+  )
+  svg {
+  filter: var(--btn-gold-icon-contour);
+}
+
+/* Gedrückt: dunklerer Verlauf und Innenschatten */
+:is(#app, #overlay-root):is(#app, #overlay-root)
+  :is(
+    .ui-button--primary,
+    .ui-icon-button--primary,
+    .btn.btn-primary,
+    .btn.btn-success,
+    .btn-primary,
+    .btn.btn-download-ready,
+    .btn.btn-zip-ready,
+    .export-dialog__btn--confirm,
+    .tb-btn--success,
+    .tb-btn--primary,
+    .tb-btn--accent,
+    .transform-btn.crop-confirm-btn,
+    .distort-btn.primary,
+    .website-link,
+    .btn-hero-primary,
+    .cta-button
+  ):active:not(:disabled, [aria-disabled='true']) {
+  background-color: var(--btn-gold-active-2);
+  background-image: var(--btn-gold-bg-active);
+  box-shadow: var(--btn-gold-shadow-active);
+}
+
+/* Fokus: 3-px-Ring mit 3 px Abstand (hell #0058a0, dunkel #f1deba; >= 3:1 zur Seite) */
+:is(#app, #overlay-root):is(#app, #overlay-root)
+  :is(
+    .ui-button--primary,
+    .ui-icon-button--primary,
+    .btn.btn-primary,
+    .btn.btn-success,
+    .btn-primary,
+    .btn.btn-download-ready,
+    .btn.btn-zip-ready,
+    .export-dialog__btn--confirm,
+    .tb-btn--success,
+    .tb-btn--primary,
+    .tb-btn--accent,
+    .transform-btn.crop-confirm-btn,
+    .distort-btn.primary,
+    .website-link,
+    .btn-hero-primary,
+    .cta-button
+  ):focus-visible {
+  outline: 3px solid var(--btn-gold-focus);
+  outline-offset: 3px;
+}
+
+/* Deaktiviert: flach, gestrichelter Rahmen, ohne Kontur, volle Deckkraft */
+:is(#app, #overlay-root):is(#app, #overlay-root)
+  :is(
+    .ui-button--primary,
+    .ui-icon-button--primary,
+    .btn.btn-primary,
+    .btn.btn-success,
+    .btn-primary,
+    .btn.btn-download-ready,
+    .btn.btn-zip-ready,
+    .export-dialog__btn--confirm,
+    .tb-btn--success,
+    .tb-btn--primary,
+    .tb-btn--accent,
+    .transform-btn.crop-confirm-btn,
+    .distort-btn.primary,
+    .website-link,
+    .btn-hero-primary,
+    .cta-button
+  ):is(:disabled, [aria-disabled='true']) {
+  border: 1px dashed var(--btn-gold-disabled-border);
+  background-color: var(--btn-gold-disabled-bg);
+  background-image: none;
+  box-shadow: none;
+  color: var(--btn-gold-disabled-text);
+  text-shadow: none;
+  opacity: 1;
+}
+
+:is(#app, #overlay-root):is(#app, #overlay-root)
+  :is(
+    .ui-button--primary,
+    .ui-icon-button--primary,
+    .btn.btn-primary,
+    .btn.btn-success,
+    .btn-primary,
+    .btn.btn-download-ready,
+    .btn.btn-zip-ready,
+    .export-dialog__btn--confirm,
+    .tb-btn--success,
+    .tb-btn--primary,
+    .tb-btn--accent,
+    .transform-btn.crop-confirm-btn,
+    .distort-btn.primary,
+    .website-link,
+    .btn-hero-primary,
+    .cta-button
+  ):is(:disabled, [aria-disabled='true'])
+  svg {
+  filter: none;
+}
+
+/* Windows-Kontrastmodus: Systemfarben, Kontur und Verlauf aus */
+@media (forced-colors: active) {
+  :is(#app, #overlay-root):is(#app, #overlay-root)
+    :is(
+      .ui-button--primary,
+      .ui-icon-button--primary,
+      .btn.btn-primary,
+      .btn.btn-success,
+      .btn-primary,
+      .btn.btn-download-ready,
+      .btn.btn-zip-ready,
+      .export-dialog__btn--confirm,
+      .tb-btn--success,
+      .tb-btn--primary,
+      .tb-btn--accent,
+      .transform-btn.crop-confirm-btn,
+      .distort-btn.primary,
+      .website-link,
+      .btn-hero-primary,
+      .cta-button
+    ) {
+    border: 1px solid ButtonText;
+    background-image: none;
+    text-shadow: none;
+  }
+
+  :is(#app, #overlay-root):is(#app, #overlay-root)
+    :is(
+      .ui-button--primary,
+      .ui-icon-button--primary,
+      .btn.btn-primary,
+      .btn.btn-success,
+      .btn-primary,
+      .btn.btn-download-ready,
+      .btn.btn-zip-ready,
+      .export-dialog__btn--confirm,
+      .tb-btn--success,
+      .tb-btn--primary,
+      .tb-btn--accent,
+      .transform-btn.crop-confirm-btn,
+      .distort-btn.primary,
+      .website-link,
+      .btn-hero-primary,
+      .cta-button
+    )
+    svg {
+    filter: none;
+  }
+}

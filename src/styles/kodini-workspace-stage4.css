@@ -44,15 +44,16 @@
 }
 
 #app .editor-view .toolbar :is(.tb-btn--primary, .tb-btn--success) {
-  background: var(--bild-layout-gold);
-  background-image: var(--bild-layout-gold-gradient);
-  color: #fff;
+  background-color: var(--btn-gold-2);
+  background-image: var(--btn-gold-bg);
+  color: var(--btn-gold-text);
+  text-shadow: var(--btn-gold-contour);
 }
 
 #app .editor-view .toolbar :is(.tb-btn--primary, .tb-btn--success):hover:not(:disabled) {
-  background: var(--bild-layout-gold-hover);
-  background-image: var(--bild-layout-gold-gradient-hover);
-  color: #fff;
+  background-color: var(--btn-gold-hover-2);
+  background-image: var(--btn-gold-bg-hover);
+  color: var(--btn-gold-text);
 }
 
 #app .batch-view .file-card:not(.processing, .completed, .error),

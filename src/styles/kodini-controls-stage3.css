@@ -57,10 +57,11 @@
     .btn-hero-primary,
     .cta-button
   ) {
-  border-color: transparent;
-  background: var(--bild-layout-gold);
-  background-image: var(--bild-layout-gold-gradient);
-  color: #fff;
+  border-color: var(--btn-gold-border);
+  background-color: var(--btn-gold-2);
+  background-image: var(--btn-gold-bg);
+  color: var(--btn-gold-text);
+  text-shadow: var(--btn-gold-contour);
 }
 
 :is(#app, #overlay-root)
@@ -80,9 +81,10 @@
     .btn-hero-primary,
     .cta-button
   ):hover:not(:disabled) {
-  background: var(--bild-layout-gold-hover);
-  background-image: var(--bild-layout-gold-gradient-hover);
-  color: #fff;
+  background-color: var(--btn-gold-hover-2);
+  background-image: var(--btn-gold-bg-hover);
+  border-color: var(--btn-gold-border);
+  color: var(--btn-gold-text);
 }
 
 /* Farbton und Wärme behalten ihre Bedeutung auf der Regler-Spur. */
