@@ -210,31 +210,7 @@ body
   color: var(--ds-accent) !important;
 }
 
-/* Aktive Sprache im Sprachumschalter der SSI-Navigation: Hellgold wie die gefüllten
-   Buttons (--btn-gold-*; dunkel dunkle Schrift, hell weisse Schrift mit 1-px-Kontur).
-   Gleicher Präfix wie die Regeln oben plus die Button-Klassen, damit die Spezifität
-   die transparenten Flächen und --ds-text überstimmt. */
-body
-  > :not(#app):not(#overlay-root):not(script):not(.cookie-banner):not(.cookie-consent):not(
-    [class*='cookie']
-  )
-  .global-nav-lang-switcher
-  .global-nav-lang-btn.active {
-  background-color: var(--btn-gold-2) !important;
-  background-image: var(--btn-gold-bg) !important;
-  color: var(--btn-gold-text) !important;
-  text-shadow: var(--btn-gold-contour) !important;
-}
-
-body
-  > :not(#app):not(#overlay-root):not(script):not(.cookie-banner):not(.cookie-consent):not(
-    [class*='cookie']
-  )
-  .global-nav-lang-switcher
-  .global-nav-lang-btn.active:hover {
-  background-color: var(--btn-gold-hover-2) !important;
-  background-image: var(--btn-gold-bg-hover) !important;
-}
+/* Sprachumschalter (.global-nav-lang-*): nur zentral im Home-Partial gestylt (Hellgold). */
 
 html {
   font-size: 16px;

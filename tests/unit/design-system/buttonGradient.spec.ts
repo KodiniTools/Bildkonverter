@@ -146,11 +146,8 @@ describe('Hellgold-Buttons: Regeln', () => {
     expect(flat).toContain('svg { filter: var(--btn-gold-icon-contour); }');
   });
 
-  it('aktive Sprache der SSI-Navigation: Hellgold mit denselben Tokens', () => {
-    expect(globalScss).toContain('background-image: var(--btn-gold-bg) !important;');
-    expect(globalScss).toContain('background-image: var(--btn-gold-bg-hover) !important;');
-    expect(globalScss).toContain('color: var(--btn-gold-text) !important;');
-    expect(globalScss).toContain('text-shadow: var(--btn-gold-contour) !important;');
+  it('aktive Sprache der SSI-Navigation: nur zentral im Home-Partial', () => {
+    expect(globalScss).not.toContain('.global-nav-lang-btn');
     expect(globalScss).not.toMatch(/--bild-layout-(gold-gradient|knob)/);
   });
 });
