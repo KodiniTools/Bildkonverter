@@ -169,79 +169,134 @@ const de = {
   },
   locale: 'de-DE',
   home: {
-    title: 'Bilder konvertieren online – Bildkonverter Pro',
+    title: 'Bildkonverter – Bilder online umwandeln und bearbeiten',
     subtitle:
-      'Schnelle und sichere Bildbearbeitung meist lokal im Browser, Spezialformate sicher auf dem deutschen Server',
-    startEditing: 'Bearbeitung starten',
-    heroAlt: 'Bildkonverter Pro - Online-Bildbearbeitung und Formatkonvertierung',
+      'Konvertiere Bilder zwischen JPG, PNG, WebP, AVIF, GIF, BMP, SVG, TIFF und PDF, schneide Motive zu oder entferne Hintergründe per KI. Gängige Formate und die KI-Freistellung laufen lokal in deinem Browser. Für TIFF-Dateien und den Export als TIFF, GIF, AVIF oder SVG geht dein Bild an unseren Server in Deutschland.',
+    startEditing: 'Jetzt starten',
+    heroAlt: 'Bildkonverter Pro – Bilder online bearbeiten und Formate umwandeln',
+    facts: {
+      label: 'Auf einen Blick',
+      processing: {
+        label: 'Verarbeitung',
+        value:
+          'Lokal im Browser, Server in Deutschland nur für TIFF und den Export als TIFF, GIF, AVIF oder SVG',
+      },
+      formats: {
+        label: 'Formate',
+        value: 'JPG, PNG, WebP, AVIF, GIF, BMP, SVG, TIFF, PDF',
+      },
+      access: {
+        label: 'Zugang',
+        value: 'Kostenlos · Ohne Registrierung · Keine Installation',
+      },
+    },
     features: {
-      title: 'Funktionen',
+      title: 'Funktionen im Überblick',
+      intro:
+        'Bearbeite und konvertiere deine Bilder im Browser – mit klaren Regeln, welcher Schritt auf deinem Gerät bleibt und welcher unseren Server braucht.',
       convert: {
         title: 'Format-Konvertierung',
-        description: 'Konvertiere Bilder zwischen JPG, PNG, WebP, GIF und mehr',
-      },
-      edit: {
-        title: 'Bildbearbeitung',
-        description: 'Filter, Anpassungen und Effekte in Echtzeit',
-      },
-      compress: {
-        title: 'Komprimierung',
-        description: 'Reduziere Dateigröße ohne Qualitätsverlust',
-      },
-      privacy: {
-        title: 'Datenschutz',
-        description: 'Konvertierung lokal im Browser (mit notwendigen Server-Ausnahmen)',
-      },
-      fast: {
-        title: 'Schnell',
-        description: 'Sofortige Verarbeitung ohne Upload',
-      },
-      crop: {
-        title: 'Bilder zuschneiden',
         description:
-          'Schneiden Sie Ihre Bilder präzise zu und fokussieren Sie auf das Wesentliche. Perfekt für Social Media und Webseiten.',
+          'Wandle ein einzelnes Bild im Editor um oder viele Bilder auf einmal in der Stapelverarbeitung. Dort legst du Zielformat, Qualität und Größe einmal für alle Bilder fest.',
       },
       removeBg: {
-        title: 'Hintergrund entfernen',
+        title: 'KI-Hintergrundentfernung',
         description:
-          'Entfernen Sie den Hintergrund per KI mit einem Klick. Das Modell läuft komplett in Ihrem Browser, Ihre Bilder bleiben auf Ihrem Gerät.',
+          'Entferne den Bildhintergrund per KI mit einem Klick. Das KI-Modell läuft lokal in deinem Browser – deine Bilder bleiben vollständig auf deinem Gerät.',
+      },
+      crop: {
+        title: 'Bilder zuschneiden & anpassen',
+        description:
+          'Schneide frei, im festen Seitenverhältnis wie 1:1 oder 16:9 oder als Kreis zu. Änderungen an Helligkeit, Kontrast, Sättigung und Effekten siehst du sofort in der Vorschau.',
       },
       text: {
-        title: 'Text hinzufügen und bearbeiten',
+        title: 'Text hinzufügen',
         description:
-          'Fügen Sie Überschriften und Beschriftungen ein. Schrift, Größe, Farbe und Position lassen sich jederzeit anpassen.',
+          'Füge Überschriften oder Beschriftungen ein und passe Schriftart, Größe, Farbe und Position jederzeit an.',
+      },
+      compress: {
+        title: 'Komprimierung & WebP',
+        description:
+          'Verkleinere deine Dateien mit dem Qualitätsregler oder bei JPG und WebP mit „Ziel-Dateigröße begrenzen“. Fotos im WebP-Format werden meist deutlich kleiner als JPG und laden auf deiner Website schneller.',
+      },
+      privacy: {
+        title: 'Datenschutz & Transparenz',
+        description:
+          'JPG, PNG, WebP, GIF, BMP und SVG öffnest und bearbeitest du ohne Upload. Für TIFF und den Export als TIFF, GIF, AVIF oder SVG geht das Bild per HTTPS an unseren Server in Deutschland. Er wandelt es um und speichert es nicht.',
+      },
+    },
+    steps: {
+      title: 'In drei Schritten zum Ergebnis',
+      open: {
+        title: 'Bild öffnen',
+        text: 'Klicke auf „Jetzt starten“ und ziehe dein Bild per Drag & Drop in den Editor oder wähle es über „Hochladen“ aus. Für viele Bilder auf einmal öffnest du die Stapelverarbeitung.',
+      },
+      adjust: {
+        title: 'Anpassen & Format wählen',
+        text: 'Schneide dein Bild zu, entferne bei Bedarf mit „Hintergrund entfernen“ den Hintergrund und wähle in der Seitenleiste unter „Format“ das Zielformat.',
+      },
+      save: {
+        title: 'Ergebnis speichern',
+        text: 'Klicke auf „Download“ und speichere das Bild auf deinem Gerät. In der Stapelverarbeitung lädst du die Ergebnisse einzeln oder gesammelt als ZIP-Datei herunter.',
       },
     },
     batchLink: 'mehrere Bilder konvertieren',
     conversions: {
       title: 'Beliebte Konvertierungen',
-      subtitle: 'Wählen Sie Ihr gewünschtes Format – schnell und kostenlos',
+      subtitle: 'Wähle dein Wunschformat – schnell und kostenlos',
+    },
+    faq: {
+      title: 'Häufig gestellte Fragen (FAQ)',
+      where: {
+        question: 'Welche Bildformate laufen im Browser und welche über den Server?',
+        answer:
+          'Im Browser öffnest du JPG, PNG, WebP, GIF, BMP und SVG und speicherst als JPG, PNG, WebP oder PDF, in der Stapelverarbeitung auch als BMP. Zuschneiden, Text, Filter und die KI-Hintergrundentfernung laufen ebenfalls lokal, und mit „PDF in Bilder umwandeln“ machst du aus PDF-Seiten Bilder, ohne die PDF hochzuladen. Unseren Server in Deutschland braucht das Tool nur zum Öffnen von TIFF-Dateien und für den Export als TIFF, GIF, AVIF oder SVG. Dein Bild wird dafür per HTTPS übertragen, nur für die Umwandlung verarbeitet und nicht gespeichert. Von animierten GIFs übernimmt der Editor nur das erste Bild.',
+      },
+      removeBg: {
+        question: 'Wie funktioniert die KI-Hintergrundentfernung ohne Upload?',
+        answer:
+          'Beim ersten Klick auf „Hintergrund entfernen“ lädt dein Browser das KI-Modell (rund 90 MB) einmalig herunter und legt es im Browser-Speicher ab. Danach stellt dein Gerät das Motiv selbst frei, dein Bild verlässt deinen Computer nicht. Speichere das Ergebnis als PNG oder WebP, damit der transparente Hintergrund erhalten bleibt.',
+      },
+      webp: {
+        question: 'Warum sollte ich Bilder für meine Website in WebP umwandeln?',
+        answer:
+          'Laut Google sind WebP-Dateien bei vergleichbarer Bildqualität etwa 25 bis 34 % kleiner als JPG und verlustfrei rund 26 % kleiner als PNG. Wie viel du sparst, hängt vom Motiv ab. WebP speichert auch Transparenz. Kleinere Dateien verkürzen die Ladezeit deiner Website und können den Wert „Largest Contentful Paint“ der Core Web Vitals verbessern. Animierte WebP-Dateien erzeugt der Bildkonverter nicht.',
+      },
+      transparency: {
+        question: 'Was passiert mit transparenten Bereichen, wenn ich PNG in JPG umwandle?',
+        answer:
+          'JPG kennt keine Transparenz. Im Editor füllt der Bildkonverter transparente Flächen mit der Hintergrundfarbe, voreingestellt ist Weiß. Du änderst sie in der Seitenleiste unter „Hintergrund“. In der Stapelverarbeitung und auf den Formatseiten wird immer Weiß verwendet. Wenn du die Transparenz behalten möchtest, wähle PNG, WebP oder AVIF und lass „Transparenter Hintergrund“ eingeschaltet.',
+      },
+      free: {
+        question: 'Ist der Bildkonverter kostenlos und ohne Anmeldung nutzbar?',
+        answer:
+          'Ja. Du nutzt alle Konvertierungen, Zuschnitte und die KI-Hintergrundentfernung kostenlos und ohne Benutzerkonto. Der Bildkonverter setzt kein Wasserzeichen in deine Bilder.',
+      },
     },
     moreTools: {
-      title: 'Weitere Bild-Tools von KodiniTools',
-      subtitle: 'Entdecken Sie unsere kostenlosen Online-Tools für Bildbearbeitung',
+      title: 'Passende KodiniTools für deinen Workflow',
+      subtitle:
+        'Speichere dein Ergebnis und öffne es im nächsten Tool – jedes Tool startet in einem neuen Tab.',
       batchEditor: {
         title: 'Bilderserie bearbeiten',
         description:
-          'Bearbeiten Sie ganze Bilderserien auf einmal – Größe ändern, zuschneiden und Filter anwenden im Stapelmodus.',
+          'Passe Größe, Zuschnitt, Wasserzeichen oder Filter für Dutzende Bilder gleichzeitig an oder erstelle ein PDF mit Titelseite.',
       },
       collageMaker: {
-        title: 'Collage Maker',
+        title: 'Fotocollage',
         description:
-          'Erstellen Sie beeindruckende Fotocollagen aus Ihren Bildern – mit flexiblen Layouts und Anpassungen.',
+          'Kombiniere mehrere Fotos in einer von 14 Layout-Vorlagen und gestalte Rahmen, Hintergründe und Texte.',
       },
       colorExtractor: {
-        title: 'Color Extractor',
+        title: 'Kodini Farbextraktor',
         description:
-          'Extrahieren Sie Farbpaletten aus Bildern – perfekt für Designer, Webentwickler und kreative Projekte.',
+          'Lies dominante Farben aus deinen Bildern aus und kopiere die Werte direkt als HEX, RGB oder HSL.',
       },
-      cta: 'Jetzt ausprobieren',
+      cta: 'Tool öffnen',
     },
-    webpPromo: {
-      title: 'Warum WebP? Verbessere dein Google PageSpeed Ranking!',
-      description:
-        'WebP bietet bis zu 30% kleinere Dateien als PNG und JPG bei gleicher Qualität. Google empfiehlt WebP für schnellere Ladezeiten – ein direkter Ranking-Faktor für SEO.',
-      cta: 'Jetzt zu WebP konvertieren',
+    closing: {
+      title: 'Bereit zum Loslegen?',
+      text: 'Starte den Bildkonverter direkt im Browser – kostenlos und ohne Anmeldung.',
     },
   },
   faq: {

@@ -16,6 +16,13 @@
             {{ $t('home.startEditing') }}
           </router-link>
         </div>
+
+        <dl class="hero-facts animate-subtitle" :aria-label="$t('home.facts.label')">
+          <div v-for="fact in facts" :key="fact" class="hero-fact">
+            <dt>{{ $t(`home.facts.${fact}.label`) }}</dt>
+            <dd>{{ $t(`home.facts.${fact}.value`) }}</dd>
+          </div>
+        </dl>
       </div>
 
       <div class="hero-image animate-image">
@@ -32,6 +39,7 @@
 
     <section class="features-section">
       <h2 class="animate-section-title">{{ $t('home.features.title') }}</h2>
+      <p class="section-intro">{{ $t('home.features.intro') }}</p>
 
       <div class="features-grid">
         <div
@@ -47,6 +55,20 @@
           <p>{{ $t(`home.features.${feature.key}.description`) }}</p>
         </div>
       </div>
+    </section>
+
+    <!-- Anleitung in drei Schritten -->
+    <section class="steps-section">
+      <h2>{{ $t('home.steps.title') }}</h2>
+      <ol class="steps-list">
+        <li v-for="(step, index) in steps" :key="step" class="step-card">
+          <span class="step-number" aria-hidden="true">{{ index + 1 }}</span>
+          <div>
+            <h3>{{ $t(`home.steps.${step}.title`) }}</h3>
+            <p>{{ $t(`home.steps.${step}.text`) }}</p>
+          </div>
+        </li>
+      </ol>
     </section>
 
     <!-- Beliebte Konvertierungen (SEO Long-Tail Keywords) -->
@@ -86,6 +108,17 @@
       </div>
     </section>
 
+    <!-- Häufige Fragen (sichtbar; FAQPage-Daten in index.html spiegeln diese Texte) -->
+    <section class="faq-section">
+      <h2>{{ $t('home.faq.title') }}</h2>
+      <div class="faq-list">
+        <div v-for="item in faqItems" :key="item" class="faq-item">
+          <h3>{{ $t(`home.faq.${item}.question`) }}</h3>
+          <p>{{ $t(`home.faq.${item}.answer`) }}</p>
+        </div>
+      </div>
+    </section>
+
     <!-- Weitere Tools von KodiniTools -->
     <section class="more-tools-section">
       <h2>{{ $t('home.moreTools.title') }}</h2>
@@ -110,20 +143,15 @@
       </div>
     </section>
 
-    <!-- WebP Info-Banner (SEO + Nutzer-Aufklärung) -->
-    <section class="webp-promo-section">
-      <div class="webp-promo-content">
-        <div class="webp-icon"><AppIcon name="tachometer-alt" :size="20" /></div>
-        <div>
-          <h3>{{ $t('home.webpPromo.title') }}</h3>
-          <p>{{ $t('home.webpPromo.description') }}</p>
-          <router-link
-            :to="{ name: 'format-conversion', params: { pair: 'png-zu-webp' } }"
-            class="webp-link"
-          >
-            {{ $t('home.webpPromo.cta') }} &rarr;
-          </router-link>
-        </div>
+    <!-- Abschluss mit zweitem Startlink -->
+    <section class="closing-section">
+      <h2>{{ $t('home.closing.title') }}</h2>
+      <p>{{ $t('home.closing.text') }}</p>
+      <div class="action-buttons action-buttons--center">
+        <router-link to="/editor" class="btn btn-primary btn-large">
+          <AppIcon name="edit" />
+          {{ $t('home.startEditing') }}
+        </router-link>
       </div>
     </section>
   </div>
@@ -145,17 +173,24 @@ const heroTitle = computed(() => splitHeroTitle(t('home.title')));
 // Hero-Bild liegt in public/ und wird daher über BASE_URL (/bildkonverter/) adressiert
 const heroImage = `${import.meta.env.BASE_URL}landingpage-bildkonverter-bild.webp`;
 
-// Feature-Karten (Texte unter home.features.<key>)
+// Funktionskarten (Texte unter home.features.<key>)
 const features = [
   { key: 'convert', icon: 'fas fa-file-image' },
-  { key: 'edit', icon: 'fas fa-sliders-h' },
+  { key: 'removeBg', icon: 'eraser' },
+  { key: 'crop', icon: 'fas fa-crop' },
+  { key: 'text', icon: 'font' },
   { key: 'compress', icon: 'fas fa-compress' },
   { key: 'privacy', icon: 'fas fa-shield-alt' },
-  { key: 'fast', icon: 'fas fa-bolt' },
-  { key: 'crop', icon: 'fas fa-crop' },
-  { key: 'removeBg', icon: 'eraser' },
-  { key: 'text', icon: 'font' },
 ];
+
+// Faktenzeile unter dem Startbutton (Texte unter home.facts.<key>)
+const facts = ['processing', 'formats', 'access'];
+
+// Anleitung (Texte unter home.steps.<key>), in Bedienreihenfolge
+const steps = ['open', 'adjust', 'save'];
+
+// Häufige Fragen (Texte unter home.faq.<key>)
+const faqItems = ['where', 'removeBg', 'webp', 'transparency', 'free'];
 
 // Beliebte Konvertierungs-Paare (Long-Tail SEO), in Anzeige-Reihenfolge;
 // Bezeichnungen kommen aus der zentralen Liste im Router
@@ -296,10 +331,43 @@ const moreTools = [
   object-fit: cover;
 }
 
+// Faktenzeile unter dem Startbutton
+.hero-facts {
+  display: grid;
+  gap: var(--ds-space-2);
+  margin: var(--ds-space-6) 0 0;
+  font-size: var(--ds-text-md);
+  line-height: var(--ds-leading);
+  text-align: start;
+}
+
+.hero-fact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ds-space-2);
+
+  dt {
+    font-weight: var(--ds-weight-semibold);
+    color: var(--ds-text);
+
+    &::after {
+      content: ':';
+    }
+  }
+
+  dd {
+    margin: 0;
+    color: var(--ds-text-2);
+  }
+}
+
 // Sektionen
 .features-section,
+.steps-section,
 .conversions-section,
-.more-tools-section {
+.faq-section,
+.more-tools-section,
+.closing-section {
   padding: var(--ds-space-12) var(--ds-space-16);
   border-top: var(--ds-border-width) solid var(--ds-border);
 
@@ -325,8 +393,10 @@ const moreTools = [
   margin-bottom: var(--ds-space-8);
 }
 
+.section-intro,
 .conversions-subtitle,
-.more-tools-subtitle {
+.more-tools-subtitle,
+.closing-section p {
   text-align: center;
   font-size: var(--ds-text-lg);
   color: var(--ds-text-2);
@@ -395,6 +465,103 @@ const moreTools = [
     line-height: var(--ds-leading);
     margin: 0;
   }
+}
+
+// Drei Schritte
+.steps-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ds-space-6);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+
+  @media (max-width: 900px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-space-4);
+  }
+}
+
+.step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-4);
+  padding: var(--ds-space-6);
+  background: var(--ds-surface-1);
+  border: var(--ds-border-width) solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+
+  @media (max-width: 768px) {
+    padding: var(--ds-space-5);
+  }
+
+  .step-number {
+    flex-shrink: 0;
+    width: var(--ds-control-lg);
+    height: var(--ds-control-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ds-surface-2);
+    color: var(--ds-text);
+    font-weight: var(--ds-weight-semibold);
+    border-radius: var(--ds-radius-full);
+  }
+
+  h3 {
+    font-size: var(--ds-text-lg);
+    font-weight: var(--ds-weight-semibold);
+    line-height: var(--ds-leading);
+    color: var(--ds-text);
+    margin-bottom: var(--ds-space-2);
+  }
+
+  p {
+    font-size: var(--ds-text-md);
+    color: var(--ds-text-2);
+    line-height: var(--ds-leading);
+    margin: 0;
+  }
+}
+
+// Häufige Fragen
+.faq-list {
+  display: grid;
+  gap: var(--ds-space-4);
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  padding: var(--ds-space-5) var(--ds-space-6);
+  background: var(--ds-surface-1);
+  border: var(--ds-border-width) solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+
+  h3 {
+    font-size: var(--ds-text-lg);
+    font-weight: var(--ds-weight-semibold);
+    line-height: var(--ds-leading);
+    color: var(--ds-text);
+    margin-bottom: var(--ds-space-2);
+  }
+
+  p {
+    font-size: var(--ds-text-md);
+    color: var(--ds-text-2);
+    line-height: var(--ds-leading);
+    margin: 0;
+  }
+}
+
+// Abschluss
+.closing-section {
+  text-align: center;
+}
+
+.action-buttons--center {
+  justify-content: center;
 }
 
 // Beliebte Konvertierungen
@@ -474,76 +641,6 @@ const moreTools = [
 
   &.target {
     color: var(--ds-text);
-  }
-}
-
-// WebP-Hinweis (Callout)
-.webp-promo-section {
-  padding: var(--ds-space-12) var(--ds-space-16);
-  max-width: 900px;
-  margin: 0 auto;
-
-  @media (max-width: 1024px) {
-    padding: var(--ds-space-10) var(--ds-space-12);
-  }
-
-  @media (max-width: 768px) {
-    padding: var(--ds-space-8) var(--ds-space-4);
-  }
-}
-
-.webp-promo-content {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--ds-space-4);
-  padding: var(--ds-space-6);
-  background: var(--ds-surface-1);
-  border: var(--ds-border-width) solid var(--ds-border);
-  border-radius: var(--ds-radius-lg);
-
-  @media (max-width: 600px) {
-    flex-direction: column;
-    align-items: center;
-    padding: var(--ds-space-5);
-    text-align: center;
-  }
-
-  .webp-icon {
-    flex-shrink: 0;
-    width: var(--ds-control-lg);
-    height: var(--ds-control-lg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--ds-surface-2);
-    color: var(--ds-link);
-    border-radius: var(--ds-radius-md);
-  }
-
-  h3 {
-    font-size: var(--ds-text-lg);
-    font-weight: var(--ds-weight-semibold);
-    line-height: var(--ds-leading);
-    color: var(--ds-text);
-    margin-bottom: var(--ds-space-1);
-  }
-
-  p {
-    font-size: var(--ds-text-md);
-    color: var(--ds-text-2);
-    line-height: var(--ds-leading);
-    margin-bottom: var(--ds-space-2);
-  }
-
-  .webp-link {
-    color: var(--ds-link);
-    font-size: var(--ds-text-md);
-    font-weight: var(--ds-weight-medium);
-    text-decoration: none;
-
-    &:hover {
-      color: var(--ds-accent);
-    }
   }
 }
 

@@ -168,79 +168,133 @@ const en: LocaleMessages = {
   },
   locale: 'en-US',
   home: {
-    title: 'Convert images online – Image Converter Pro',
+    title: 'Image Converter – Convert and Edit Images Online',
     subtitle:
-      'Fast and secure image editing mostly local in your browser, specialized formats securely on German server',
-    startEditing: 'Start Editing',
-    heroAlt: 'Image Converter Pro - Online image editing and format conversion',
+      'Convert images between JPG, PNG, WebP, AVIF, GIF, BMP, SVG, TIFF and PDF, crop your subject or remove backgrounds with AI. Common formats and AI background removal run locally in your browser. For TIFF files and for exporting to TIFF, GIF, AVIF or SVG, your image is sent to our server in Germany.',
+    startEditing: 'Get started',
+    heroAlt: 'Image Converter Pro – edit images online and convert formats',
+    facts: {
+      label: 'At a glance',
+      processing: {
+        label: 'Processing',
+        value:
+          'Locally in your browser; server in Germany only for TIFF and for exporting to TIFF, GIF, AVIF or SVG',
+      },
+      formats: {
+        label: 'Formats',
+        value: 'JPG, PNG, WebP, AVIF, GIF, BMP, SVG, TIFF, PDF',
+      },
+      access: {
+        label: 'Access',
+        value: 'Free · No sign-up · No installation',
+      },
+    },
     features: {
-      title: 'Features',
+      title: 'Features at a glance',
+      intro:
+        'Edit and convert your images in the browser – with clear rules about which step stays on your device and which one needs our server.',
       convert: {
-        title: 'Format Conversion',
-        description: 'Convert images between JPG, PNG, WebP, GIF and more',
-      },
-      edit: {
-        title: 'Image Editing',
-        description: 'Real-time filters, adjustments and effects',
-      },
-      compress: {
-        title: 'Compression',
-        description: 'Reduce file size without quality loss',
-      },
-      privacy: {
-        title: 'Privacy',
-        description: 'Conversion locally in your browser (with necessary server exceptions)',
-      },
-      fast: {
-        title: 'Fast',
-        description: 'Instant processing without upload',
-      },
-      crop: {
-        title: 'Crop Images',
+        title: 'Format conversion',
         description:
-          'Crop your images precisely and focus on what matters. Perfect for social media and websites.',
+          'Convert a single image in the editor or many images at once in batch processing. There you set the target format, quality and size once for all images.',
       },
       removeBg: {
-        title: 'Remove Background',
+        title: 'AI background removal',
         description:
-          'Remove the background with AI in one click. The model runs entirely in your browser, so your images stay on your device.',
+          'Remove the image background with AI in one click. The AI model runs locally in your browser – your images stay entirely on your device.',
+      },
+      crop: {
+        title: 'Crop & adjust images',
+        description:
+          'Crop freely, to a fixed aspect ratio such as 1:1 or 16:9, or as a circle. Changes to brightness, contrast, saturation and effects show up in the preview right away.',
       },
       text: {
-        title: 'Add and Edit Text',
+        title: 'Add text',
         description:
-          'Add headlines and captions. Adjust font, size, color and position at any time.',
+          'Add headlines or captions and adjust font, size, color and position at any time.',
+      },
+      compress: {
+        title: 'Compression & WebP',
+        description:
+          'Shrink your files with the quality slider or, for JPG and WebP, with “Limit file size”. Photos in WebP are usually much smaller than JPG and load faster on your website.',
+      },
+      privacy: {
+        title: 'Privacy & transparency',
+        description:
+          'You open and edit JPG, PNG, WebP, GIF, BMP and SVG without uploading. For TIFF and for exporting to TIFF, GIF, AVIF or SVG, the image is sent via HTTPS to our server in Germany. It converts the image and does not store it.',
+      },
+    },
+    steps: {
+      title: 'Three steps to your result',
+      open: {
+        title: 'Open your image',
+        text: 'Click “Get started” and drag your image into the editor or choose it with “Upload”. For many images at once, open batch processing.',
+      },
+      adjust: {
+        title: 'Adjust & choose a format',
+        text: 'Crop your image, remove the background with “Remove background” if needed, and choose the target format under “Format” in the sidebar.',
+      },
+      save: {
+        title: 'Save the result',
+        text: 'Click “Download” and save the image on your device. In batch processing you download the results one by one or together as a ZIP file.',
       },
     },
     batchLink: 'convert multiple images',
     conversions: {
       title: 'Popular Conversions',
-      subtitle: 'Choose your desired format – fast and free',
+      subtitle: 'Choose your format – fast and free',
+    },
+    faq: {
+      title: 'Frequently asked questions (FAQ)',
+      where: {
+        question: 'Which image formats run in the browser and which go through the server?',
+        answer:
+          'In the browser you open JPG, PNG, WebP, GIF, BMP and SVG and save as JPG, PNG, WebP or PDF, and as BMP in batch processing. Cropping, text, filters and AI background removal also run locally, and “Convert PDF to images” turns PDF pages into images without uploading the PDF. The tool only needs our server in Germany to open TIFF files and to export to TIFF, GIF, AVIF or SVG. Your image is sent via HTTPS, processed only for the conversion and not stored. For animated GIFs, the editor only uses the first frame.',
+      },
+      removeBg: {
+        question: 'How does AI background removal work without uploading?',
+        answer:
+          'The first time you click “Remove background”, your browser downloads the AI model (about 90 MB) once and keeps it in browser storage. After that your device cuts out the subject itself, and your image never leaves your computer. Save the result as PNG or WebP to keep the transparent background.',
+      },
+      webp: {
+        question: 'Why should I convert images for my website to WebP?',
+        answer:
+          'According to Google, WebP files are about 25 to 34% smaller than JPG at comparable quality, and lossless WebP is about 26% smaller than PNG. How much you save depends on the image. WebP also keeps transparency. Smaller files shorten your website’s loading time and can improve the “Largest Contentful Paint” value of the Core Web Vitals. The Image Converter does not create animated WebP files.',
+      },
+      transparency: {
+        question: 'What happens to transparent areas when I convert PNG to JPG?',
+        answer:
+          'JPG has no transparency. In the editor, transparent areas are filled with the background color, which is white by default. You can change it under “Background” in the sidebar. Batch processing and the format pages always use white. To keep transparency, choose PNG, WebP or AVIF and leave “Transparent background” switched on.',
+      },
+      free: {
+        question: 'Is the Image Converter free and usable without signing up?',
+        answer:
+          'Yes. You can use all conversions, crops and AI background removal for free and without an account. The Image Converter adds no watermark to your images.',
+      },
     },
     moreTools: {
-      title: 'More Image Tools by KodiniTools',
-      subtitle: 'Discover our free online tools for image editing',
+      title: 'Matching KodiniTools for your workflow',
+      subtitle: 'Save your result and open it in the next tool – each tool opens in a new tab.',
       batchEditor: {
-        title: 'Batch Image Editor',
+        title: 'Batch image editor',
         description:
-          'Edit entire image series at once – resize, crop and apply filters in batch mode.',
+          'Apply size, crop, watermark or filters to dozens of images at once, or create a PDF with a title page.',
       },
       collageMaker: {
-        title: 'Collage Maker',
+        title: 'Photo collage',
         description:
-          'Create stunning photo collages from your images – with flexible layouts and customizations.',
+          'Combine several photos in one of 14 layout templates and design frames, backgrounds and text.',
       },
       colorExtractor: {
-        title: 'Color Extractor',
+        title: 'Kodini Color Extractor',
         description:
-          'Extract color palettes from images – perfect for designers, web developers and creative projects.',
+          'Pick the dominant colors from your images and copy the values directly as HEX, RGB or HSL.',
       },
-      cta: 'Try it now',
+      cta: 'Open tool',
     },
-    webpPromo: {
-      title: 'Why WebP? Improve your Google PageSpeed ranking!',
-      description:
-        'WebP offers up to 30% smaller files than PNG and JPG at the same quality. Google recommends WebP for faster loading times – a direct ranking factor for SEO.',
-      cta: 'Convert to WebP now',
+    closing: {
+      title: 'Ready to start?',
+      text: 'Start the Image Converter right in your browser – free and without signing up.',
     },
   },
   faq: {

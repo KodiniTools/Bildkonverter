@@ -6,15 +6,15 @@ import en from '@/i18n/en';
 describe('splitHeroTitle', () => {
   it('teilt den deutschen Titel am Gedankenstrich', () => {
     expect(splitHeroTitle(de.home.title)).toEqual({
-      lead: 'Bilder konvertieren online –',
-      brand: 'Bildkonverter Pro',
+      lead: 'Bildkonverter –',
+      brand: 'Bilder online umwandeln und bearbeiten',
     });
   });
 
   it('teilt den englischen Titel am Gedankenstrich', () => {
     expect(splitHeroTitle(en.home.title)).toEqual({
-      lead: 'Convert images online –',
-      brand: 'Image Converter Pro',
+      lead: 'Image Converter –',
+      brand: 'Convert and Edit Images Online',
     });
   });
 
