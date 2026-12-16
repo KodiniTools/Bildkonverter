@@ -165,7 +165,7 @@ describe('renderPageHtml', () => {
     const head = headOf(parse(renderPageHtml(template, routeSeo.home, 'de')));
     expect(head.lang).toBe('de');
     expect(head.canonical).toBe(`${BASE}/`);
-    expect(head.title).toBe('Bilder konvertieren online - Bildkonverter Pro | KodiniTools');
+    expect(head.title).toBe('Bilder online konvertieren - Bildkonverter Pro | KodiniTools');
   });
 
   it('lässt Body, SSI-Includes und Skripte unverändert', () => {

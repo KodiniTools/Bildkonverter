@@ -11,8 +11,11 @@
 
 #app .home-view .hero-section,
 #app .home-view .features-section,
+#app .home-view .steps-section,
 #app .home-view .conversions-section,
-#app .home-view .more-tools-section {
+#app .home-view .faq-section,
+#app .home-view .more-tools-section,
+#app .home-view .closing-section {
   max-width: 1160px;
   margin-inline: auto;
   padding-inline: clamp(0px, 2vw, 24px);
@@ -75,6 +78,8 @@
 }
 
 #app .home-view .feature-card,
+#app .home-view .step-card,
+#app .home-view .faq-item,
 #app .home-view .conversion-card,
 #app .home-view .tool-card {
   background-image: var(--bild-layout-card);

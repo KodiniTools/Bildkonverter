@@ -77,16 +77,16 @@ export function conversionUsesServer({ from }: Pick<FormatConversion, 'from'>): 
 export const routeSeo = {
   home: {
     h1Key: 'home.title',
-    title: 'Bilder konvertieren online',
+    title: 'Bilder online konvertieren',
     description:
-      'Bilder konvertieren online und kostenlos: JPG zu WebP, WebP in JPG, PNG in JPG, JPG in PDF. Bildformat ändern, komprimieren und zuschneiden direkt im Browser.',
+      'Bilder zwischen JPG, PNG, WebP, AVIF, GIF, SVG, TIFF und PDF umwandeln, zuschneiden und Hintergründe per KI entfernen. Gängige Formate lokal im Browser, kostenlos und ohne Anmeldung.',
     keywords:
       'Bilder konvertieren online, Bildkonverter, JPG zu WebP, WebP in JPG, PNG in JPG, JPG in PDF, Bildformat ändern, Batch Bildkonverter, Bilder komprimieren',
     path: '/',
     en: {
       title: 'Convert Images Online',
       description:
-        'Free image converter online: JPG to WebP, WebP to JPG, PNG to JPG, JPG to PDF. Change image format, compress and crop images right in your browser.',
+        'Convert images between JPG, PNG, WebP, AVIF, GIF, SVG, TIFF and PDF, crop them and remove backgrounds with AI. Common formats run locally in your browser, free and without sign-up.',
     },
   },
   editor: {
