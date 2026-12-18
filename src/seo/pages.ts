@@ -79,7 +79,7 @@ export const routeSeo = {
     h1Key: 'home.title',
     title: 'Bilder online konvertieren',
     description:
-      'Bilder zwischen JPG, PNG, WebP, AVIF, GIF, SVG, TIFF und PDF umwandeln, zuschneiden und Hintergründe per KI entfernen. Gängige Formate lokal im Browser, kostenlos und ohne Anmeldung.',
+      'Bilder online konvertieren: JPG, PNG, WebP, AVIF, GIF, SVG, TIFF und PDF umwandeln, zuschneiden und Hintergründe per KI entfernen. Kostenlos und ohne Anmeldung.',
     keywords:
       'Bilder konvertieren online, Bildkonverter, JPG zu WebP, WebP in JPG, PNG in JPG, JPG in PDF, Bildformat ändern, Batch Bildkonverter, Bilder komprimieren',
     path: '/',

@@ -169,7 +169,7 @@ const de = {
   },
   locale: 'de-DE',
   home: {
-    title: 'Bildkonverter – Bilder online umwandeln und bearbeiten',
+    title: 'Bildkonverter – Bilder online konvertieren und bearbeiten',
     subtitle:
       'Konvertiere Bilder zwischen JPG, PNG, WebP, AVIF, GIF, BMP, SVG, TIFF und PDF, schneide Motive zu oder entferne Hintergründe per KI. Gängige Formate und die KI-Freistellung laufen lokal in deinem Browser. Für TIFF-Dateien und den Export als TIFF, GIF, AVIF oder SVG geht dein Bild an unseren Server in Deutschland.',
     startEditing: 'Jetzt starten',
