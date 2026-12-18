@@ -6,7 +6,7 @@ const PAGES: ReadonlyArray<{ path: string; heading: Record<Locale, string> | nul
   {
     path: './',
     heading: {
-      de: 'Bildkonverter – Bilder online umwandeln und bearbeiten',
+      de: 'Bildkonverter – Bilder online konvertieren und bearbeiten',
       en: 'Image Converter – Convert and Edit Images Online',
     },
   },

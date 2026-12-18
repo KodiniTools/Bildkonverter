@@ -7,7 +7,7 @@ describe('splitHeroTitle', () => {
   it('teilt den deutschen Titel am Gedankenstrich', () => {
     expect(splitHeroTitle(de.home.title)).toEqual({
       lead: 'Bildkonverter –',
-      brand: 'Bilder online umwandeln und bearbeiten',
+      brand: 'Bilder online konvertieren und bearbeiten',
     });
   });
 
