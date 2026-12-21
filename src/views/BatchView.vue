@@ -48,8 +48,10 @@
  * Batch-Konvertierung: Container für Ablagefläche, Einstellungen, Dateiliste
  * und Vergleichsansicht. Die Verarbeitung liegt in useBatchConversion.
  */
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useRoute, useRouter } from 'vue-router';
+import { receiveHomeHandoff } from '@/composables/useHomeHandoff';
 import { useConfirm } from '@/composables/useConfirm';
 import { useBatchConversion } from '@/composables/useBatchConversion';
 import {
@@ -87,6 +89,16 @@ const {
   downloadAll,
   downloadAsZip,
 } = useBatchConversion({ settings, t, confirm: confirmDialog });
+
+// Bilder aus der Dropzone der Startseite übernehmen (?source=startseite)
+const route = useRoute();
+const router = useRouter();
+onMounted(async () => {
+  const home = await receiveHomeHandoff(route, router);
+  if (home.status === 'none') return;
+  if (home.status === 'ok' && home.files.length) await addFiles(home.files);
+  else window.$toast?.error(t('toast.batch.homeHandoffError'));
+});
 
 // Vorschau-Modal
 function previewFile(file: BatchFile) {

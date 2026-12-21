@@ -1579,6 +1579,9 @@ const de = {
       advisorAppliedCrop:
         'Empfohlene Einstellungen übernommen. Ausschnitt verschieben und mit dem Häkchen beim Zuschneiden bestätigen.',
       advisorError: 'Das Bild aus dem Formatberater konnte nicht geladen werden.',
+      homeHandoffLoaded: 'Bild von der Startseite übernommen',
+      homeHandoffError:
+        'Das Bild von der Startseite konnte nicht übernommen werden. Bitte wählen Sie es hier erneut aus.',
       resizeInvalid: 'Ungültige Bildgröße – bitte Werte zwischen 1 und {max} px eingeben',
       targetSizeMissed:
         'Ziel von {max} KB nicht erreicht – kleinste mögliche Datei: {size}. Tipp: „Notfalls verkleinern“ aktivieren.',
@@ -1622,6 +1625,8 @@ const de = {
       zipCreating: 'ZIP-Datei wird erstellt...',
       zipDownloaded: 'ZIP-Datei heruntergeladen',
       conversionReset: 'Konvertierung zurückgesetzt – Bilder bleiben erhalten',
+      homeHandoffError:
+        'Die Bilder von der Startseite konnten nicht übernommen werden. Bitte wählen Sie sie hier erneut aus.',
     },
     conversion: {
       success: '{from} erfolgreich in {to} konvertiert',
