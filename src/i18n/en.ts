@@ -1570,6 +1570,9 @@ const en: LocaleMessages = {
       advisorAppliedCrop:
         'Recommended settings applied. Move the frame and confirm with the tick under Crop.',
       advisorError: 'The image from the format advisor could not be loaded.',
+      homeHandoffLoaded: 'Image taken over from the homepage',
+      homeHandoffError:
+        'The image from the homepage could not be taken over. Please select it here again.',
       resizeInvalid: 'Invalid image size – please enter values between 1 and {max} px',
       targetSizeMissed:
         'Target of {max} KB not reached – smallest possible file: {size}. Tip: enable "Downscale if needed".',
@@ -1613,6 +1616,8 @@ const en: LocaleMessages = {
       zipCreating: 'Creating ZIP file...',
       zipDownloaded: 'ZIP file downloaded',
       conversionReset: 'Conversion reset – images preserved',
+      homeHandoffError:
+        'The images from the homepage could not be taken over. Please select them here again.',
     },
     conversion: {
       success: '{from} successfully converted to {to}',

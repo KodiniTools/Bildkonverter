@@ -488,6 +488,7 @@ import { useCropOverlay } from '@/composables/editor/useCropOverlay';
 import { useProjectAutosave } from '@/composables/editor/useProjectAutosave';
 import ResumeProjectCard from '@/components/editor/canvas/ResumeProjectCard.vue';
 import { logger } from '@/utils/logger';
+import { receiveHomeHandoff } from '@/composables/useHomeHandoff';
 import { onAdjustmentReady } from '@/utils/imageAdjustments';
 import { scaleTextsToCanvas } from '@/utils/textLayout';
 import { scaleShapesToCanvas } from '@/utils/shapes';
@@ -1565,6 +1566,21 @@ onMounted(async () => {
       logger.error('❌ Canvas nicht gefunden im Collage-Modus');
     }
     return;
+  }
+
+  // Bild aus der Dropzone der Startseite übernehmen (?source=startseite)
+  const home = await receiveHomeHandoff(route, router);
+  if (home.status !== 'none') {
+    const file = home.status === 'ok' ? home.files[0] : undefined;
+    try {
+      if (!file) throw new Error('keine gültige Datei übergeben');
+      await loadFileIntoEditor(file);
+      window.$toast?.success(t('toast.editor.homeHandoffLoaded'));
+      return;
+    } catch (err) {
+      logger.error('Startseiten-Übergabe fehlgeschlagen:', err);
+      window.$toast?.error(t('toast.editor.homeHandoffError'));
+    }
   }
 
   // Bild und Empfehlung aus dem Formatberater übernehmen
