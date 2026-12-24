@@ -31,6 +31,11 @@ export interface BlogPost {
   published: string;
   /** Lesezeit in Minuten */
   minutes: number;
+  /**
+   * Artikel bettet ein YouTube-Video ein (im Blog `data-youtube-id`). Die Karte zeigt
+   * dann wie die Blog-Übersicht auf kodinitools.com die Kennzeichnung „Video-Tutorial“.
+   */
+  video: boolean;
   de: PostTexts;
   en: PostTexts;
 }
@@ -39,6 +44,7 @@ export const BILDKONVERTER_POSTS: readonly BlogPost[] = [
   {
     published: '2026-11-27',
     minutes: 3,
+    video: true,
     de: {
       path: '/blog/bildformat-waehlen/',
       title: 'Bildformat wählen: JPG, PNG, WebP oder TIFF?',
@@ -57,6 +63,7 @@ export const BILDKONVERTER_POSTS: readonly BlogPost[] = [
   {
     published: '2026-11-27',
     minutes: 2,
+    video: false,
     de: {
       path: '/blog/tiff-in-jpg-umwandeln/',
       title: 'TIFF in JPG umwandeln: online & kostenlos',
@@ -75,6 +82,7 @@ export const BILDKONVERTER_POSTS: readonly BlogPost[] = [
   {
     published: '2026-06-05',
     minutes: 4,
+    video: false,
     de: {
       path: '/blog/jpg-zu-webp-konvertieren/',
       title: 'JPG zu WebP konvertieren',

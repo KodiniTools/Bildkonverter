@@ -1782,6 +1782,7 @@ const en: LocaleMessages = {
     postsTitle: 'Articles about the Image Converter',
     minutes: '{count} min read',
     readPost: 'Read article',
+    videoTutorial: 'Video tutorial',
     allPosts: 'All articles on the KodiniTools blog',
     newTab: '(opens in a new tab)',
   },

@@ -29,7 +29,13 @@
               <AppIcon name="clock" :size="14" />
               {{ $t('blog.minutes', { count: post.minutes }) }}
             </p>
-            <h3>{{ post.title }}</h3>
+            <h3>
+              {{ post.title }}
+              <span v-if="post.video" class="post-card__video">
+                <AppIcon name="play" :size="10" />
+                {{ $t('blog.videoTutorial') }}
+              </span>
+            </h3>
             <p class="post-card__text">{{ post.description }}</p>
             <a :href="post.url" target="_blank" rel="noopener" class="post-card__link">
               {{ $t('blog.readPost') }}
@@ -69,6 +75,7 @@ const posts = computed(() =>
         title: texts.title,
         description: texts.description,
         minutes: post.minutes,
+        video: post.video,
         published: post.published,
         date: new Date(`${post.published}T12:00:00`).toLocaleDateString(
           lang.value === 'en' ? 'en-GB' : 'de-DE',
@@ -169,6 +176,23 @@ const indexUrl = computed(() => BLOG_INDEX[lang.value]);
     font-size: var(--ds-text-lg);
     font-weight: var(--ds-weight-bold);
     line-height: var(--ds-leading-tight);
+  }
+
+  // Kennzeichnung „Video-Tutorial“ wie in der Blog-Übersicht auf kodinitools.com
+  &__video {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ds-space-1);
+    margin-inline-start: var(--ds-space-1);
+    padding: 1px var(--ds-space-2);
+    border: 1px solid currentColor;
+    border-radius: var(--ds-radius-full);
+    color: var(--eq-console-gold);
+    font-size: var(--ds-text-xs);
+    font-weight: var(--ds-weight-semibold, 600);
+    line-height: 1.6;
+    vertical-align: middle;
+    white-space: nowrap;
   }
 
   &__text {

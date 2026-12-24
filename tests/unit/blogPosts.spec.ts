@@ -41,6 +41,21 @@ describe('Blog-Beiträge zum Bildkonverter', () => {
   });
 });
 
+describe('Blog-Seite: Kennzeichnung „Video-Tutorial“', () => {
+  it('nur Beiträge mit eingebettetem YouTube-Video sind markiert (Stand Kodinitools-Home)', () => {
+    const videos = BILDKONVERTER_POSTS.filter((p) => p.video).map((p) => p.de.path);
+    expect(videos).toEqual(['/blog/bildformat-waehlen/']);
+  });
+
+  it('Karte zeigt die Kennzeichnung in beiden Sprachen wie die Blog-Übersicht', () => {
+    const view = read('src/views/BlogView.vue');
+    expect(view).toMatch(/<span v-if="post\.video" class="post-card__video">/);
+    expect(view).toContain("$t('blog.videoTutorial')");
+    expect(de.blog.videoTutorial).toBe('Video-Tutorial');
+    expect(en.blog.videoTutorial).toBe('Video tutorial');
+  });
+});
+
 describe('Blog-Seite: Einbindung', () => {
   it('Menüpunkt „Blog“ führt auf die eigene Seite /blog', () => {
     const header = read('src/components/layout/AppHeader.vue');

@@ -1792,6 +1792,7 @@ const de = {
     postsTitle: 'Beiträge zum Bildkonverter',
     minutes: '{count} Min. Lesezeit',
     readPost: 'Beitrag lesen',
+    videoTutorial: 'Video-Tutorial',
     allPosts: 'Alle Beiträge im KodiniTools-Blog',
     newTab: '(öffnet in einem neuen Tab)',
   },
