@@ -3,7 +3,7 @@
  * Etappe 5, sowie Galerie und Anleitung, Etappe 6). Die Konsolen-Variablen (--eq-*)
  * und die dunklen Tokens stehen in kodini-console-stage5.css und gelten dort auch
  * für diese Seiten: Stapel, Formatberater, PDF zu Bild, Formatseiten, FAQ, Über uns,
- * Download.
+ * Download und Blog.
  *
  * Zuordnung:
  *   Seite (Wurzel der Ansicht)                        = Konsole
@@ -30,7 +30,8 @@
     .format-conversion-view,
     .faq-view,
     .about-view,
-    .download-view
+    .download-view,
+    .blog-view
   ) {
   --ds-text: var(--eq-console-text);
   --ds-text-2: var(--eq-console-muted);
@@ -46,7 +47,8 @@
     .format-conversion-view,
     .faq-view,
     .about-view,
-    .download-view
+    .download-view,
+    .blog-view
   ) {
   display: flex;
   flex-direction: column;
@@ -74,7 +76,8 @@
     .format-conversion-view,
     .faq-view,
     .about-view,
-    .download-view
+    .download-view,
+    .blog-view
   ) {
   box-shadow:
     var(--eq-console-shadow),
@@ -89,7 +92,8 @@
     .format-conversion-view,
     .faq-view,
     .about-view,
-    .download-view
+    .download-view,
+    .blog-view
   )
   > * {
   margin-block: 0;
@@ -103,7 +107,8 @@
     .format-conversion-view,
     .faq-view,
     .about-view,
-    .download-view
+    .download-view,
+    .blog-view
   )
   :focus-visible {
   outline: 2px solid var(--eq-focus);
@@ -118,7 +123,8 @@
     .format-advisor-view .advisor-intro,
     .pdf-view .pdf-intro,
     .format-conversion-view .conversion-hero,
-    :is(.faq-view, .about-view, .download-view) .hero-section
+    :is(.faq-view, .about-view, .download-view) .hero-section,
+    .blog-view .blog-intro
   ) {
   width: auto;
   max-width: none;
@@ -140,7 +146,8 @@
     .format-advisor-view .advisor-intro,
     .pdf-view .pdf-intro,
     .format-conversion-view .conversion-hero,
-    :is(.faq-view, .about-view, .download-view) .hero-section
+    :is(.faq-view, .about-view, .download-view) .hero-section,
+    .blog-view .blog-intro
   ) {
   box-shadow:
     inset 0 1px 0 #ffffff,
@@ -153,7 +160,8 @@
     .format-advisor-view .advisor-intro,
     .pdf-view .pdf-intro,
     .format-conversion-view .conversion-hero,
-    :is(.faq-view, .about-view, .download-view) .hero-section
+    :is(.faq-view, .about-view, .download-view) .hero-section,
+    .blog-view .blog-intro
   )
   :is(h1, p, .app-icon) {
   color: var(--eq-plate-text);
@@ -165,7 +173,8 @@
     .format-advisor-view .advisor-intro,
     .pdf-view .pdf-intro,
     .format-conversion-view .conversion-hero,
-    :is(.faq-view, .about-view, .download-view) .hero-section
+    :is(.faq-view, .about-view, .download-view) .hero-section,
+    .blog-view .blog-intro
   )
   :is(.lead, .subtitle, .hero-description, .batch-subtitle, .privacy) {
   max-width: 760px;
@@ -176,7 +185,8 @@
   :is(
     .batch-view .batch-header,
     .format-conversion-view .conversion-hero,
-    :is(.faq-view, .about-view, .download-view) .hero-section
+    :is(.faq-view, .about-view, .download-view) .hero-section,
+    .blog-view .blog-intro
   )
   :is(.subtitle, .hero-description, .batch-subtitle) {
   margin-inline: auto;
@@ -188,7 +198,8 @@
     .format-advisor-view .advisor-intro,
     .pdf-view .pdf-intro,
     .format-conversion-view .conversion-hero,
-    :is(.faq-view, .about-view, .download-view) .hero-section
+    :is(.faq-view, .about-view, .download-view) .hero-section,
+    .blog-view .blog-intro
   )
   .eyebrow {
   border: 1px solid var(--eq-plate-field-border);
@@ -203,7 +214,8 @@
     .format-advisor-view .advisor-intro,
     .pdf-view .pdf-intro,
     .format-conversion-view .conversion-hero,
-    :is(.faq-view, .about-view, .download-view) .hero-section
+    :is(.faq-view, .about-view, .download-view) .hero-section,
+    .blog-view .blog-intro
   )
   :focus-visible {
   outline-color: var(--eq-plate-focus);
@@ -219,7 +231,8 @@
       :is(.widget-container, .info-section, .format-details, .steps-section, .other-conversions),
     .faq-view .faq-section,
     .about-view :is(.content-section, .features-section, .tech-stack-section, .version-section),
-    .download-view :is(.files-section, .notes-section)
+    .download-view :is(.files-section, .notes-section),
+    .blog-view .blog-posts
   ) {
   width: auto;
   max-width: none;
@@ -243,7 +256,8 @@
       :is(.widget-container, .info-section, .format-details, .steps-section, .other-conversions),
     .faq-view .faq-section,
     .about-view :is(.content-section, .features-section, .tech-stack-section, .version-section),
-    .download-view :is(.files-section, .notes-section)
+    .download-view :is(.files-section, .notes-section),
+    .blog-view .blog-posts
   ) {
   box-shadow: inset 0 1px 0 #ffffff;
 }
@@ -257,7 +271,8 @@
       :is(.widget-container, .info-section, .format-details, .steps-section, .other-conversions),
     .faq-view .faq-section,
     .about-view :is(.content-section, .features-section, .tech-stack-section, .version-section),
-    .download-view :is(.files-section, .notes-section)
+    .download-view :is(.files-section, .notes-section),
+    .blog-view .blog-posts
   )
   :is(h2, h3, legend, dt, label) {
   color: var(--eq-console-text);
@@ -272,7 +287,8 @@
       :is(.widget-container, .info-section, .format-details, .steps-section, .other-conversions),
     .faq-view .faq-section,
     .about-view :is(.content-section, .features-section, .tech-stack-section, .version-section),
-    .download-view :is(.files-section, .notes-section)
+    .download-view :is(.files-section, .notes-section),
+    .blog-view .blog-posts
   )
   :is(p, li, dd, .muted, .upload-hint, .size-note, .file-meta) {
   color: var(--eq-console-muted);
@@ -287,7 +303,8 @@
       :is(.widget-container, .info-section, .format-details, .steps-section, .other-conversions),
     .faq-view .faq-section,
     .about-view :is(.content-section, .features-section, .tech-stack-section, .version-section),
-    .download-view :is(.files-section, .notes-section)
+    .download-view :is(.files-section, .notes-section),
+    .blog-view .blog-posts
   )
   :is(h2, h3, h3 > .app-icon) {
   letter-spacing: 0.01em;
@@ -302,7 +319,8 @@
       :is(.widget-container, .info-section, .format-details, .steps-section, .other-conversions),
     .faq-view .faq-section,
     .about-view :is(.content-section, .features-section, .tech-stack-section, .version-section),
-    .download-view :is(.files-section, .notes-section)
+    .download-view :is(.files-section, .notes-section),
+    .blog-view .blog-posts
   )
   > h3
   > .app-icon,
@@ -436,7 +454,8 @@
     .format-advisor-view :is(.settings, .image-meta),
     .faq-view .faq-item,
     .about-view :is(.content-card, .feature-item, .tech-card, .version-info),
-    .download-view :is(.file-card, .note-item)
+    .download-view :is(.file-card, .note-item),
+    .blog-view .post-card
   ) {
   border: 1px solid var(--eq-lcd-border);
   background: var(--eq-lcd-bg);
@@ -451,7 +470,8 @@
     .format-advisor-view :is(.settings, .image-meta),
     .faq-view .faq-item,
     .about-view :is(.content-card, .feature-item, .tech-card, .version-info),
-    .download-view :is(.file-card, .note-item)
+    .download-view :is(.file-card, .note-item),
+    .blog-view .post-card
   ) {
   box-shadow: none;
 }
@@ -462,7 +482,8 @@
     .format-advisor-view :is(.settings, .image-meta),
     .faq-view .faq-item,
     .about-view :is(.content-card, .feature-item, .tech-card, .version-info),
-    .download-view :is(.file-card, .note-item)
+    .download-view :is(.file-card, .note-item),
+    .blog-view .post-card
   )
   :is(h2, h3, .faq-question, .faq-question__text, .file-name, .version-number) {
   color: var(--eq-console-text);
@@ -474,7 +495,8 @@
     .format-advisor-view :is(.settings, .image-meta),
     .faq-view .faq-item,
     .about-view :is(.content-card, .feature-item, .tech-card, .version-info),
-    .download-view :is(.file-card, .note-item)
+    .download-view :is(.file-card, .note-item),
+    .blog-view .post-card
   )
   :is(p, .faq-answer, .version-date) {
   color: var(--eq-console-muted);
@@ -533,7 +555,8 @@
     .format-conversion-view,
     .faq-view,
     .about-view,
-    .download-view
+    .download-view,
+    .blog-view
   )
   :is(
     .btn.btn-secondary,
@@ -544,7 +567,8 @@
     .use-chip,
     .kind__btn,
     .conversion-link,
-    .upload-formats
+    .upload-formats,
+    .back-link
   ) {
   border: 1px solid var(--eq-console-btn-border);
   border-radius: 10px;
@@ -563,7 +587,8 @@
     .format-conversion-view,
     .faq-view,
     .about-view,
-    .download-view
+    .download-view,
+    .blog-view
   )
   :is(
     .btn.btn-secondary,
@@ -574,7 +599,8 @@
     .use-chip,
     .kind__btn,
     .conversion-link,
-    .upload-formats
+    .upload-formats,
+    .back-link
   ) {
   box-shadow: 0 1px 2px rgba(20, 33, 58, 0.12);
 }
@@ -587,7 +613,8 @@
     .format-conversion-view,
     .faq-view,
     .about-view,
-    .download-view
+    .download-view,
+    .blog-view
   )
   :is(
     .btn.btn-secondary,
@@ -598,7 +625,8 @@
     .use-chip,
     .kind__btn,
     .conversion-link,
-    .upload-formats
+    .upload-formats,
+    .back-link
   ):hover:not(:disabled) {
   border-color: #8c6a33;
   background: var(--eq-console-btn-hover);
@@ -656,9 +684,15 @@
 #app
   :is(
     .format-conversion-view .batch-link,
+    .blog-view .all-posts,
     .format-advisor-view .quick-link,
     .pdf-view .page__edit
   ) {
+  color: var(--eq-console-gold);
+}
+
+/* „Zurück zur Startseite“ auf der Metallplatte: Konsolen-Taste mit goldenem Symbol */
+#app .blog-view .blog-intro .back-link .app-icon {
   color: var(--eq-console-gold);
 }
 
@@ -671,12 +705,14 @@
     .format-conversion-view,
     .faq-view,
     .about-view,
-    .download-view
+    .download-view,
+    .blog-view
   )
   :is(
     .btn.btn-primary,
     .ui-button--primary,
     .website-link,
+    .post-card__link,
     .btn.btn-download-ready,
     .btn.btn-zip-ready
   ),
@@ -697,12 +733,14 @@
     .format-conversion-view,
     .faq-view,
     .about-view,
-    .download-view
+    .download-view,
+    .blog-view
   )
   :is(
     .btn.btn-primary,
     .ui-button--primary,
     .website-link,
+    .post-card__link,
     .btn.btn-download-ready,
     .btn.btn-zip-ready
   ) {
@@ -718,12 +756,14 @@
     .format-conversion-view,
     .faq-view,
     .about-view,
-    .download-view
+    .download-view,
+    .blog-view
   )
   :is(
     .btn.btn-primary,
     .ui-button--primary,
     .website-link,
+    .post-card__link,
     .btn.btn-download-ready,
     .btn.btn-zip-ready
   ):hover:not(:disabled) {
@@ -741,12 +781,14 @@
     .format-conversion-view,
     .faq-view,
     .about-view,
-    .download-view
+    .download-view,
+    .blog-view
   )
   :is(
     .btn.btn-primary,
     .ui-button--primary,
     .website-link,
+    .post-card__link,
     .btn.btn-download-ready,
     .btn.btn-zip-ready
   ),
@@ -766,12 +808,14 @@
     .format-conversion-view,
     .faq-view,
     .about-view,
-    .download-view
+    .download-view,
+    .blog-view
   )
   :is(
     .btn.btn-primary,
     .ui-button--primary,
     .website-link,
+    .post-card__link,
     .btn.btn-download-ready,
     .btn.btn-zip-ready
   )
@@ -850,7 +894,8 @@
         :is(.widget-container, .info-section, .format-details, .steps-section, .other-conversions),
       .faq-view .faq-section,
       .about-view :is(.content-section, .features-section, .tech-stack-section, .version-section),
-      .download-view :is(.files-section, .notes-section)
+      .download-view :is(.files-section, .notes-section),
+      .blog-view .blog-posts
     ) {
     box-shadow: none;
   }
@@ -875,7 +920,8 @@
       .format-conversion-view,
       .faq-view,
       .about-view,
-      .download-view
+      .download-view,
+      .blog-view
     ) {
     gap: 10px;
     width: calc(100% - 16px);
@@ -890,7 +936,8 @@
       .format-advisor-view .advisor-intro,
       .pdf-view .pdf-intro,
       .format-conversion-view .conversion-hero,
-      :is(.faq-view, .about-view, .download-view) .hero-section
+      :is(.faq-view, .about-view, .download-view) .hero-section,
+      .blog-view .blog-intro
     ) {
     padding: 24px 12px;
   }

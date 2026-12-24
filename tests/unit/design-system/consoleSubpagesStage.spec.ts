@@ -25,11 +25,12 @@ const PAGES = [
   '.faq-view',
   '.about-view',
   '.download-view',
+  '.blog-view',
 ];
 const PAGE_LIST = `:is(${PAGES.join(', ')})`;
 const SCOPE =
   '#app :is(.editor-view, .gallery-view, .guide-view, .batch-view, .format-advisor-view, ' +
-  '.pdf-view, .format-conversion-view, .faq-view, .about-view, .download-view)';
+  '.pdf-view, .format-conversion-view, .faq-view, .about-view, .download-view, .blog-view)';
 const dark = parseBlock(stage5, SCOPE);
 const light = { ...dark, ...parseBlock(stage5, `:root[data-theme='light'] ${SCOPE}`) };
 const stops = (value: string | undefined): string[] => value?.match(/#[0-9a-f]{6}\b/gi) ?? [];
@@ -46,7 +47,9 @@ const selectors = [...flat.matchAll(/(^|\n)([^{}@\n]+?) \{/g)]
 
 /** Ansichten, die ein Selektor nach "#app " nennt (direkt oder in :is(...)). */
 const viewsOf = (selector: string): string[] =>
-  selector.match(/\.(batch|format-advisor|pdf|format-conversion|faq|about|download)-view\b/g) ?? [];
+  selector.match(
+    /\.(batch|format-advisor|pdf|format-conversion|faq|about|download|blog)-view\b/g
+  ) ?? [];
 
 describe('Konsolen-Etappe 7: Einbindung und Geltungsbereich', () => {
   it('wird nach Etappe 6 geladen', () => {

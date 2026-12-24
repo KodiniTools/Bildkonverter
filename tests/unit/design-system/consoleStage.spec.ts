@@ -17,7 +17,7 @@ const main = read('src/main.ts');
 /** Seiten im Konsolen-Look neben dem Editor: Etappe 6 (Galerie, Anleitung), Etappe 7 (übrige). */
 const OTHER_PAGES =
   '.gallery-view, .guide-view, .batch-view, .format-advisor-view, .pdf-view, ' +
-  '.format-conversion-view, .faq-view, .about-view, .download-view';
+  '.format-conversion-view, .faq-view, .about-view, .download-view, .blog-view';
 const DARK = `#app :is(.editor-view, ${OTHER_PAGES})`;
 const LIGHT = `:root[data-theme='light'] ${DARK}`;
 const DARK_TOKENS = `:root:not([data-theme='light']) #app :is(.editor-view .editor-container, ${OTHER_PAGES})`;

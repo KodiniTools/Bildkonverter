@@ -18,7 +18,7 @@ const main = read('src/main.ts');
 const flat = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ');
 
 const SCOPE =
-  '#app :is(.editor-view, .gallery-view, .guide-view, .batch-view, .format-advisor-view, .pdf-view, .format-conversion-view, .faq-view, .about-view, .download-view)';
+  '#app :is(.editor-view, .gallery-view, .guide-view, .batch-view, .format-advisor-view, .pdf-view, .format-conversion-view, .faq-view, .about-view, .download-view, .blog-view)';
 const stage5Flat = flattenCss(stage5);
 const dark = parseBlock(stage5Flat, SCOPE);
 const light = { ...dark, ...parseBlock(stage5Flat, `:root[data-theme='light'] ${SCOPE}`) };
@@ -52,7 +52,7 @@ describe('Konsolen-Etappe 6: Einbindung und Geltungsbereich', () => {
   it('Etappe 5 stellt die Variablen und dunklen Tokens auch diesen Seiten bereit', () => {
     expect(stage5Flat).toContain(`\n${SCOPE} {`);
     expect(stage5Flat).toContain(
-      ":root:not([data-theme='light']) #app :is(.editor-view .editor-container, .gallery-view, .guide-view, .batch-view, .format-advisor-view, .pdf-view, .format-conversion-view, .faq-view, .about-view, .download-view) {"
+      ":root:not([data-theme='light']) #app :is(.editor-view .editor-container, .gallery-view, .guide-view, .batch-view, .format-advisor-view, .pdf-view, .format-conversion-view, .faq-view, .about-view, .download-view, .blog-view) {"
     );
   });
 });

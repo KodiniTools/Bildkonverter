@@ -88,7 +88,7 @@ const isMobileMenuOpen = ref(false);
 
 // Navigation Routes
 // `external: true` → wird als <a target="_blank"> statt <router-link> gerendert
-const routes = [
+const routes: { path: string; label: string; external?: boolean }[] = [
   { path: '/', label: 'nav.home' },
   { path: '/editor', label: 'nav.editor' },
   { path: '/gallery', label: 'nav.gallery' },
@@ -97,11 +97,7 @@ const routes = [
   { path: '/pdf-zu-bild', label: 'nav.pdfToImage' },
   { path: '/faq', label: 'nav.faq' },
   { path: '/about', label: 'nav.about' },
-  {
-    path: 'https://kodinitools.com/blog/jpg-zu-webp-konvertieren/',
-    label: 'nav.blog',
-    external: true,
-  },
+  { path: '/blog', label: 'nav.blog' },
   // Windows-App herunterladen; in der App selbst ausgeblendet
   ...(IS_DESKTOP ? [] : [{ path: '/download', label: 'nav.download' }]),
 ];

@@ -1775,6 +1775,17 @@ const en: LocaleMessages = {
     confirmClear: 'Do you really want to remove all files?',
     clearAllTitle: 'Remove all files?',
   },
+  blog: {
+    title: 'Blog',
+    subtitle: 'Articles about the Image Converter from the KodiniTools blog',
+    backHome: 'Back to the home page',
+    postsTitle: 'Articles about the Image Converter',
+    minutes: '{count} min read',
+    readPost: 'Read article',
+    videoTutorial: 'Video tutorial',
+    allPosts: 'All articles on the KodiniTools blog',
+    newTab: '(opens in a new tab)',
+  },
   notFound: {
     title: 'Page not found',
     description: 'The requested page does not exist. It may have been moved or deleted.',

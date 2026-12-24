@@ -197,6 +197,19 @@ export const routeSeo = {
         'Convert PDF pages to images for free: pick pages, choose a resolution from 72 to 600 DPI and save as JPG, PNG or WebP. The PDF stays on your device.',
     },
   },
+  blog: {
+    h1Key: 'blog.title',
+    title: 'Blog',
+    description:
+      'Beiträge zum Bildkonverter aus dem KodiniTools-Blog: das passende Bildformat wählen, TIFF in JPG umwandeln und JPG zu WebP konvertieren.',
+    keywords: 'Bildkonverter Blog, Bildformat wählen, TIFF in JPG, JPG zu WebP, KodiniTools Blog',
+    path: '/blog',
+    en: {
+      title: 'Blog',
+      description:
+        'Articles about the Image Converter from the KodiniTools blog: choosing the right image format, converting TIFF to JPG and JPG to WebP.',
+    },
+  },
   download: {
     h1Key: 'download.title',
     title: 'Für Windows herunterladen',
