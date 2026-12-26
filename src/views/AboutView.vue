@@ -8,9 +8,6 @@
     <section class="content-section">
       <div class="content-grid">
         <div v-for="card in contentCards" :key="card.key" class="content-card">
-          <div class="card-icon">
-            <AppIcon :name="card.icon" :size="32" />
-          </div>
           <h2>{{ $t(`about.${card.key}.title`) }}</h2>
           <p>{{ $t(`about.${card.key}.description`) }}</p>
         </div>
@@ -22,7 +19,6 @@
 
       <div class="features-list">
         <div v-for="key in featureKeys" :key="key" class="feature-item">
-          <AppIcon name="check-circle" :size="20" />
           <div>
             <h3>{{ $t(`about.features.${key}.title`) }}</h3>
             <p>{{ $t(`about.features.${key}.description`) }}</p>
@@ -36,7 +32,6 @@
 
       <div class="tech-grid">
         <div v-for="tech in techStack" :key="tech.key" class="tech-card">
-          <AppIcon :name="tech.icon" :size="20" />
           <h3>{{ tech.name }}</h3>
           <p>{{ $t(`about.techStack.${tech.key}`) }}</p>
         </div>
@@ -64,26 +59,20 @@
 </template>
 
 <script setup lang="ts">
-import AppIcon from '@/components/ui/AppIcon.vue';
-
 // Texte unter about.<key>.title / .description
-const contentCards = [
-  { key: 'mission', icon: 'fas fa-rocket' },
-  { key: 'privacy', icon: 'fas fa-shield-alt' },
-  { key: 'technology', icon: 'fas fa-code' },
-];
+const contentCards = [{ key: 'mission' }, { key: 'privacy' }, { key: 'technology' }];
 
 // Texte unter about.features.<key>
 const featureKeys = ['formats', 'quality', 'editor', 'free'];
 
 // Texte unter about.techStack.<key>
 const techStack = [
-  { key: 'vue', name: 'Vue 3', icon: 'fab fa-vuejs' },
-  { key: 'i18n', name: 'Vue I18n', icon: 'fas fa-language' },
-  { key: 'pinia', name: 'Pinia', icon: 'fas fa-database' },
-  { key: 'vite', name: 'Vite', icon: 'fas fa-bolt' },
-  { key: 'scss', name: 'SCSS', icon: 'fas fa-palette' },
-  { key: 'canvas', name: 'Canvas API', icon: 'fas fa-image' },
+  { key: 'vue', name: 'Vue 3' },
+  { key: 'i18n', name: 'Vue I18n' },
+  { key: 'pinia', name: 'Pinia' },
+  { key: 'vite', name: 'Vite' },
+  { key: 'scss', name: 'SCSS' },
+  { key: 'canvas', name: 'Canvas API' },
 ];
 </script>
 
@@ -175,18 +164,6 @@ const techStack = [
     border-color: var(--ds-border-strong);
   }
 
-  .card-icon {
-    width: 64px;
-    height: 64px;
-    background: var(--ds-surface-2);
-    color: var(--ds-text-2);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto var(--ds-space-4);
-  }
-
   h2 {
     font-size: var(--ds-text-xl);
     font-weight: var(--ds-weight-bold);
@@ -228,11 +205,6 @@ const techStack = [
 
   @media (max-width: 768px) {
     padding: var(--ds-space-5) var(--ds-space-4);
-  }
-
-  > .app-icon {
-    color: var(--ds-success);
-    margin-bottom: var(--ds-space-3);
   }
 
   h3 {
@@ -278,11 +250,6 @@ const techStack = [
 
   &:hover {
     border-color: var(--ds-border-strong);
-  }
-
-  .app-icon {
-    color: var(--ds-text-2);
-    margin-bottom: var(--ds-space-3);
   }
 
   h3 {

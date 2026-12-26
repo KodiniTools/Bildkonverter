@@ -61,12 +61,12 @@ function generateFontFace(filename: string): string {
  */
 function generateFontFiles(): void {
   try {
-    console.log('🔍 Suche nach woff2-Dateien in:', fontsDir);
+    console.log('Suche nach woff2-Dateien in:', fontsDir);
 
     // Prüfe ob Fonts-Verzeichnis existiert
     if (!fs.existsSync(fontsDir)) {
-      console.error('❌ Fonts-Verzeichnis nicht gefunden:', fontsDir);
-      console.log('💡 Erstelle das Verzeichnis mit: mkdir src\\assets\\fonts');
+      console.error('Fonts-Verzeichnis nicht gefunden:', fontsDir);
+      console.log('Erstelle das Verzeichnis mit: mkdir src\\assets\\fonts');
       return;
     }
 
@@ -75,11 +75,11 @@ function generateFontFiles(): void {
     const woff2Files = files.filter((file) => file.endsWith('.woff2'));
 
     if (woff2Files.length === 0) {
-      console.error('❌ Keine .woff2 Dateien gefunden in:', fontsDir);
+      console.error('Keine .woff2 Dateien gefunden in:', fontsDir);
       return;
     }
 
-    console.log(`✅ ${woff2Files.length} Font-Dateien gefunden`);
+    console.log(`${woff2Files.length} Font-Dateien gefunden`);
 
     // Generiere CSS
     let css = `/**
@@ -96,7 +96,7 @@ function generateFontFiles(): void {
 
     // Schreibe CSS-Datei
     fs.writeFileSync(outputCssFile, css);
-    console.log('✅ fonts.css erstellt:', outputCssFile);
+    console.log('fonts.css erstellt:', outputCssFile);
 
     // Generiere JavaScript Array (unique font names)
     const fontNames = [...new Set(woff2Files.map(getFontName))].sort();
@@ -114,17 +114,17 @@ export default availableFonts
 
     // Schreibe TS-Datei
     fs.writeFileSync(outputJsFile, jsContent);
-    console.log('✅ fontList.ts erstellt:', outputJsFile);
+    console.log('fontList.ts erstellt:', outputJsFile);
 
-    console.log('\n📊 Zusammenfassung:');
+    console.log('\nZusammenfassung:');
     console.log(`   - ${woff2Files.length} Font-Dateien verarbeitet`);
     console.log(`   - ${fontNames.length} eindeutige Schriftarten gefunden`);
-    console.log('\n🎉 Fertig! Die Fonts können jetzt verwendet werden.');
-    console.log('\n📝 Nächste Schritte:');
+    console.log('\nFertig! Die Fonts können jetzt verwendet werden.');
+    console.log('\nNächste Schritte:');
     console.log('   1. Importiere in main.js: import "@/assets/fonts/fonts.css"');
     console.log('   2. Verwende fontList.ts in deiner Komponente');
   } catch (error) {
-    console.error('❌ Fehler:', error instanceof Error ? error.message : error);
+    console.error('Fehler:', error instanceof Error ? error.message : error);
   }
 }
 

@@ -16,7 +16,6 @@
       @change="onSelect"
     />
 
-    <AppIcon name="cloud-upload-alt" :size="32" />
     <h2>{{ $t('batch.upload.title') }}</h2>
     <p>{{ $t('batch.upload.description') }}</p>
     <span class="upload-hint">{{ $t('batch.upload.hint') }}</span>
@@ -26,7 +25,6 @@
 <script setup lang="ts">
 /** Ablagefläche für Bilder (Klick öffnet die Dateiauswahl), aus BatchView ausgelagert */
 import { ref } from 'vue';
-import AppIcon from '@/components/ui/AppIcon.vue';
 
 const emit = defineEmits<{ files: [files: File[]] }>();
 
@@ -63,17 +61,6 @@ function handleDrop(event: DragEvent) {
     border-color var(--ds-duration) var(--ds-ease);
   margin-bottom: var(--ds-space-8);
 
-  > .app-icon {
-    box-sizing: content-box;
-    padding: var(--ds-space-3);
-    border-radius: 50%;
-    background: var(--ds-surface-2);
-    color: var(--ds-text-2);
-    transition:
-      background-color var(--ds-duration) var(--ds-ease),
-      color var(--ds-duration) var(--ds-ease);
-  }
-
   &:hover {
     border-color: var(--ds-accent);
     background: var(--ds-surface-2);
@@ -82,11 +69,6 @@ function handleDrop(event: DragEvent) {
   &.drag-over {
     border-color: var(--ds-accent);
     background: var(--ds-accent-soft);
-
-    > .app-icon {
-      background: var(--ds-accent);
-      color: var(--ds-on-accent);
-    }
   }
 
   h2 {

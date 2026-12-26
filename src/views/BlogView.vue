@@ -2,7 +2,6 @@
   <div class="blog-view">
     <section class="blog-intro">
       <router-link to="/" class="back-link">
-        <AppIcon name="home" :size="16" />
         {{ $t('blog.backHome') }}
       </router-link>
       <h1>{{ $t('blog.title') }}</h1>
@@ -23,23 +22,19 @@
           />
           <div class="post-card__body">
             <p class="post-card__meta">
-              <AppIcon name="calendar" :size="14" />
               <time :datetime="post.published">{{ post.date }}</time>
               <span aria-hidden="true">·</span>
-              <AppIcon name="clock" :size="14" />
               {{ $t('blog.minutes', { count: post.minutes }) }}
             </p>
             <h3>
               {{ post.title }}
               <span v-if="post.video" class="post-card__video">
-                <AppIcon name="play" :size="10" />
                 {{ $t('blog.videoTutorial') }}
               </span>
             </h3>
             <p class="post-card__text">{{ post.description }}</p>
             <a :href="post.url" target="_blank" rel="noopener" class="post-card__link">
               {{ $t('blog.readPost') }}
-              <AppIcon name="arrow-right" :size="16" />
               <span class="sr-only">{{ $t('blog.newTab') }}</span>
             </a>
           </div>
@@ -47,7 +42,6 @@
       </ul>
       <a :href="indexUrl" target="_blank" rel="noopener" class="all-posts">
         {{ $t('blog.allPosts') }}
-        <AppIcon name="arrow-right" :size="16" />
         <span class="sr-only">{{ $t('blog.newTab') }}</span>
       </a>
     </section>
@@ -57,7 +51,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import AppIcon from '@/components/ui/AppIcon.vue';
 import { BILDKONVERTER_POSTS, BLOG_INDEX, blogUrl } from '@/lib/blog/bildkonverterPosts';
 
 const { locale } = useI18n();

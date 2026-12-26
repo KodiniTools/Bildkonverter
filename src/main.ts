@@ -31,7 +31,7 @@ app.use(i18n);
 
 // Globale Fehlerbehandlung
 app.config.errorHandler = (err, instance, info) => {
-  logger.error('❌ Vue Error:', err);
+  logger.error('Vue Error:', err);
   logger.error('Component:', instance);
   logger.error('Info:', info);
 };
@@ -39,7 +39,7 @@ app.config.errorHandler = (err, instance, info) => {
 // Globale Warn-Handler (nur in Development)
 if (import.meta.env.DEV) {
   app.config.warnHandler = (msg, _instance, trace) => {
-    logger.warn('⚠️ Vue Warning:', msg);
+    logger.warn('Vue Warning:', msg);
     logger.warn('Trace:', trace);
   };
 }
@@ -52,6 +52,6 @@ if (import.meta.env.DEV) {
 // Mount App
 app.mount('#app');
 
-logger.log('✅ Vue Bildkonverter Pro erfolgreich geladen');
-logger.log('🔧 Environment:', import.meta.env.MODE);
-logger.log('📦 Version:', import.meta.env.VITE_APP_VERSION || '3.0.0');
+logger.log('Vue Bildkonverter Pro erfolgreich geladen');
+logger.log('Environment:', import.meta.env.MODE);
+logger.log('Version:', import.meta.env.VITE_APP_VERSION || '3.0.0');

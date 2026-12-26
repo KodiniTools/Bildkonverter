@@ -291,7 +291,7 @@ export function useEditorExport({
 
       if (saved.outcome === 'cancelled' || !result) return;
 
-      logger.log('✅ Export erfolgreich:', result);
+      logger.log('Export erfolgreich:', result);
 
       // Snapshot des exportierten Canvas sichern, solange der Export-Render aktiv ist.
       // Wird für die optionale Weiterleitung an ein anderes Kodini-Tool genutzt.
@@ -323,7 +323,7 @@ export function useEditorExport({
         }
       }
     } catch (error) {
-      logger.error('❌ Export fehlgeschlagen:', error);
+      logger.error('Export fehlgeschlagen:', error);
 
       if (window.$toast) {
         window.$toast.error(`Export fehlgeschlagen: ${messageOf(error)}`);
@@ -365,7 +365,7 @@ export function useEditorExport({
         );
       }
     } catch (error) {
-      logger.error('❌ Export zum Teilen fehlgeschlagen:', error);
+      logger.error('Export zum Teilen fehlgeschlagen:', error);
       window.$toast?.error(`Export fehlgeschlagen: ${messageOf(error)}`);
       showExportDialog.value = false;
       return;
@@ -399,7 +399,7 @@ export function useEditorExport({
         pendingShareFile.value = file;
         return;
       }
-      logger.error('❌ Teilen fehlgeschlagen:', error);
+      logger.error('Teilen fehlgeschlagen:', error);
       pendingShareFile.value = null;
       showExportDialog.value = false;
       window.$toast?.error(t('toast.editor.shareFailed'));
@@ -426,7 +426,7 @@ export function useEditorExport({
       context2d(snap).drawImage(canvas.value, 0, 0);
       pngPromise = canvasToBlob(snap, 'image/png');
     } catch (error) {
-      logger.error('❌ Kopieren fehlgeschlagen:', error);
+      logger.error('Kopieren fehlgeschlagen:', error);
       window.$toast?.error(t('toast.editor.copyFailed'));
       return;
     } finally {
@@ -438,7 +438,7 @@ export function useEditorExport({
       await copyImageToClipboard(pngPromise);
       window.$toast?.success(t('toast.editor.copied'));
     } catch (error) {
-      logger.error('❌ Kopieren fehlgeschlagen:', error);
+      logger.error('Kopieren fehlgeschlagen:', error);
       window.$toast?.error(t('toast.editor.copyFailed'));
     }
   }
@@ -453,7 +453,7 @@ export function useEditorExport({
       renderImageForExport();
       dataUrl = canvas.value.toDataURL('image/png');
     } catch (error) {
-      logger.error('❌ Druck-Rendering fehlgeschlagen:', error);
+      logger.error('Druck-Rendering fehlgeschlagen:', error);
     } finally {
       // On-Screen-Canvas wieder mit Auswahl-Markierung herstellen
       renderImage();
@@ -462,7 +462,7 @@ export function useEditorExport({
     try {
       await printImage(dataUrl, currentFileName.value || 'image');
     } catch (error) {
-      logger.error('❌ Drucken fehlgeschlagen:', error);
+      logger.error('Drucken fehlgeschlagen:', error);
       if (window.$toast) {
         window.$toast.error(t('toast.editor.printFailed', 'Drucken fehlgeschlagen'));
       }

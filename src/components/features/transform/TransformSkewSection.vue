@@ -17,7 +17,7 @@
         unit="°"
         :default-value="0"
         :label="$t('transform.skew.horizontal', 'Horizontal')"
-        icon="fas fa-arrows-alt-h"
+        icon="arrows-alt-h"
         @update:model-value="$emit('update:skew-x', $event)"
         @commit="$emit('commit-transform')"
       />
@@ -32,7 +32,7 @@
         unit="°"
         :default-value="0"
         :label="$t('transform.skew.vertical', 'Vertikal')"
-        icon="fas fa-arrows-alt-v"
+        icon="arrows-alt-v"
         @update:model-value="$emit('update:skew-y', $event)"
         @commit="$emit('commit-transform')"
       />

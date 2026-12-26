@@ -163,7 +163,7 @@
     :is(.faq-view, .about-view, .download-view) .hero-section,
     .blog-view .blog-intro
   )
-  :is(h1, p, .app-icon) {
+  :is(h1, p) {
   color: var(--eq-plate-text);
 }
 
@@ -306,26 +306,8 @@
     .download-view :is(.files-section, .notes-section),
     .blog-view .blog-posts
   )
-  :is(h2, h3, h3 > .app-icon) {
+  :is(h2, h3) {
   letter-spacing: 0.01em;
-}
-
-#app
-  :is(
-    .batch-view :is(.settings-panel, .files-list),
-    .format-advisor-view :is(.advisor-input, .advisor-result),
-    .pdf-view :is(.facts, .password, .settings, .file-bar, .select-bar),
-    .format-conversion-view
-      :is(.widget-container, .info-section, .format-details, .steps-section, .other-conversions),
-    .faq-view .faq-section,
-    .about-view :is(.content-section, .features-section, .tech-stack-section, .version-section),
-    .download-view :is(.files-section, .notes-section),
-    .blog-view .blog-posts
-  )
-  > h3
-  > .app-icon,
-#app :is(.download-view .note-item, .about-view .feature-item, .about-view .tech-card) > .app-icon {
-  color: var(--eq-console-gold);
 }
 
 /* Innenabstand für Module ohne eigenen Abstand */
@@ -421,17 +403,6 @@
   color: var(--eq-console-muted);
 }
 
-#app
-  :is(
-    .batch-view .upload-zone,
-    .format-conversion-view .upload-zone,
-    .format-advisor-view .dropzone,
-    .pdf-view .dropzone
-  )
-  .app-icon {
-  color: var(--eq-console-gold);
-}
-
 #app .format-conversion-view .widget-container {
   padding: 14px;
 }
@@ -522,21 +493,6 @@
 }
 
 #app .faq-view .faq-question .app-icon {
-  color: var(--eq-console-gold);
-}
-
-/* Symbolfelder: kleine Konsolen-Tasten mit goldenem Symbol */
-#app :is(.about-view .card-icon, .download-view .card-icon, .format-conversion-view .info-icon) {
-  border: 1px solid var(--eq-console-btn-border);
-  background: var(--eq-console-btn);
-  color: var(--eq-console-gold);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-#app
-  :is(.about-view .card-icon, .download-view .card-icon, .format-conversion-view .info-icon)
-  .app-icon,
-#app .format-conversion-view .conversion-arrow {
   color: var(--eq-console-gold);
 }
 
@@ -688,11 +644,6 @@
     .format-advisor-view .quick-link,
     .pdf-view .page__edit
   ) {
-  color: var(--eq-console-gold);
-}
-
-/* „Zurück zur Startseite“ auf der Metallplatte: Konsolen-Taste mit goldenem Symbol */
-#app .blog-view .blog-intro .back-link .app-icon {
   color: var(--eq-console-gold);
 }
 

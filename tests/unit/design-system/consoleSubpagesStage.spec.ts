@@ -99,7 +99,7 @@ describe.each([
     expect(worst(vars['--eq-plate-text'] ?? '', vars['--eq-metal-plate'])).toBeGreaterThanOrEqual(
       4.5
     );
-    expect(flat).toMatch(/\) :is\(h1, p, \.app-icon\) \{\ncolor: var\(--eq-plate-text\); \}/);
+    expect(flat).toMatch(/\) :is\(h1, p\) \{\ncolor: var\(--eq-plate-text\); \}/);
   });
 
   it('Text auf Modulen und Displays >= 4,5:1', () => {

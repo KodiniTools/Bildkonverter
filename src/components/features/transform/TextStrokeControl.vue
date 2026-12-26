@@ -8,7 +8,7 @@
       unit="px"
       :default-value="0"
       :label="$t('textPanel.strokeWidth', 'Umrandung')"
-      icon="fas fa-border-style"
+      icon="border-style"
       @update:model-value="$emit('update:text-stroke-width', $event)"
       @commit="$emit('save-text-history')"
     />

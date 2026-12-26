@@ -2,10 +2,6 @@
   <Transition name="handoff-slide">
     <div v-if="handoffPayload" class="handoff-banner">
       <div class="handoff-content">
-        <div class="handoff-icon">
-          <AppIcon name="exchange-alt" :size="20" />
-        </div>
-
         <div class="handoff-text">
           <strong>{{ $t('handoff.title', handoffPayload.images.length) }}</strong>
           <span class="handoff-source">{{ $t('handoff.from', { tool: sourceLabel }) }}</span>
@@ -22,11 +18,9 @@
 
         <div class="handoff-actions">
           <button class="btn btn-success btn-sm" @click="acceptHandoff">
-            <AppIcon name="check" />
             {{ $t('handoff.accept') }}
           </button>
           <button class="btn btn-secondary-outline btn-sm" @click="dismissHandoffAction">
-            <AppIcon name="times" />
             {{ $t('handoff.dismiss') }}
           </button>
         </div>
@@ -43,7 +37,6 @@ import {
   dismissHandoff,
   type HandoffPayload,
 } from '@/lib/core/handoff';
-import AppIcon from '@/components/ui/AppIcon.vue';
 
 const emit = defineEmits(['accept', 'dismiss']);
 const handoffPayload = ref<HandoffPayload | null>(null);
@@ -104,18 +97,6 @@ function dismissHandoffAction() {
   align-items: center;
   gap: var(--ds-space-3);
   flex-wrap: wrap;
-}
-
-.handoff-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--ds-control-md);
-  height: var(--ds-control-md);
-  border-radius: var(--ds-radius-md);
-  background: var(--ds-accent-soft);
-  color: var(--ds-text);
-  flex-shrink: 0;
 }
 
 .handoff-text {

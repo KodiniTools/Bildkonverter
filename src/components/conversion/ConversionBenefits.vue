@@ -2,17 +2,14 @@
   <section class="info-section">
     <div class="info-grid">
       <div class="info-card">
-        <div class="info-icon"><AppIcon name="bolt" :size="20" /></div>
         <h3>{{ $t('conversion.benefits.fast.title') }}</h3>
         <p>{{ $t('conversion.benefits.fast.description') }}</p>
       </div>
       <div class="info-card">
-        <div class="info-icon"><AppIcon name="shield-alt" :size="20" /></div>
         <h3>{{ $t(`conversion.benefits.${privacyKey}.title`) }}</h3>
         <p>{{ $t(`conversion.benefits.${privacyKey}.description`) }}</p>
       </div>
       <div class="info-card">
-        <div class="info-icon"><AppIcon name="check-circle" :size="20" /></div>
         <h3>{{ $t('conversion.benefits.quality.title') }}</h3>
         <p>{{ $t('conversion.benefits.quality.description') }}</p>
       </div>
@@ -22,7 +19,6 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import AppIcon from '@/components/ui/AppIcon.vue';
 
 const props = defineProps<{
   /** Quelldatei geht an den Server (TIFF): anderer Datenschutz-Text */
@@ -57,18 +53,6 @@ const privacyKey = computed(() => (props.usesServer ? 'privacyServer' : 'privacy
 
   &:hover {
     border-color: var(--ds-border-strong);
-  }
-
-  .info-icon {
-    width: var(--ds-control-lg);
-    height: var(--ds-control-lg);
-    background: var(--ds-surface-2);
-    color: var(--ds-text-2);
-    border-radius: var(--ds-radius-md);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto var(--ds-space-4);
   }
 
   h3 {

@@ -2,7 +2,6 @@
   <div class="download-view">
     <section class="hero-section">
       <span class="eyebrow">
-        <AppIcon name="laptop" :size="16" />
         {{ $t('download.eyebrow') }}
       </span>
       <h1>{{ $t('download.title') }}</h1>
@@ -19,9 +18,6 @@
           :class="{ 'file-card--recommended': item.recommended }"
         >
           <span v-if="item.recommended" class="badge">{{ $t('download.recommended') }}</span>
-          <div class="card-icon">
-            <AppIcon :name="item.recommended ? 'download' : 'file-archive'" :size="28" />
-          </div>
           <h2>{{ $t(`download.files.${item.key}.title`) }}</h2>
           <p>{{ $t(`download.files.${item.key}.description`) }}</p>
           <p class="file-name">{{ item.file }}</p>
@@ -30,7 +26,6 @@
             :variant="item.recommended ? 'primary' : 'secondary'"
             block
           >
-            <template #icon><AppIcon name="download" :size="16" /></template>
             {{ $t('download.button', { ext: extension(item.file) }) }}
           </UiButton>
         </article>
@@ -42,7 +37,6 @@
       <h2>{{ $t('download.notes.title') }}</h2>
       <div class="notes-list">
         <div v-for="note in notes" :key="note.key" class="note-item">
-          <AppIcon :name="note.icon" :size="20" />
           <div>
             <h3>{{ $t(`download.notes.${note.key}.title`) }}</h3>
             <p>{{ $t(`download.notes.${note.key}.description`) }}</p>
@@ -54,16 +48,15 @@
 </template>
 
 <script setup lang="ts">
-import AppIcon from '@/components/ui/AppIcon.vue';
 import UiButton from '@/components/ui/UiButton.vue';
 import { DESKTOP_DOWNLOADS, downloadUrl } from '@/lib/core/desktopDownloads';
 
 /** Hinweise unter download.notes.<key> */
 const notes = [
-  { key: 'smartscreen', icon: 'shield-alt' },
-  { key: 'offline', icon: 'check-circle' },
-  { key: 'internet', icon: 'wifi' },
-  { key: 'webview', icon: 'info-circle' },
+  { key: 'smartscreen' },
+  { key: 'offline' },
+  { key: 'internet' },
+  { key: 'webview' },
 ] as const;
 
 /** Endung in Großbuchstaben für die Button-Beschriftung (EXE, MSI) */
@@ -178,23 +171,6 @@ function extension(file: string): string {
     }
   }
 
-  .card-icon {
-    width: 56px;
-    height: 56px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: var(--ds-space-4);
-    color: var(--ds-text-2);
-    background: var(--ds-surface-2);
-    border-radius: var(--ds-radius-full);
-  }
-
-  &--recommended .card-icon {
-    color: var(--ds-accent);
-    background: var(--ds-accent-soft);
-  }
-
   h2 {
     font-size: var(--ds-text-lg);
     font-weight: var(--ds-weight-bold);
@@ -249,19 +225,10 @@ function extension(file: string): string {
 }
 
 .note-item {
-  display: flex;
-  gap: var(--ds-space-4);
-  align-items: flex-start;
   padding: var(--ds-space-5) var(--ds-space-6);
   background: var(--ds-surface-1);
   border: var(--ds-border-width) solid var(--ds-border);
   border-radius: var(--ds-radius-lg);
-
-  > :first-child {
-    flex-shrink: 0;
-    margin-top: 2px;
-    color: var(--ds-text-2);
-  }
 
   h3 {
     font-size: var(--ds-text-lg);

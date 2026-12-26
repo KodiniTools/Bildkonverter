@@ -25,7 +25,7 @@
         unit="%"
         :default-value="100"
         :label="$t('transform.opacity')"
-        icon="fas fa-adjust"
+        icon="adjust"
         @update:model-value="emit('update:opacity', $event)"
         @commit="emit('commit-transform')"
       />
@@ -40,7 +40,7 @@
         unit="°"
         :default-value="0"
         :label="$t('transform.rotation')"
-        icon="fas fa-redo"
+        icon="redo"
         @update:model-value="emit('update:rotation', $event)"
         @commit="emit('commit-transform')"
       />
@@ -81,7 +81,7 @@
         unit="%"
         :default-value="100"
         :label="$t('transform.zoom')"
-        icon="fas fa-search-plus"
+        icon="search-plus"
         @update:model-value="emit('update:scale', $event)"
         @commit="emit('commit-transform')"
       />
@@ -98,7 +98,7 @@
         unit="%"
         :default-value="0"
         :label="$t('transform.borderRadius')"
-        icon="fas fa-circle"
+        icon="circle"
         @update:model-value="emit('update:border-radius', $event)"
         @commit="emit('commit-transform')"
       />
@@ -116,7 +116,7 @@
         unit="px"
         :default-value="0"
         :label="$t('transform.border')"
-        icon="fas fa-border-style"
+        icon="border-style"
         @update:model-value="emit('update:border-width', $event)"
         @commit="emit('commit-transform')"
       />

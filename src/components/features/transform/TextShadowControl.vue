@@ -8,7 +8,7 @@
       unit="px"
       :default-value="0"
       :label="$t('textPanel.shadow', 'Schatten')"
-      icon="fas fa-clone"
+      icon="clone"
       @update:model-value="$emit('update:text-shadow-blur', $event)"
       @commit="$emit('save-text-history')"
     />

@@ -71,7 +71,7 @@ export function useEditorDistort({
       if (window.$toast) window.$toast.success(t('toast.transform.distortApplied'));
       return true;
     } catch (error) {
-      logger.error('❌ Verzerrung übernehmen fehlgeschlagen:', error);
+      logger.error('Verzerrung übernehmen fehlgeschlagen:', error);
       if (window.$toast) window.$toast.error(t('toast.transform.distortFailed'));
       return false;
     } finally {

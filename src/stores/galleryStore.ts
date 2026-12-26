@@ -32,7 +32,7 @@ export const useGalleryStore = defineStore('gallery', () => {
   // Actions
   function addImage(imageData: GalleryImage): void {
     images.value.push(imageData);
-    logger.log(`✅ Bild zur Galerie hinzugefügt: ${imageData.name}`);
+    logger.log(`Bild zur Galerie hinzugefügt: ${imageData.name}`);
   }
 
   function removeImage(imageId: ImageId): void {
@@ -47,7 +47,7 @@ export const useGalleryStore = defineStore('gallery', () => {
       if (multiIndex !== -1) {
         selectedImageIds.value.splice(multiIndex, 1);
       }
-      logger.log('✅ Bild aus Galerie entfernt');
+      logger.log('Bild aus Galerie entfernt');
     }
   }
 

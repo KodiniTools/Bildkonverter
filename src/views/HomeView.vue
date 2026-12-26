@@ -12,7 +12,6 @@
 
         <div class="action-buttons animate-button">
           <router-link to="/editor" class="btn btn-primary btn-large btn-glow">
-            <AppIcon name="edit" />
             {{ $t('home.startEditing') }}
           </router-link>
         </div>
@@ -48,9 +47,6 @@
           class="feature-card"
           :style="{ '--card-index': index }"
         >
-          <div class="feature-icon">
-            <AppIcon :name="feature.icon" :size="20" />
-          </div>
           <h3>{{ $t(`home.features.${feature.key}.title`) }}</h3>
           <p>{{ $t(`home.features.${feature.key}.description`) }}</p>
         </div>
@@ -84,26 +80,20 @@
           class="conversion-card"
         >
           <span class="format-badge source">{{ conv.from }}</span>
-          <AppIcon name="arrow-right" class="conversion-arrow" />
+          <span class="conversion-to">{{ $t('home.conversions.to') }}</span>
           <span class="format-badge target">{{ conv.to }}</span>
         </router-link>
       </div>
 
       <div class="batch-link-wrapper">
         <router-link to="/batch" class="batch-link">
-          <AppIcon name="images" />
           {{ $t('home.batchLink') }}
-          <AppIcon name="arrow-right" />
         </router-link>
         <router-link :to="{ name: 'format-advisor' }" class="batch-link">
-          <AppIcon name="lightbulb" />
           {{ $t('advisor.homeLink') }}
-          <AppIcon name="arrow-right" />
         </router-link>
         <router-link :to="{ name: 'pdf-to-image' }" class="batch-link">
-          <AppIcon name="file-image" />
           {{ $t('pdf.homeLink') }}
-          <AppIcon name="arrow-right" />
         </router-link>
       </div>
     </section>
@@ -133,12 +123,9 @@
           target="_blank"
           rel="noopener"
         >
-          <div class="tool-icon">
-            <AppIcon :name="tool.icon" :size="20" />
-          </div>
           <h3>{{ $t(`home.moreTools.${tool.key}.title`) }}</h3>
           <p>{{ $t(`home.moreTools.${tool.key}.description`) }}</p>
-          <span class="tool-cta">{{ $t('home.moreTools.cta') }} &rarr;</span>
+          <span class="tool-cta">{{ $t('home.moreTools.cta') }}</span>
         </a>
       </div>
     </section>
@@ -149,7 +136,6 @@
       <p>{{ $t('home.closing.text') }}</p>
       <div class="action-buttons action-buttons--center">
         <router-link to="/editor" class="btn btn-primary btn-large">
-          <AppIcon name="edit" />
           {{ $t('home.startEditing') }}
         </router-link>
       </div>
@@ -160,7 +146,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import AppIcon from '@/components/ui/AppIcon.vue';
 import { splitHeroTitle } from '@/utils/heroTitle';
 import { formatConversions, type FormatConversion } from '@/router';
 
@@ -175,12 +160,12 @@ const heroImage = `${import.meta.env.BASE_URL}landingpage-bildkonverter-bild.web
 
 // Funktionskarten (Texte unter home.features.<key>)
 const features = [
-  { key: 'convert', icon: 'fas fa-file-image' },
-  { key: 'removeBg', icon: 'eraser' },
-  { key: 'crop', icon: 'fas fa-crop' },
-  { key: 'text', icon: 'font' },
-  { key: 'compress', icon: 'fas fa-compress' },
-  { key: 'privacy', icon: 'fas fa-shield-alt' },
+  { key: 'convert' },
+  { key: 'removeBg' },
+  { key: 'crop' },
+  { key: 'text' },
+  { key: 'compress' },
+  { key: 'privacy' },
 ];
 
 // Faktenzeile unter dem Startbutton (Texte unter home.facts.<key>)
@@ -215,13 +200,11 @@ const moreTools = [
   {
     key: 'batchEditor',
     href: 'https://kodinitools.com/bilderseriebearbeiten/',
-    icon: 'fas fa-layer-group',
   },
-  { key: 'collageMaker', href: 'https://kodinitools.com/collagemaker/', icon: 'fas fa-th-large' },
+  { key: 'collageMaker', href: 'https://kodinitools.com/collagemaker/' },
   {
     key: 'colorExtractor',
     href: 'https://kodinitools.com/kodini-color-extractor/',
-    icon: 'fas fa-palette',
   },
 ];
 </script>
@@ -439,18 +422,6 @@ const moreTools = [
     border-color: var(--ds-border-strong);
   }
 
-  .feature-icon {
-    width: var(--ds-control-lg);
-    height: var(--ds-control-lg);
-    background: var(--ds-surface-2);
-    color: var(--ds-text-2);
-    border-radius: var(--ds-radius-md);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: var(--ds-space-4);
-  }
-
   h3 {
     font-size: var(--ds-text-lg);
     font-weight: var(--ds-weight-semibold);
@@ -598,10 +569,6 @@ const moreTools = [
     outline: none;
     box-shadow: var(--ds-focus-ring);
   }
-
-  .app-icon {
-    color: var(--ds-text-3);
-  }
 }
 
 .batch-link-wrapper {
@@ -684,18 +651,6 @@ const moreTools = [
   &:focus-visible {
     outline: none;
     box-shadow: var(--ds-focus-ring);
-  }
-
-  .tool-icon {
-    width: var(--ds-control-lg);
-    height: var(--ds-control-lg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--ds-surface-2);
-    color: var(--ds-text-2);
-    border-radius: var(--ds-radius-md);
-    margin-bottom: var(--ds-space-4);
   }
 
   h3 {

@@ -88,10 +88,10 @@ export class ExportManager {
       // Dynamischer Import von jsPDF
       const { jsPDF } = await import('jspdf');
       this.jsPDF = jsPDF;
-      logger.log('✅ jsPDF erfolgreich geladen');
+      logger.log('jsPDF erfolgreich geladen');
       return true;
     } catch (error) {
-      logger.warn('⚠️ jsPDF konnte nicht geladen werden:', error);
+      logger.warn('jsPDF konnte nicht geladen werden:', error);
       return false;
     }
   }
@@ -197,7 +197,7 @@ export class ExportManager {
     }
 
     if (pixels > 10000 * 10000) {
-      logger.warn('⚠️ Sehr großes Bild - Export kann länger dauern');
+      logger.warn('Sehr großes Bild - Export kann länger dauern');
     }
   }
 

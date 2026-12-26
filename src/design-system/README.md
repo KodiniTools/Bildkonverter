@@ -20,7 +20,7 @@ unveränderte Kopien; Werte werden nur dort geändert und hierher kopiert.
 - **Basis:** `src/styles/global.scss` – Schrift, Body, `.btn*`, Felder, Range-Slider,
   `.card`, Fokus, reduzierte Bewegung.
 - **Icons:** `src/components/ui/AppIcon.vue` (Lucide, `stroke-width` 1.75). `name`
-  nimmt die alten Font-Awesome-Namen (`crop`, `fa-crop`, `fas fa-crop`, `fa-spin`).
+  ist ein Schlüssel aus `iconMap.ts` (z. B. `crop`).
 
 ## Regeln
 

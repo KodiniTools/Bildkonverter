@@ -1,109 +1,109 @@
-# 📦 Vue Bildkonverter - Vollständige Projektstruktur
+# Vue Bildkonverter - Vollständige Projektstruktur
 
-## ✅ Erstellte Dateien
+## Erstellte Dateien
 
-### 🎯 Core Configuration
+### Core Configuration
 
-- ✅ `package.json` - Dependencies und Scripts
-- ✅ `vite.config.ts` - Vite Build-Konfiguration
-- ✅ `tsconfig.json`, `tsconfig.node.json`, `tsconfig.worker.json` - TypeScript strict (App und Tests, Root-Configs, Worker); im Projekt gibt es kein JavaScript mehr
-- ✅ `index.html` - HTML-Einstiegspunkt
+- `package.json` - Dependencies und Scripts
+- `vite.config.ts` - Vite Build-Konfiguration
+- `tsconfig.json`, `tsconfig.node.json`, `tsconfig.worker.json` - TypeScript strict (App und Tests, Root-Configs, Worker); im Projekt gibt es kein JavaScript mehr
+- `index.html` - HTML-Einstiegspunkt
 
-### 🚀 Vue Application
+### Vue Application
 
-- ✅ `src/main.ts` - Vue-App-Initialisierung
-- ✅ `src/App.vue` - Root-Komponente
-- ✅ `src/router/index.ts` - Vue Router Konfiguration
+- `src/main.ts` - Vue-App-Initialisierung
+- `src/App.vue` - Root-Komponente
+- `src/router/index.ts` - Vue Router Konfiguration
 
-### 🌍 i18n (Internationalisierung)
+### i18n (Internationalisierung)
 
-- ✅ `src/i18n/index.ts` - Vollständige DE/EN Übersetzungen
+- `src/i18n/index.ts` - Vollständige DE/EN Übersetzungen
 
-### 📦 Pinia Stores (State Management)
+### Pinia Stores (State Management)
 
-- ✅ `src/stores/imageStore.ts` - Bildbearbeitungs-State
-- ✅ `src/stores/settingsStore.ts` - App-Einstellungen
+- `src/stores/imageStore.ts` - Bildbearbeitungs-State
+- `src/stores/settingsStore.ts` - App-Einstellungen
 
-### 🎨 Styles
+### Styles
 
-- ✅ `src/styles/variables.scss` - Design System Variablen
-- ✅ `src/styles/global.scss` - Globale Styles
-- ✅ `src/styles/main.scss` - Haupt-Style-Import
+- `src/styles/variables.scss` - Design System Variablen
+- `src/styles/global.scss` - Globale Styles
+- `src/styles/main.scss` - Haupt-Style-Import
 
-### 🔧 Utils
+### Utils
 
-- ✅ `src/utils/validationUtils.ts` - Validierungsfunktionen (migriert)
+- `src/utils/validationUtils.ts` - Validierungsfunktionen (migriert)
 
-### 🖼️ Views (Seiten)
+### Views (Seiten)
 
-- ✅ `src/views/HomeView.vue` - Startseite
+- `src/views/HomeView.vue` - Startseite
 
-### 🧩 Components
+### Components
 
-- ✅ `src/composables/useImageLoader.ts` - Bild-Upload (Datei, Drag & Drop, Paste, Galerie)
+- `src/composables/useImageLoader.ts` - Bild-Upload (Datei, Drag & Drop, Paste, Galerie)
 
-### 📚 Dokumentation
+### Dokumentation
 
-- ✅ `README.md` - Umfassende Dokumentation mit Vue-Konzepten
+- `README.md` - Umfassende Dokumentation mit Vue-Konzepten
 
 ---
 
-## 🔨 Noch zu erstellen
+## Noch zu erstellen
 
 ### Views
 
-- ⏳ `src/views/EditorView.vue` - Haupteditor
-- ⏳ `src/views/SettingsView.vue` - Einstellungen
-- ⏳ `src/views/AboutView.vue` - Über die App
-- ⏳ `src/views/NotFoundView.vue` - 404-Seite
+- Offen: `src/views/EditorView.vue` - Haupteditor
+- Offen: `src/views/SettingsView.vue` - Einstellungen
+- Offen: `src/views/AboutView.vue` - Über die App
+- Offen: `src/views/NotFoundView.vue` - 404-Seite
 
 ### Layout Components
 
-- ⏳ `src/components/layout/AppHeader.vue` - Header mit Navigation
-- ⏳ `src/components/layout/AppFooter.vue` - Footer
+- Offen: `src/components/layout/AppHeader.vue` - Header mit Navigation
+- Offen: `src/components/layout/AppFooter.vue` - Footer
 
 ### Feature Components
 
-- ⏳ `src/components/features/ImageCanvas.vue` - Canvas-Komponente
-- ⏳ `src/components/features/FilterControls.vue` - Filter-Steuerung
-- ⏳ `src/components/features/FilterPresets.vue` - Preset-Auswahl
-- ⏳ `src/components/features/TextControls.vue` - Text-Editor
-- ⏳ `src/components/features/ExportControls.vue` - Export-Optionen
-- ⏳ `src/components/features/HistoryControls.vue` - Undo/Redo
-- ⏳ `src/components/features/KeyboardShortcuts.vue` - Tastatursteuerung
+- Offen: `src/components/features/ImageCanvas.vue` - Canvas-Komponente
+- Offen: `src/components/features/FilterControls.vue` - Filter-Steuerung
+- Offen: `src/components/features/FilterPresets.vue` - Preset-Auswahl
+- Offen: `src/components/features/TextControls.vue` - Text-Editor
+- Offen: `src/components/features/ExportControls.vue` - Export-Optionen
+- Offen: `src/components/features/HistoryControls.vue` - Undo/Redo
+- Offen: `src/components/features/KeyboardShortcuts.vue` - Tastatursteuerung
 
 ### UI Components
 
-- ⏳ `src/components/ui/ToastContainer.vue` - Toast-Benachrichtigungen
-- ⏳ `src/components/ui/Modal.vue` - Modaler Dialog
-- ⏳ `src/components/ui/Slider.vue` - Custom Slider
-- ⏳ `src/components/ui/ColorPicker.vue` - Farbwähler
-- ⏳ `src/components/ui/Dropdown.vue` - Dropdown-Menü
-- ⏳ `src/components/ui/Tabs.vue` - Tab-Navigation
+- Offen: `src/components/ui/ToastContainer.vue` - Toast-Benachrichtigungen
+- Offen: `src/components/ui/Modal.vue` - Modaler Dialog
+- Offen: `src/components/ui/Slider.vue` - Custom Slider
+- Offen: `src/components/ui/ColorPicker.vue` - Farbwähler
+- Offen: `src/components/ui/Dropdown.vue` - Dropdown-Menü
+- Offen: `src/components/ui/Tabs.vue` - Tab-Navigation
 
 ### Dev Components
 
-- ⏳ `src/components/dev/PerformanceMonitor.vue` - Performance-Überwachung
+- Offen: `src/components/dev/PerformanceMonitor.vue` - Performance-Überwachung
 
 ### Composables (Wiederverwendbare Logik)
 
-- ⏳ `src/composables/useCanvas.js` - Canvas-Logik
-- ⏳ `src/composables/useKeyboard.js` - Tastatur-Events
-- ⏳ `src/composables/useToast.js` - Toast-Benachrichtigungen
-- ⏳ `src/composables/useHistory.js` - Undo/Redo-Logik
-- ⏳ `src/composables/useFilters.js` - Filter-Anwendung
-- ⏳ `src/composables/useExport.js` - Export-Logik
+- Offen: `src/composables/useCanvas.js` - Canvas-Logik
+- Offen: `src/composables/useKeyboard.js` - Tastatur-Events
+- Offen: `src/composables/useToast.js` - Toast-Benachrichtigungen
+- Offen: `src/composables/useHistory.js` - Undo/Redo-Logik
+- Offen: `src/composables/useFilters.js` - Filter-Anwendung
+- Offen: `src/composables/useExport.js` - Export-Logik
 
 ### Additional Files
 
-- ⏳ `.env.example` - Environment-Variablen-Template
-- ⏳ `.gitignore` - Git-Ignore-Datei
-- ⏳ `.eslintrc.js` - ESLint-Konfiguration
-- ⏳ `.prettierrc` - Prettier-Konfiguration
+- Offen: `.env.example` - Environment-Variablen-Template
+- Offen: `.gitignore` - Git-Ignore-Datei
+- Offen: `.eslintrc.js` - ESLint-Konfiguration
+- Offen: `.prettierrc` - Prettier-Konfiguration
 
 ---
 
-## 🎯 Nächste Schritte
+## Nächste Schritte
 
 ### Phase 1: Core Editor (Priorität: HOCH)
 
@@ -159,26 +159,26 @@
 
 ---
 
-## 🔄 Migration der Legacy-Module
+## Migration der Legacy-Module
 
 ### Bereits migriert:
 
-- ✅ `validationUtils.ts` → `src/utils/validationUtils.ts`
-- ✅ `config.js` → Integriert in Stores
-- ✅ `FilterPresetsModule.js` → `src/components/editor/FilterPresets.vue`
+- `validationUtils.ts` → `src/utils/validationUtils.ts`
+- `config.js` → Integriert in Stores
+- `FilterPresetsModule.js` → `src/components/editor/FilterPresets.vue`
 
 ### Zu migrieren:
 
-- ⏳ `imageConverter.js` → `src/stores/imageStore.ts` + Composables
-- ✅ `textManager.js` → `src/composables/editor/useEditorText.ts` + `src/utils/textRender.ts`
-- ⏳ `elements.js` → Vue-Komponenten
-- ⏳ `export.js` → `src/composables/useExport.js`
-- ⏳ `style.css` → SCSS-Module
-- ⏳ `filter-presets.css` → Komponenten-Styles
+- Offen: `imageConverter.js` → `src/stores/imageStore.ts` + Composables
+- `textManager.js` → `src/composables/editor/useEditorText.ts` + `src/utils/textRender.ts`
+- Offen: `elements.js` → Vue-Komponenten
+- Offen: `export.js` → `src/composables/useExport.js`
+- Offen: `style.css` → SCSS-Module
+- Offen: `filter-presets.css` → Komponenten-Styles
 
 ---
 
-## 📝 Code-Beispiele für fehlende Komponenten
+## Code-Beispiele für fehlende Komponenten
 
 ### AppHeader.vue (Minimal-Beispiel)
 
@@ -196,7 +196,7 @@
 
       <div class="actions">
         <button @click="settings.toggleTheme()">
-          <i :class="settings.isDarkMode ? 'fas fa-sun' : 'fas fa-moon'"></i>
+          <AppIcon :name="settings.isDarkMode ? 'sun' : 'moon'" />
         </button>
         <button @click="settings.toggleLocale()">
           {{ settings.locale.toUpperCase() }}
@@ -246,7 +246,7 @@ import ExportControls from '@/components/features/ExportControls.vue';
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ```bash
 # 1. Dependencies installieren
@@ -261,31 +261,31 @@ npm run dev
 
 ---
 
-## 📊 Projekt-Status
+## Projekt-Status
 
 **Fertiggestellt:** ~35%
 
-- ✅ Grundstruktur
-- ✅ State Management
-- ✅ i18n-Setup
-- ✅ Style-System
-- ✅ Core-Dokumentation
+- Grundstruktur
+- State Management
+- i18n-Setup
+- Style-System
+- Core-Dokumentation
 
 **In Arbeit:** ~40%
 
-- ⏳ Editor-Komponenten
-- ⏳ Feature-Komponenten
-- ⏳ Composables
+- Offen: Editor-Komponenten
+- Offen: Feature-Komponenten
+- Offen: Composables
 
 **Noch ausstehend:** ~25%
 
-- ⏳ Tests
-- ⏳ Optimierungen
-- ⏳ Deployment-Setup
+- Offen: Tests
+- Offen: Optimierungen
+- Offen: Deployment-Setup
 
 ---
 
-## 💻 Empfohlene IDE-Setup
+## Empfohlene IDE-Setup
 
 - **VSCode** mit Extensions:
   - Volar (Vue Language Features)
@@ -296,7 +296,7 @@ npm run dev
 
 ---
 
-## 🎓 Lernmaterialien
+## Lernmaterialien
 
 Die `README.md` enthält ausführliche Erklärungen zu:
 

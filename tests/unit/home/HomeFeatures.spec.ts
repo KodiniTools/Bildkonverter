@@ -27,10 +27,10 @@ describe('HomeView: Landingpage', () => {
     i18n.global.locale.value = 'de';
   });
 
-  it('zeigt sechs Funktionskarten mit Symbol in der Reihenfolge des Textentwurfs', () => {
+  it('zeigt sechs Funktionskarten ohne Symbol in der Reihenfolge des Textentwurfs', () => {
     const cards = mountHome().findAll('.feature-card');
     expect(cards).toHaveLength(6);
-    cards.forEach((card) => expect(card.find('.feature-icon svg').exists()).toBe(true));
+    cards.forEach((card) => expect(card.find('svg, i').exists()).toBe(false));
     expect(cards.map((c) => c.find('h3').text())).toEqual([
       'Format-Konvertierung',
       'KI-Hintergrundentfernung',

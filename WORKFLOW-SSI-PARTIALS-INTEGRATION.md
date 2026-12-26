@@ -202,11 +202,11 @@ App.vue: watch(settings.locale) (Zeile 212)
           │
           ▼
 Ergebnis:
-  ✓ Vue-Komponenten:  $t() liefert englische Texte (reaktiv)
-  ✓ SSI-Navigation:   data-nav-i18n Texte auf Englisch
-  ✓ SSI-Footer:       data-lang-en Texte sichtbar
-  ✓ SSI-Cookie-Banner: data-lang-en Texte sichtbar
-  ✓ Kein Page-Reload!
+  Vue-Komponenten:  $t() liefert englische Texte (reaktiv)
+  SSI-Navigation:   data-nav-i18n Texte auf Englisch
+  SSI-Footer:       data-lang-en Texte sichtbar
+  SSI-Cookie-Banner: data-lang-en Texte sichtbar
+  Kein Page-Reload!
 ```
 
 ### 1.5 Externe Navigation: Hoehenanpassung

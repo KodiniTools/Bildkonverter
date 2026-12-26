@@ -42,8 +42,8 @@ done
 
 GREEN='\033[0;32m'; RED='\033[0;31m'; CYAN='\033[0;36m'; NC='\033[0m'
 step() { printf "\n${CYAN}==> %s${NC}\n" "$*"; }
-ok()   { printf "${GREEN}  ✓ %s${NC}\n" "$*"; }
-die()  { printf "${RED}  ✗ %s${NC}\n" "$*" >&2; exit 1; }
+ok()   { printf "${GREEN}  OK: %s${NC}\n" "$*"; }
+die()  { printf "${RED}  FEHLER: %s${NC}\n" "$*" >&2; exit 1; }
 
 case "$DOWNLOAD_DIR" in
   ""|"/"|"/var"|"/var/www") die "DOWNLOAD_DIR ist unsicher gesetzt: '$DOWNLOAD_DIR'" ;;

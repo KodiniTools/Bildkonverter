@@ -19,22 +19,24 @@
           style="display: none"
           @change="handleFileSelect"
         />
-        <AppIcon name="cloud-upload-alt" :size="32" />
         <h2>{{ $t(`conversion.${pair}.cta`) }}</h2>
         <p>{{ conversion.from }}-{{ $t('conversion.widget.dropHint') }}</p>
-        <span class="upload-formats">{{ conversion.from }} → {{ conversion.to }}</span>
+        <span class="upload-formats"
+          >{{ conversion.from }} {{ $t('home.conversions.to') }} {{ conversion.to }}</span
+        >
       </div>
 
       <!-- Processing State -->
       <div v-else-if="isConverting" class="processing-state">
         <div class="spinner-large"></div>
         <p>{{ $t('conversion.widget.converting') }}</p>
-        <p class="processing-detail">{{ conversion.from }} → {{ conversion.to }}</p>
+        <p class="processing-detail">
+          {{ conversion.from }} {{ $t('home.conversions.to') }} {{ conversion.to }}
+        </p>
       </div>
 
       <!-- Error State -->
       <div v-else-if="conversionError" class="error-state">
-        <AppIcon name="exclamation-triangle" :size="40" />
         <p>{{ conversionError }}</p>
         <button class="btn btn-primary" @click="resetConverter">
           {{ $t('conversion.widget.tryAgain') }}
@@ -50,9 +52,6 @@
               <img :src="sourcePreview ?? undefined" :alt="sourceFile.name" />
               <span class="preview-size">{{ formatSize(sourceFile.size) }}</span>
             </div>
-            <div class="preview-arrow">
-              <AppIcon name="arrow-right" :size="20" />
-            </div>
             <div class="preview-item">
               <span class="preview-label">{{ conversion.to }}</span>
               <img :src="convertedUrl ?? undefined" :alt="outputFilename" />
@@ -63,11 +62,9 @@
 
         <div class="result-actions">
           <button class="btn btn-primary btn-large" @click="downloadResult">
-            <AppIcon name="download" />
             {{ $t('conversion.widget.download') }} ({{ conversion.to }})
           </button>
           <button class="btn btn-secondary btn-large" @click="resetConverter">
-            <AppIcon name="redo" />
             {{ $t('conversion.widget.convertAnother') }}
           </button>
         </div>
@@ -76,7 +73,6 @@
 
     <div class="widget-footer">
       <router-link :to="{ name: 'batch' }" class="batch-link">
-        <AppIcon name="images" />
         {{ $t('conversion.batchCta') }}
       </router-link>
     </div>
@@ -86,7 +82,6 @@
 <script setup lang="ts">
 import { ref, toRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import AppIcon from '@/components/ui/AppIcon.vue';
 import { isImageFile, formatSize } from '@/utils/fileUtils';
 import {
   useFormatConverter,
@@ -190,28 +185,6 @@ function handleDrop(event: DragEvent) {
   &.drag-over {
     border-color: var(--ds-accent);
     background: var(--ds-accent-soft);
-
-    .app-icon {
-      background: var(--ds-accent);
-      color: var(--ds-on-accent);
-    }
-  }
-
-  // Icon im runden Feld (p-3, rounded-full)
-  .app-icon {
-    box-sizing: content-box;
-    padding: var(--ds-space-3);
-    margin-bottom: var(--ds-space-2);
-    border-radius: 50%;
-    background: var(--ds-surface-2);
-    color: var(--ds-text-2);
-    transition:
-      background-color var(--ds-duration) var(--ds-ease),
-      color var(--ds-duration) var(--ds-ease);
-  }
-
-  &:hover:not(.drag-over) .app-icon {
-    background: var(--ds-surface-3);
   }
 
   h2 {
@@ -284,11 +257,6 @@ function handleDrop(event: DragEvent) {
   padding: var(--ds-space-12) var(--ds-space-6);
   text-align: center;
 
-  .app-icon {
-    color: var(--ds-danger);
-    margin-bottom: var(--ds-space-4);
-  }
-
   p {
     font-size: var(--ds-text-md);
     color: var(--ds-danger);
@@ -339,15 +307,6 @@ function handleDrop(event: DragEvent) {
     margin-top: var(--ds-space-1);
     font-size: var(--ds-text-sm);
     color: var(--ds-text-2);
-  }
-}
-
-.preview-arrow {
-  display: flex;
-  color: var(--ds-text-3);
-
-  @media (max-width: 500px) {
-    transform: rotate(90deg);
   }
 }
 

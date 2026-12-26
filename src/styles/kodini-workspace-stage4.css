@@ -92,10 +92,6 @@
   border-radius: var(--ds-radius-lg);
 }
 
-#app .format-conversion-view .preview-arrow {
-  align-self: center;
-}
-
 @media (max-width: 500px) {
   #app .format-conversion-view .preview-item {
     width: 100%;

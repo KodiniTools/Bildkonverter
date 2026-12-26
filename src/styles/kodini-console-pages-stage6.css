@@ -84,7 +84,7 @@
   padding: 40px 24px;
 }
 
-#app .gallery-view .page-header :is(h1, p, .app-icon),
+#app .gallery-view .page-header :is(h1, p),
 #app .guide-view .hero-section :is(h1, .subtitle, .hero-content) {
   color: var(--eq-plate-text);
 }
@@ -257,10 +257,6 @@
   color: var(--eq-console-muted);
 }
 
-#app .gallery-view .paste-hint .app-icon {
-  color: var(--eq-console-gold);
-}
-
 /* ---------- Galerie: Display mit Raster ---------- */
 #app .gallery-view :is(.gallery-grid, .empty-state) {
   padding: 14px;
@@ -285,10 +281,6 @@
 
 #app .gallery-view .empty-state :is(p, .empty-state__shortcut) {
   color: var(--eq-console-muted);
-}
-
-#app .gallery-view .empty-state__icon {
-  color: var(--eq-console-gold);
 }
 
 /* Bildkarten als „Bildschirm“-Module */
@@ -332,10 +324,6 @@
 #app .gallery-view :is(.gallery-card__meta, .gallery-card__date) {
   color: var(--eq-console-muted);
   font-variant-numeric: tabular-nums;
-}
-
-#app .gallery-view :is(.gallery-card__meta, .gallery-card__date) .app-icon {
-  color: var(--eq-console-muted);
 }
 
 /* ---------- Anleitung: Abschnitte als „Bildschirm“-Module ---------- */
@@ -422,30 +410,6 @@
 /* Schaubilder: Display mit Raster */
 #app .guide-view .visual-card {
   background: var(--eq-lcd-grid), var(--eq-lcd-bg);
-}
-
-/* Symbolfelder: kleine Konsolen-Tasten mit goldenem Symbol */
-#app
-  .guide-view
-  :is(
-    .section-icon,
-    .feature-card-icon,
-    .filter-icon,
-    .preset-icon,
-    .transform-icon,
-    .gesture-icon,
-    .privacy-icon,
-    .settings-option-icon,
-    .visual-icon-large
-  ) {
-  border: 1px solid var(--eq-console-btn-border);
-  background: var(--eq-console-btn);
-  color: var(--eq-console-gold);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-#app .guide-view .feature-list-item .app-icon {
-  color: var(--eq-console-gold);
 }
 
 #app .guide-view .step-line {

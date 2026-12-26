@@ -60,11 +60,11 @@
         </button>
       </div>
       <div class="gallery-card__meta">
-        <span><AppIcon name="expand-arrows-alt" /> {{ image.width }} × {{ image.height }}</span>
-        <span><AppIcon name="file" /> {{ formatSize(image.size) }}</span>
+        <span>{{ image.width }} × {{ image.height }}</span>
+        <span>{{ formatSize(image.size) }}</span>
       </div>
       <div class="gallery-card__date">
-        <AppIcon name="clock" /> {{ formatDateTime(image.uploadedAt) }}
+        {{ formatDateTime(image.uploadedAt) }}
       </div>
     </div>
   </div>
@@ -317,10 +317,6 @@ const emit = defineEmits<{
       display: flex;
       align-items: center;
       gap: var(--ds-space-1);
-
-      .app-icon {
-        color: var(--ds-text-3);
-      }
     }
   }
 

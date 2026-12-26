@@ -242,6 +242,7 @@ const en: LocaleMessages = {
     batchLink: 'convert multiple images',
     conversions: {
       title: 'Popular Conversions',
+      to: 'to',
       subtitle: 'Choose your format – fast and free',
     },
     faq: {
@@ -1138,7 +1139,7 @@ const en: LocaleMessages = {
     },
     confirmDelete: 'Do you really want to delete "{name}"?',
     confirmDeleteAll:
-      '⚠️ WARNING: Do you really want to delete ALL {count} {images} from the gallery?\n\nThis action cannot be undone!',
+      'WARNING: Do you really want to delete ALL {count} {images} from the gallery?\n\nThis action cannot be undone!',
     uploadError: 'Error uploading {name}',
     tooltips: {
       deleteAll: 'Delete all images from the gallery',

@@ -23,7 +23,7 @@ afterEach(() => {
 describe('ConversionWidget', () => {
   it('zeigt die Ablage mit Formatangabe und den Batch-Link', () => {
     wrapper = mount(ConversionWidget, { props: { pair: 'png-zu-webp', conversion }, global });
-    expect(wrapper.get('.upload-formats').text()).toBe('PNG → WebP');
+    expect(wrapper.get('.upload-formats').text()).toBe('PNG zu WebP');
     expect(wrapper.get('input[type="file"]').attributes('accept')).toBe('image/*,.avif,.tiff,.tif');
     expect(wrapper.getComponent(RouterLinkStub).props('to')).toEqual({ name: 'batch' });
   });
@@ -85,6 +85,6 @@ describe('Abschnitte', () => {
       name: 'format-conversion',
       params: { pair: 'jpg-zu-png' },
     });
-    expect(links[0]!.text()).toBe('PNG → WebP');
+    expect(links[0]!.text()).toBe('PNG zu WebP');
   });
 });

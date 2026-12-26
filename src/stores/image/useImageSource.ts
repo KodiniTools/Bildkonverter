@@ -18,7 +18,7 @@ export function useImageSource(ctx: ImageStoreContext) {
       willReadFrequently: true,
       alpha: true,
     });
-    logger.log('✅ Canvas initialisiert');
+    logger.log('Canvas initialisiert');
   }
 
   /** Passt Canvas-Größe an */

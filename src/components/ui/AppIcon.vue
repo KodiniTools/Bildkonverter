@@ -15,11 +15,10 @@
  * Icon im Lucide-Stil (Design-System v2): Outline, 24-px-Raster,
  * stroke-width 1.75, erbt currentColor. 16 px in Controls, 20 px freistehend.
  *
- * `name` akzeptiert die bisherigen Font-Awesome-Namen ('crop', 'fa-crop',
- * 'fas fa-crop', optional mit 'fa-spin').
+ * `name` ist ein Schlüssel aus iconMap ('crop', 'download' …); 'spinner' dreht sich.
  */
 import { computed } from 'vue';
-import { iconMap, parseIconName } from './iconMap';
+import { iconMap } from './iconMap';
 import { logger } from '@/utils/logger';
 
 // size: Lucide typisiert nur number, setzt den Wert aber unverändert als
@@ -31,17 +30,15 @@ const props = defineProps({
   spin: { type: Boolean, default: false },
 });
 
-const parsed = computed(() => parseIconName(props.name));
-
 const icon = computed(() => {
   const found = (iconMap as Partial<Record<string, (typeof iconMap)[keyof typeof iconMap]>>)[
-    parsed.value.key
+    props.name
   ];
-  if (!found && parsed.value.key) logger.warn(`AppIcon: unbekanntes Icon "${props.name}"`);
+  if (!found && props.name) logger.warn(`AppIcon: unbekanntes Icon "${props.name}"`);
   return found || null;
 });
 
-const spinning = computed(() => props.spin || parsed.value.spin);
+const spinning = computed(() => props.spin || props.name === 'spinner');
 </script>
 
 <style scoped>

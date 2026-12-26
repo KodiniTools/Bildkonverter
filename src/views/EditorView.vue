@@ -956,7 +956,7 @@ async function loadImage(
 
   // Prüfe ob canvas bereit ist
   if (!canvas.value) {
-    logger.warn('⚠️ Canvas noch nicht initialisiert, warte...');
+    logger.warn('Canvas noch nicht initialisiert, warte...');
     setTimeout(() => loadImage(img, { previousSize }), 50);
     return;
   }
@@ -1049,7 +1049,7 @@ async function resetFilters() {
   resetHistory();
   saveHistory();
 
-  logger.log('✅ Bild auf Originalzustand zurückgesetzt');
+  logger.log('Bild auf Originalzustand zurückgesetzt');
 
   if (window.$toast) {
     window.$toast.success(t('toast.editor.imageReset', 'Bild zurückgesetzt'));
@@ -1140,7 +1140,7 @@ async function clearImage() {
     fileInput.value.value = '';
   }
 
-  logger.log('🗑️ Bild erfolgreich gelöscht');
+  logger.log('Bild erfolgreich gelöscht');
   if (window.$toast) {
     window.$toast.success(t('toast.editor.imageDeleted'));
   }
@@ -1561,9 +1561,9 @@ onMounted(async () => {
       renderImage();
       updateImageInfo();
       saveHistory('Collage geladen');
-      logger.log(`✅ Collage-Modus aktiviert mit ${imageStore.imageLayerCount} Layern`);
+      logger.log(`Collage-Modus aktiviert mit ${imageStore.imageLayerCount} Layern`);
     } else {
-      logger.error('❌ Canvas nicht gefunden im Collage-Modus');
+      logger.error('Canvas nicht gefunden im Collage-Modus');
     }
     return;
   }
@@ -1669,7 +1669,7 @@ watch(
   async (newId, oldId) => {
     // Nur laden wenn sich die ID geändert hat und eine neue ID vorhanden ist
     if (newId && newId !== oldId) {
-      logger.log('🔄 Galerie-Bild-ID geändert:', newId);
+      logger.log('Galerie-Bild-ID geändert:', newId);
       await loadGalleryImage(galleryIdOf(newId), t);
     }
   }

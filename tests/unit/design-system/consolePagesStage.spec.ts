@@ -66,7 +66,7 @@ describe.each([
       4.5
     );
     expect(flat).toMatch(
-      /#app \.gallery-view \.page-header :is\(h1, p, \.app-icon\), #app \.guide-view \.hero-section :is\(h1, \.subtitle, \.hero-content\) \{ color: var\(--eq-plate-text\); \}/
+      /#app \.gallery-view \.page-header :is\(h1, p\), #app \.guide-view \.hero-section :is\(h1, \.subtitle, \.hero-content\) \{ color: var\(--eq-plate-text\); \}/
     );
   });
 

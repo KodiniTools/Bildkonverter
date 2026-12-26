@@ -24,7 +24,7 @@
           unit="px"
           :default-value="10"
           :label="$t('transform.shadow.offsetX', 'X-Versatz')"
-          icon="fas fa-arrows-alt-h"
+          icon="arrows-alt-h"
           @update:model-value="$emit('update:shadow-offset-x', $event)"
           @commit="$emit('commit-transform')"
         />
@@ -39,7 +39,7 @@
           unit="px"
           :default-value="10"
           :label="$t('transform.shadow.offsetY', 'Y-Versatz')"
-          icon="fas fa-arrows-alt-v"
+          icon="arrows-alt-v"
           @update:model-value="$emit('update:shadow-offset-y', $event)"
           @commit="$emit('commit-transform')"
         />
@@ -54,7 +54,7 @@
           unit="px"
           :default-value="20"
           :label="$t('transform.shadow.blur', 'Weichzeichner')"
-          icon="fas fa-adjust"
+          icon="adjust"
           @update:model-value="$emit('update:shadow-blur', $event)"
           @commit="$emit('commit-transform')"
         />
@@ -69,7 +69,7 @@
           unit="%"
           :default-value="50"
           :label="$t('transform.shadow.opacity', 'Deckkraft')"
-          icon="fas fa-eye"
+          icon="eye"
           @update:model-value="$emit('update:shadow-opacity', $event)"
           @commit="$emit('commit-transform')"
         />

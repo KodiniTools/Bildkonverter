@@ -122,7 +122,7 @@ export const useSettingsStore = defineStore('settings', () => {
     localStorage.setItem('theme', newTheme);
     localStorage.setItem('bildkonverter-theme', newTheme);
 
-    logger.log(`🎨 Theme geändert: ${newTheme}`);
+    logger.log(`Theme geändert: ${newTheme}`);
   }
 
   /**
@@ -153,9 +153,7 @@ export const useSettingsStore = defineStore('settings', () => {
     localStorage.setItem('locale', newLocale);
     localStorage.setItem('bildkonverter-locale', newLocale);
 
-    logger.log(
-      `🌍 Sprache geändert: ${newLocale}, i18n.global.locale: ${i18n.global.locale.value}`
-    );
+    logger.log(`Sprache geändert: ${newLocale}, i18n.global.locale: ${i18n.global.locale.value}`);
   }
 
   /**
@@ -178,7 +176,7 @@ export const useSettingsStore = defineStore('settings', () => {
     performanceMode.value = mode;
     localStorage.setItem('bildkonverter-performance', mode);
 
-    logger.log(`⚡ Performance-Modus: ${mode}`);
+    logger.log(`Performance-Modus: ${mode}`);
   }
 
   /**
@@ -265,7 +263,7 @@ export const useSettingsStore = defineStore('settings', () => {
   function setDebugMode(enabled: boolean): void {
     debugMode.value = enabled;
     document.body.classList.toggle('debug-mode', enabled);
-    logger.log(`🐛 Debug-Modus: ${enabled ? 'aktiviert' : 'deaktiviert'}`);
+    logger.log(`Debug-Modus: ${enabled ? 'aktiviert' : 'deaktiviert'}`);
   }
 
   function toggleDebugMode(): void {
@@ -348,7 +346,7 @@ export const useSettingsStore = defineStore('settings', () => {
     setToastDuration(3000);
     setToastPosition('top-right');
 
-    logger.log('🔄 Alle Einstellungen zurückgesetzt');
+    logger.log('Alle Einstellungen zurückgesetzt');
   }
 
   /**
@@ -393,9 +391,9 @@ export const useSettingsStore = defineStore('settings', () => {
       if (settings.toastDuration) setToastDuration(settings.toastDuration);
       if (settings.toastPosition) setToastPosition(settings.toastPosition);
 
-      logger.log('✅ Einstellungen importiert');
+      logger.log('Einstellungen importiert');
     } catch (error) {
-      logger.error('❌ Fehler beim Import der Einstellungen:', error);
+      logger.error('Fehler beim Import der Einstellungen:', error);
       throw error;
     }
   }
@@ -419,7 +417,7 @@ export const useSettingsStore = defineStore('settings', () => {
   // Das stellt sicher, dass i18n und Store von Anfang an synchron sind
   i18n.global.locale.value = locale.value;
   document.documentElement.setAttribute('lang', locale.value);
-  logger.log(`🌍 Store initialisiert mit Sprache: ${locale.value}`);
+  logger.log(`Store initialisiert mit Sprache: ${locale.value}`);
 
   // ===== RETURN =====
   return {
