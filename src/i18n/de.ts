@@ -1234,6 +1234,13 @@ const de = {
       },
       subtitle: 'In nur drei einfachen Schritten zum perfekten Bild',
     },
+    video: {
+      title: 'Video-Tutorial',
+      description: 'So funktioniert der Bildkonverter, im Video gezeigt.',
+      play: 'Video abspielen',
+      watchOnYoutube: 'Auf YouTube ansehen',
+      privacy: 'Erst beim Abspielen wird eine Verbindung zu YouTube aufgebaut.',
+    },
     upload: {
       title: 'Bilder hochladen',
       description: 'Es gibt mehrere Wege, ein Bild in den Editor zu laden:',

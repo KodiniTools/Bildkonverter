@@ -47,6 +47,21 @@
       </div>
     </section>
 
+    <!-- Video Tutorial Section -->
+    <section id="video-tutorial" class="section section-white">
+      <div class="section-container">
+        <GuideSectionHeader
+          :title="$t('guide.video.title')"
+          :description="$t('guide.video.description')"
+        />
+        <GuideVideo
+          video-id="1chx34Z2Ajg"
+          title="Bildkonverter (Tutorial)"
+          poster="tutorial-bildkonverter-video"
+        />
+      </div>
+    </section>
+
     <!-- Upload Section -->
     <section class="section section-gradient">
       <div class="section-container">
@@ -408,6 +423,7 @@
 
 <script setup lang="ts">
 import GuideSectionHeader from '@/components/guide/GuideSectionHeader.vue';
+import GuideVideo from '@/components/guide/GuideVideo.vue';
 import { FORMAT_INFO, SUPPORTED_FORMATS } from '@/utils/formatInfo';
 
 // Exportformate aus der Format-Liste des Editors; jpg und tif sind nur zweite Schreibweisen.
