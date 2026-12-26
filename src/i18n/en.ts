@@ -1229,6 +1229,13 @@ const en: LocaleMessages = {
       },
       subtitle: 'The perfect image in just three easy steps',
     },
+    video: {
+      title: 'Video tutorial',
+      description: 'See how the image converter works on video.',
+      play: 'Play video',
+      watchOnYoutube: 'Watch on YouTube',
+      privacy: 'A connection to YouTube is only made when you play the video.',
+    },
     upload: {
       title: 'Upload Images',
       description: 'There are several ways to load an image into the editor:',
