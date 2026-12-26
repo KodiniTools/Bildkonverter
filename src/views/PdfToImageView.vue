@@ -5,7 +5,6 @@
       <h1>{{ $t('pdf.title') }}</h1>
       <p class="lead">{{ $t('pdf.description') }}</p>
       <p class="privacy">
-        <AppIcon name="shield-alt" :size="18" />
         {{ $t('pdf.privacy') }}
       </p>
     </section>
@@ -31,7 +30,6 @@
       @dragleave="dragging = false"
       @drop.prevent="onDrop"
     >
-      <AppIcon name="upload" :size="32" />
       <span>{{ loading ? $t('pdf.loading') : $t('pdf.drop') }}</span>
     </button>
 
@@ -57,7 +55,6 @@
     <template v-if="doc && file">
       <div class="file-bar">
         <p class="file-bar__name">
-          <AppIcon name="file-image" :size="18" />
           <span>{{ file.name }}</span>
         </p>
         <span class="muted">
@@ -147,7 +144,6 @@
           data-testid="pdf-download"
           @click="download"
         >
-          <template #icon><AppIcon name="download" :size="18" /></template>
           {{
             exporting
               ? $t('pdf.exporting', { done: progress, total: selectedCount })
@@ -495,11 +491,6 @@ onBeforeUnmount(() => {
     margin: var(--ds-space-3) 0 0;
     font-size: var(--ds-text-md);
     color: var(--ds-text-2);
-
-    :deep(svg) {
-      flex-shrink: 0;
-      color: var(--ds-link);
-    }
   }
 }
 
@@ -538,10 +529,6 @@ onBeforeUnmount(() => {
   border-radius: var(--ds-radius-lg);
   cursor: pointer;
   transition: border-color var(--ds-duration) var(--ds-ease);
-
-  :deep(svg) {
-    color: var(--ds-link);
-  }
 
   &:hover,
   &--drag {
@@ -613,11 +600,6 @@ onBeforeUnmount(() => {
     margin: 0;
     color: var(--ds-text);
     overflow-wrap: anywhere;
-
-    :deep(svg) {
-      flex-shrink: 0;
-      color: var(--ds-link);
-    }
   }
 }
 

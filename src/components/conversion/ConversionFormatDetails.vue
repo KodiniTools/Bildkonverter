@@ -6,8 +6,8 @@
         <h3>{{ conversion.from }}</h3>
         <p>{{ $t(`conversion.formats.${conversion.from.toLowerCase()}.info`) }}</p>
       </div>
-      <div class="conversion-arrow">
-        <AppIcon name="arrow-right" :size="20" />
+      <div class="conversion-to">
+        {{ $t('home.conversions.to') }}
       </div>
       <div class="format-box target">
         <h3>{{ conversion.to }}</h3>
@@ -19,7 +19,6 @@
 </template>
 
 <script setup lang="ts">
-import AppIcon from '@/components/ui/AppIcon.vue';
 import type { ConversionPair } from '@/composables/conversion/useFormatConverter';
 
 defineProps<{
@@ -78,13 +77,8 @@ defineProps<{
   }
 }
 
-.conversion-arrow {
-  display: flex;
-  color: var(--ds-text-3);
-
-  @media (max-width: 600px) {
-    transform: rotate(90deg);
-  }
+.conversion-to {
+  color: var(--ds-text-2);
 }
 
 .advantage-text {

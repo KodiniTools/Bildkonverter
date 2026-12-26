@@ -12,7 +12,6 @@ export interface FormatInfo {
   requiresBackend: boolean;
   maxSize: string;
   recommended: string;
-  icon: string;
 }
 
 /**
@@ -28,7 +27,6 @@ export const FORMAT_INFO = {
     requiresBackend: false,
     maxSize: '500MB',
     recommended: 'Logos, UI, Screenshots',
-    icon: '🖼️',
   },
   jpeg: {
     name: 'JPEG',
@@ -39,7 +37,6 @@ export const FORMAT_INFO = {
     requiresBackend: false,
     maxSize: '500MB',
     recommended: 'Photos, Images',
-    icon: '📷',
   },
   jpg: {
     name: 'JPG',
@@ -50,7 +47,6 @@ export const FORMAT_INFO = {
     requiresBackend: false,
     maxSize: '500MB',
     recommended: 'Photos, Images',
-    icon: '📷',
   },
   webp: {
     name: 'WebP',
@@ -61,7 +57,6 @@ export const FORMAT_INFO = {
     requiresBackend: false,
     maxSize: '500MB',
     recommended: 'Web, modern browsers',
-    icon: '🌐',
   },
   avif: {
     name: 'AVIF',
@@ -73,7 +68,6 @@ export const FORMAT_INFO = {
     requiresBackend: true,
     maxSize: '500MB',
     recommended: 'Websites, fast loading',
-    icon: '🚀',
   },
   tiff: {
     name: 'TIFF',
@@ -84,7 +78,6 @@ export const FORMAT_INFO = {
     requiresBackend: true,
     maxSize: '1GB',
     recommended: 'Print, Archiving',
-    icon: '📄',
   },
   tif: {
     name: 'TIF',
@@ -95,7 +88,6 @@ export const FORMAT_INFO = {
     requiresBackend: true,
     maxSize: '1GB',
     recommended: 'Print, Archiving',
-    icon: '📄',
   },
   // HEIF/HEIC ist bewusst kein Ausgabeformat: Der Server kann kein HEVC
   // (Patente), er lieferte AV1-Daten mit der Endung .heif. Dafür gibt es AVIF.
@@ -110,7 +102,6 @@ export const FORMAT_INFO = {
     requiresBackend: true,
     maxSize: '500MB',
     recommended: 'Compatibility, Retro',
-    icon: '🎨',
   },
   pdf: {
     name: 'PDF',
@@ -121,7 +112,6 @@ export const FORMAT_INFO = {
     requiresBackend: false,
     maxSize: '500MB',
     recommended: 'Documents, Print',
-    icon: '📑',
   },
   svg: {
     name: 'SVG',
@@ -132,7 +122,6 @@ export const FORMAT_INFO = {
     requiresBackend: true,
     maxSize: '100MB',
     recommended: 'Logos, Icons, Web Graphics',
-    icon: '✏️',
   },
 } satisfies Record<string, FormatInfo>;
 

@@ -185,8 +185,8 @@ liegen dann nur ungenutzt im Webroot).
 ### Icons
 
 Die App bringt ihre Icons selbst mit (Lucide über `src/components/ui/AppIcon.vue`,
-im Bundle). Font Awesome vom Domain-Root (`/fontawesome/css/…`) wird nicht mehr
-eingebunden.
+im Bundle). Start- und Unterseiten zeigen keine Deko-Symbole, nur
+der Editor und reine Symbol-Buttons nutzen Icons.
 
 ---
 

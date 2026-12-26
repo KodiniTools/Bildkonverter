@@ -8,18 +8,15 @@
       </div>
       <div class="hero-content">
         <div class="hero-badge">
-          <AppIcon name="book-open" />
           <span>{{ $t('guide.badge') || 'Benutzerhandbuch' }}</span>
         </div>
         <h1>{{ $t('guide.title') }}</h1>
         <p class="subtitle">{{ $t('guide.subtitle') }}</p>
         <div class="hero-cta">
           <router-link to="/editor" class="btn-hero-primary">
-            <AppIcon name="rocket" />
             {{ $t('guide.cta.button') }}
           </router-link>
           <a href="#quick-start" class="btn-hero-secondary">
-            <AppIcon name="arrow-down" />
             {{ $t('guide.quickStart.title') }}
           </a>
         </div>
@@ -30,7 +27,6 @@
     <section id="quick-start" class="section section-white">
       <div class="section-container">
         <GuideSectionHeader
-          icon="fas fa-play-circle"
           :title="$t('guide.quickStart.title')"
           :description="
             $t('guide.quickStart.subtitle') || 'In nur drei einfachen Schritten zum perfekten Bild'
@@ -57,9 +53,6 @@
         <div class="section-grid section-grid-reverse">
           <div class="section-visual">
             <div class="visual-card">
-              <div class="visual-icon-large">
-                <AppIcon name="cloud-upload-alt" :size="32" />
-              </div>
               <div class="format-badges-circle">
                 <span
                   v-for="format in ['PNG', 'JPEG', 'WebP', 'AVIF', 'GIF', 'TIFF']"
@@ -71,18 +64,11 @@
             </div>
           </div>
           <div class="section-text">
-            <GuideSectionHeader
-              icon="fas fa-upload"
-              :title="$t('guide.upload.title')"
-              align="left"
-            />
+            <GuideSectionHeader :title="$t('guide.upload.title')" align="left" />
             <p class="section-intro">{{ $t('guide.upload.description') }}</p>
             <div class="feature-cards">
-              <div v-for="(method, key) in uploadMethods" :key="key" class="feature-card">
-                <div class="feature-card-icon">
-                  <AppIcon :name="method.icon" :size="20" />
-                </div>
-                <span>{{ $t(`guide.upload.methods.${key}`) }}</span>
+              <div v-for="method in uploadMethods" :key="method" class="feature-card">
+                <span>{{ $t(`guide.upload.methods.${method}`) }}</span>
               </div>
             </div>
           </div>
@@ -94,15 +80,11 @@
     <section class="section section-white">
       <div class="section-container">
         <GuideSectionHeader
-          icon="fas fa-sliders-h"
           :title="$t('guide.filters.title')"
           :description="$t('guide.filters.description')"
         />
         <div class="filters-grid">
           <div v-for="filter in filters" :key="filter.key" class="filter-card">
-            <div class="filter-icon">
-              <AppIcon :name="filter.icon" :size="20" />
-            </div>
             <h3>{{ $t(`guide.filters.${filter.key}.title`) }}</h3>
             <p>{{ $t(`guide.filters.${filter.key}.description`) }}</p>
           </div>
@@ -114,21 +96,16 @@
     <section class="section section-dark">
       <div class="section-container">
         <GuideSectionHeader
-          icon="fas fa-magic"
           :title="$t('guide.presets.title')"
           :description="$t('guide.presets.description')"
           light
         />
         <div class="presets-showcase">
           <div v-for="preset in presets" :key="preset" class="preset-card">
-            <div class="preset-icon"><AppIcon :name="getPresetIcon(preset)" :size="20" /></div>
             <span class="preset-name">{{ $t(`presets.${preset}`) }}</span>
           </div>
         </div>
         <div class="tip-box tip-box-light">
-          <div class="tip-icon">
-            <AppIcon name="lightbulb" :size="20" />
-          </div>
           <p>{{ $t('guide.presets.tip') }}</p>
         </div>
       </div>
@@ -139,11 +116,7 @@
       <div class="section-container">
         <div class="section-grid">
           <div class="section-text">
-            <GuideSectionHeader
-              icon="fas fa-crop-alt"
-              :title="$t('guide.crop.title')"
-              align="left"
-            />
+            <GuideSectionHeader :title="$t('guide.crop.title')" align="left" />
             <p class="section-intro">{{ $t('guide.crop.description') }}</p>
             <ol class="numbered-steps">
               <li v-for="step in 4" :key="step">
@@ -172,15 +145,11 @@
     <section class="section section-gradient">
       <div class="section-container">
         <GuideSectionHeader
-          icon="fas fa-sync-alt"
           :title="$t('guide.transform.title')"
           :description="$t('guide.transform.description')"
         />
         <div class="transform-grid">
           <div v-for="transform in transforms" :key="transform.key" class="transform-card">
-            <div class="transform-icon">
-              <AppIcon :name="transform.icon" :size="20" />
-            </div>
             <h3>{{ $t(`guide.transform.${transform.key}.title`) }}</h3>
             <p>{{ $t(`guide.transform.${transform.key}.description`) }}</p>
           </div>
@@ -198,25 +167,20 @@
                 <span class="preview-text">Aa</span>
               </div>
               <div class="text-options">
-                <span class="text-option"><AppIcon name="bold" /></span>
-                <span class="text-option"><AppIcon name="italic" /></span>
-                <span class="text-option"><AppIcon name="palette" /></span>
+                <span class="text-option text-option--bold">B</span>
+                <span class="text-option text-option--italic">I</span>
               </div>
             </div>
           </div>
           <div class="section-text">
-            <GuideSectionHeader icon="fas fa-font" :title="$t('guide.text.title')" align="left" />
+            <GuideSectionHeader :title="$t('guide.text.title')" align="left" />
             <p class="section-intro">{{ $t('guide.text.description') }}</p>
             <div class="feature-list-grid">
               <div v-for="feature in textFeatures" :key="feature.key" class="feature-list-item">
-                <AppIcon :name="feature.icon" />
                 <span>{{ $t(`guide.text.features.${feature.key}`) }}</span>
               </div>
             </div>
             <div class="tip-box">
-              <div class="tip-icon">
-                <AppIcon name="lightbulb" :size="20" />
-              </div>
               <p>{{ $t('guide.text.tip') }}</p>
             </div>
           </div>
@@ -229,17 +193,10 @@
       <div class="section-container">
         <div class="section-grid">
           <div class="section-text">
-            <GuideSectionHeader
-              icon="fas fa-expand-arrows-alt"
-              :title="$t('guide.resize.title')"
-              align="left"
-            />
+            <GuideSectionHeader :title="$t('guide.resize.title')" align="left" />
             <p class="section-intro">{{ $t('guide.resize.description') }}</p>
             <div class="feature-cards feature-cards-column">
               <div v-for="feature in resizeFeatures" :key="feature.key" class="feature-card">
-                <div class="feature-card-icon">
-                  <AppIcon :name="feature.icon" :size="20" />
-                </div>
                 <span>{{ $t(`guide.resize.features.${feature.key}`) }}</span>
               </div>
             </div>
@@ -248,7 +205,6 @@
             <div class="visual-card visual-card-resize">
               <div class="resize-preview">
                 <div class="resize-box resize-box-small"></div>
-                <div class="resize-arrow"><AppIcon name="arrows-alt" :size="20" /></div>
                 <div class="resize-box resize-box-large"></div>
               </div>
             </div>
@@ -261,7 +217,6 @@
     <section class="section section-white">
       <div class="section-container">
         <GuideSectionHeader
-          icon="fas fa-download"
           :title="$t('guide.export.title')"
           :description="$t('guide.export.description')"
         />
@@ -280,7 +235,6 @@
                 :key="format"
                 class="format-badge format-badge-large"
               >
-                <AppIcon name="file-image" />
                 {{ format }}
               </span>
             </div>
@@ -301,15 +255,10 @@
             </div>
           </div>
           <div class="section-text">
-            <GuideSectionHeader
-              icon="fas fa-images"
-              :title="$t('guide.gallery.title')"
-              align="left"
-            />
+            <GuideSectionHeader :title="$t('guide.gallery.title')" align="left" />
             <p class="section-intro">{{ $t('guide.gallery.description') }}</p>
             <div class="feature-list-grid">
               <div v-for="feature in galleryFeatures" :key="feature.key" class="feature-list-item">
-                <AppIcon :name="feature.icon" />
                 <span>{{ $t(`guide.gallery.features.${feature.key}`) }}</span>
               </div>
             </div>
@@ -323,20 +272,14 @@
       <div class="section-container">
         <div class="section-grid">
           <div class="section-text">
-            <GuideSectionHeader
-              icon="fas fa-layer-group"
-              :title="$t('guide.collage.title')"
-              align="left"
-            />
+            <GuideSectionHeader :title="$t('guide.collage.title')" align="left" />
             <p class="section-intro">{{ $t('guide.collage.description') }}</p>
             <div class="feature-list-grid">
               <div v-for="feature in collageFeatures" :key="feature.key" class="feature-list-item">
-                <AppIcon :name="feature.icon" />
                 <span>{{ $t(`guide.collage.features.${feature.key}`) }}</span>
               </div>
             </div>
             <div class="tip-box" style="margin-top: var(--ds-space-5)">
-              <div class="tip-icon"><AppIcon name="lightbulb" :size="20" /></div>
               <p>{{ $t('guide.collage.tip') }}</p>
             </div>
           </div>
@@ -357,15 +300,11 @@
     <section class="section section-gradient">
       <div class="section-container">
         <GuideSectionHeader
-          icon="fas fa-mobile-alt"
           :title="$t('guide.mobile.title')"
           :description="$t('guide.mobile.description')"
         />
         <div class="gestures-grid">
           <div v-for="gesture in mobileGestures" :key="gesture.key" class="gesture-card">
-            <div class="gesture-icon">
-              <AppIcon :name="gesture.icon" :size="20" />
-            </div>
             <p>{{ $t(`guide.mobile.gestures.${gesture.key}`) }}</p>
           </div>
         </div>
@@ -379,29 +318,20 @@
           <div class="section-visual">
             <div class="visual-card visual-card-batch">
               <div class="batch-preview">
-                <div v-for="n in 3" :key="n" class="batch-item">
-                  <AppIcon name="file-image" :size="20" />
-                </div>
-                <div class="batch-arrow">
-                  <AppIcon name="arrow-right" :size="20" />
-                </div>
-                <div class="batch-zip">
-                  <AppIcon name="file-archive" :size="20" />
-                </div>
+                <div v-for="n in 3" :key="n" class="batch-item"></div>
+                <div class="batch-zip">ZIP</div>
               </div>
             </div>
           </div>
           <div class="section-text">
-            <GuideSectionHeader icon="fas fa-tasks" :title="$t('guide.batch.title')" align="left" />
+            <GuideSectionHeader :title="$t('guide.batch.title')" align="left" />
             <p class="section-intro">{{ $t('guide.batch.description') }}</p>
             <div class="feature-list-grid">
               <div v-for="feature in batchFeatures" :key="feature.key" class="feature-list-item">
-                <AppIcon :name="feature.icon" />
                 <span>{{ $t(`guide.batch.features.${feature.key}`) }}</span>
               </div>
             </div>
             <router-link to="/batch" class="section-link-btn">
-              <AppIcon name="arrow-right" />
               {{ $t('guide.batch.link') }}
             </router-link>
           </div>
@@ -413,16 +343,12 @@
     <section class="section section-dark">
       <div class="section-container">
         <GuideSectionHeader
-          icon="fas fa-shield-alt"
           :title="$t('guide.privacy.title')"
           :description="$t('guide.privacy.description')"
           light
         />
         <div class="privacy-grid">
           <div v-for="feature in privacyFeatures" :key="feature.key" class="privacy-card">
-            <div class="privacy-icon">
-              <AppIcon :name="feature.icon" :size="20" />
-            </div>
             <span>{{ $t(`guide.privacy.features.${feature.key}`) }}</span>
           </div>
         </div>
@@ -435,11 +361,7 @@
         <div class="dual-section-grid">
           <!-- History -->
           <div class="dual-section-card">
-            <GuideSectionHeader
-              icon="fas fa-history"
-              :title="$t('guide.history.title')"
-              align="left"
-            />
+            <GuideSectionHeader :title="$t('guide.history.title')" align="left" />
             <p class="section-intro">{{ $t('guide.history.description') }}</p>
             <div class="shortcuts-box">
               <div v-for="shortcut in historyShortcuts" :key="shortcut.label" class="shortcut-item">
@@ -455,17 +377,10 @@
           </div>
           <!-- Settings -->
           <div class="dual-section-card">
-            <GuideSectionHeader
-              icon="fas fa-cog"
-              :title="$t('guide.settings.title')"
-              align="left"
-            />
+            <GuideSectionHeader :title="$t('guide.settings.title')" align="left" />
             <p class="section-intro">{{ $t('guide.settings.description') }}</p>
             <div class="settings-options">
               <div v-for="option in settingsOptions" :key="option.key" class="settings-option">
-                <div class="settings-option-icon">
-                  <AppIcon :name="option.icon" :size="20" />
-                </div>
                 <span>{{ $t(`guide.settings.features.${option.key}`) }}</span>
               </div>
             </div>
@@ -484,7 +399,6 @@
         <h2>{{ $t('guide.cta.title') }}</h2>
         <p>{{ $t('guide.cta.description') }}</p>
         <router-link to="/editor" class="cta-button">
-          <AppIcon name="rocket" />
           {{ $t('guide.cta.button') }}
         </router-link>
       </div>
@@ -494,7 +408,6 @@
 
 <script setup lang="ts">
 import GuideSectionHeader from '@/components/guide/GuideSectionHeader.vue';
-import AppIcon from '@/components/ui/AppIcon.vue';
 import { FORMAT_INFO, SUPPORTED_FORMATS } from '@/utils/formatInfo';
 
 // Exportformate aus der Format-Liste des Editors; jpg und tif sind nur zweite Schreibweisen.
@@ -506,82 +419,68 @@ const exportFormats = SUPPORTED_FORMATS.filter(
 // die Namen kommen aus presets.<id>, damit Anleitung und Editor gleich heißen.
 const presets = ['normal', 'vivid', 'vintage', 'bw', 'dramatic', 'soft', 'warm', 'cold'];
 
-const uploadMethods = {
-  dragDrop: { icon: 'fas fa-mouse-pointer' },
-  fileSelect: { icon: 'fas fa-folder-open' },
-  clipboard: { icon: 'fas fa-clipboard' },
-  gallery: { icon: 'fas fa-images' },
-};
+const uploadMethods = ['dragDrop', 'fileSelect', 'clipboard', 'gallery'];
 
 const filters = [
-  { key: 'brightness', icon: 'fas fa-sun' },
-  { key: 'contrast', icon: 'fas fa-adjust' },
-  { key: 'saturation', icon: 'fas fa-palette' },
-  { key: 'grayscale', icon: 'fas fa-circle-half-stroke' },
-  { key: 'sepia', icon: 'fas fa-coffee' },
-  { key: 'sharpness', icon: 'fas fa-compress-arrows-alt' },
+  { key: 'brightness' },
+  { key: 'contrast' },
+  { key: 'saturation' },
+  { key: 'grayscale' },
+  { key: 'sepia' },
+  { key: 'sharpness' },
 ];
 
-const transforms = [
-  { key: 'rotate', icon: 'fas fa-redo' },
-  { key: 'flip', icon: 'fas fa-arrows-alt-h' },
-  { key: 'zoom', icon: 'fas fa-search-plus' },
-  { key: 'border', icon: 'fas fa-border-style' },
-];
+const transforms = [{ key: 'rotate' }, { key: 'flip' }, { key: 'zoom' }, { key: 'border' }];
 
 const textFeatures = [
-  { key: 'fontSize', icon: 'fas fa-text-height' },
-  { key: 'color', icon: 'fas fa-paint-brush' },
-  { key: 'fontFamily', icon: 'fas fa-font' },
-  { key: 'rotation', icon: 'fas fa-undo' },
-  { key: 'opacity', icon: 'fas fa-eye-dropper' },
-  { key: 'stroke', icon: 'fas fa-border-all' },
-  { key: 'shadow', icon: 'fas fa-cloud' },
+  { key: 'fontSize' },
+  { key: 'color' },
+  { key: 'fontFamily' },
+  { key: 'rotation' },
+  { key: 'opacity' },
+  { key: 'stroke' },
+  { key: 'shadow' },
 ];
 
-const resizeFeatures = [
-  { key: 'custom', icon: 'fas fa-ruler-combined' },
-  { key: 'aspectRatio', icon: 'fas fa-link' },
-  { key: 'presets', icon: 'fas fa-th-list' },
-];
+const resizeFeatures = [{ key: 'custom' }, { key: 'aspectRatio' }, { key: 'presets' }];
 
 const galleryFeatures = [
-  { key: 'upload', icon: 'fas fa-plus-circle' },
-  { key: 'preview', icon: 'fas fa-eye' },
-  { key: 'openEditor', icon: 'fas fa-edit' },
-  { key: 'download', icon: 'fas fa-download' },
-  { key: 'delete', icon: 'fas fa-trash-alt' },
+  { key: 'upload' },
+  { key: 'preview' },
+  { key: 'openEditor' },
+  { key: 'download' },
+  { key: 'delete' },
 ];
 
 const collageFeatures = [
-  { key: 'manage', icon: 'fas fa-clone' },
-  { key: 'drag', icon: 'fas fa-arrows-alt' },
-  { key: 'resize', icon: 'fas fa-expand-arrows-alt' },
-  { key: 'order', icon: 'fas fa-layer-group' },
-  { key: 'background', icon: 'fas fa-palette' },
-  { key: 'merge', icon: 'fas fa-object-group' },
+  { key: 'manage' },
+  { key: 'drag' },
+  { key: 'resize' },
+  { key: 'order' },
+  { key: 'background' },
+  { key: 'merge' },
 ];
 
 const mobileGestures = [
-  { key: 'pinch', icon: 'fas fa-search-plus' },
-  { key: 'drag', icon: 'fas fa-hand-paper' },
-  { key: 'doubleTap', icon: 'fas fa-mouse-pointer' },
-  { key: 'longPress', icon: 'fas fa-hand-point-up' },
-  { key: 'tap', icon: 'fas fa-hand-pointer' },
+  { key: 'pinch' },
+  { key: 'drag' },
+  { key: 'doubleTap' },
+  { key: 'longPress' },
+  { key: 'tap' },
 ];
 
 const batchFeatures = [
-  { key: 'multiUpload', icon: 'fas fa-images' },
-  { key: 'formatConvert', icon: 'fas fa-sync-alt' },
-  { key: 'qualitySet', icon: 'fas fa-sliders-h' },
-  { key: 'zipDownload', icon: 'fas fa-file-archive' },
+  { key: 'multiUpload' },
+  { key: 'formatConvert' },
+  { key: 'qualitySet' },
+  { key: 'zipDownload' },
 ];
 
 const privacyFeatures = [
-  { key: 'local', icon: 'fas fa-laptop' },
-  { key: 'server', icon: 'fas fa-cloud-upload-alt' },
-  { key: 'noAccount', icon: 'fas fa-user-slash' },
-  { key: 'noStorage', icon: 'fas fa-shield-alt' },
+  { key: 'local' },
+  { key: 'server' },
+  { key: 'noAccount' },
+  { key: 'noStorage' },
 ];
 
 // Tastenkürzel im Abschnitt "Verlauf" (Texte unter guide.history.*)
@@ -594,24 +493,7 @@ const historyShortcuts = [
   { keys: ['Ctrl', 'V'], label: 'guide.history.shortcuts.pasteImage' },
 ];
 
-const settingsOptions = [
-  { key: 'language', icon: 'fas fa-language' },
-  { key: 'theme', icon: 'fas fa-moon' },
-];
-
-function getPresetIcon(preset: string) {
-  const icons: Partial<Record<string, string>> = {
-    normal: 'palette',
-    vivid: 'paint-brush',
-    vintage: 'image',
-    bw: 'adjust',
-    dramatic: 'bolt',
-    soft: 'cloud',
-    warm: 'sun',
-    cold: 'moon',
-  };
-  return icons[preset] || 'magic';
-}
+const settingsOptions = [{ key: 'language' }, { key: 'theme' }];
 </script>
 
 <style lang="scss" scoped>
@@ -624,18 +506,6 @@ $transition-colors:
   color var(--ds-duration) var(--ds-ease);
 
 // Wiederkehrendes Icon-Feld in Karten (40 px, Icon 20 in --ds-text-2)
-@mixin icon-tile {
-  width: var(--ds-control-lg);
-  height: var(--ds-control-lg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  background: var(--ds-surface-2);
-  border-radius: var(--ds-radius-md);
-  color: var(--ds-text-2);
-}
-
 // Karte: surface-1, 1-px-Rahmen, Hover nur Rahmen
 @mixin content-card($radius: var(--ds-radius-lg)) {
   background: var(--ds-surface-1);
@@ -838,19 +708,6 @@ $transition-colors:
   padding: var(--ds-space-8);
   position: relative;
   overflow: hidden;
-
-  .visual-icon-large {
-    width: var(--ds-space-16);
-    height: var(--ds-space-16);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--ds-surface-2);
-    border: var(--ds-border-width) solid var(--ds-border);
-    border-radius: var(--ds-radius-lg);
-    color: var(--ds-text-2);
-    margin-bottom: var(--ds-space-6);
-  }
 }
 
 .format-badges-circle {
@@ -966,10 +823,6 @@ $transition-colors:
     border-color: var(--ds-border-strong);
   }
 
-  .feature-card-icon {
-    @include icon-tile;
-  }
-
   span {
     font-size: var(--ds-text-md);
     font-weight: var(--ds-weight-medium);
@@ -999,11 +852,6 @@ $transition-colors:
 
   &:hover {
     border-color: var(--ds-border-strong);
-  }
-
-  .filter-icon {
-    @include icon-tile;
-    margin: 0 auto var(--ds-space-4);
   }
 
   h3 {
@@ -1045,10 +893,6 @@ $transition-colors:
     border-color: var(--ds-border-strong);
   }
 
-  .preset-icon {
-    @include icon-tile;
-  }
-
   .preset-name {
     font-size: var(--ds-text-md);
     font-weight: var(--ds-weight-medium);
@@ -1056,7 +900,7 @@ $transition-colors:
   }
 }
 
-// ===== TIP BOX (Callout: surface-2, Info nur im Icon) =====
+// ===== TIP BOX (Callout: surface-2) =====
 .tip-box {
   display: flex;
   align-items: flex-start;
@@ -1065,12 +909,6 @@ $transition-colors:
   background: var(--ds-surface-2);
   border-radius: var(--ds-radius-md);
   margin-top: var(--ds-space-6);
-
-  .tip-icon {
-    display: flex;
-    flex-shrink: 0;
-    color: var(--ds-info);
-  }
 
   p {
     margin: 0;
@@ -1143,11 +981,6 @@ $transition-colors:
     border-color: var(--ds-border-strong);
   }
 
-  .transform-icon {
-    @include icon-tile;
-    margin: 0 auto var(--ds-space-3);
-  }
-
   h3 {
     font-size: var(--ds-text-lg);
     font-weight: var(--ds-weight-semibold);
@@ -1186,10 +1019,6 @@ $transition-colors:
 
   &:hover {
     border-color: var(--ds-border-strong);
-  }
-
-  .app-icon {
-    color: var(--ds-text-2);
   }
 
   span {
@@ -1279,6 +1108,14 @@ $transition-colors:
       border-radius: var(--ds-radius-md);
       color: var(--ds-text-2);
     }
+
+    .text-option--bold {
+      font-weight: var(--ds-weight-bold);
+    }
+
+    .text-option--italic {
+      font-style: italic;
+    }
   }
 }
 
@@ -1304,11 +1141,6 @@ $transition-colors:
         background: var(--ds-accent-soft);
         border-color: var(--ds-accent);
       }
-    }
-
-    .resize-arrow {
-      display: flex;
-      color: var(--ds-text-2);
     }
   }
 }
@@ -1501,11 +1333,6 @@ $transition-colors:
     border-color: var(--ds-border-strong);
   }
 
-  .settings-option-icon {
-    @include icon-tile;
-    background: var(--ds-surface-1);
-  }
-
   span {
     font-size: var(--ds-text-md);
     font-weight: var(--ds-weight-medium);
@@ -1652,10 +1479,6 @@ $transition-colors:
     border-color: var(--ds-border-strong);
   }
 
-  .gesture-icon {
-    @include icon-tile;
-  }
-
   p {
     font-size: var(--ds-text-sm);
     color: var(--ds-text-2);
@@ -1683,11 +1506,6 @@ $transition-colors:
       align-items: center;
       justify-content: center;
       color: var(--ds-text-2);
-    }
-
-    .batch-arrow {
-      display: flex;
-      color: var(--ds-text-3);
     }
 
     .batch-zip {
@@ -1755,10 +1573,6 @@ $transition-colors:
 
   &:hover {
     border-color: var(--ds-border-strong);
-  }
-
-  .privacy-icon {
-    @include icon-tile;
   }
 
   span {

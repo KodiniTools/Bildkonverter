@@ -128,7 +128,7 @@ export function useImageLayers({
     imageLayers.value = [];
     selectedLayerId.value = null;
 
-    logger.log(`🖼️ Starte Hinzufügen von ${galleryImages.length} Bildern...`);
+    logger.log(`Starte Hinzufügen von ${galleryImages.length} Bildern...`);
 
     const addedLayers: ImageLayer[] = [];
 
@@ -138,13 +138,13 @@ export function useImageLayers({
         logger.log(`  [${i + 1}/${galleryImages.length}] Lade: ${imageData.name}`);
         const layer = await addImageLayer(imageData);
         addedLayers.push(layer);
-        logger.log(`  ✓ ${imageData.name} hinzugefügt`);
+        logger.log(`  ${imageData.name} hinzugefügt`);
       } catch (error) {
-        logger.error(`  ✗ Fehler beim Hinzufügen von ${imageData.name}:`, error);
+        logger.error(`  Fehler beim Hinzufügen von ${imageData.name}:`, error);
       }
     }
 
-    logger.log(`✅ ${addedLayers.length}/${galleryImages.length} Bilder hinzugefügt`);
+    logger.log(`${addedLayers.length}/${galleryImages.length} Bilder hinzugefügt`);
     return addedLayers;
   }
 

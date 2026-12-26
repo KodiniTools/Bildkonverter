@@ -69,9 +69,9 @@ done
 # ---------------------------------------------------------------------------
 GREEN='\033[0;32m'; YELLOW='\033[0;33m'; RED='\033[0;31m'; CYAN='\033[0;36m'; NC='\033[0m'
 step() { printf "\n${CYAN}==> %s${NC}\n" "$*"; }
-ok()   { printf "${GREEN}  ✓ %s${NC}\n" "$*"; }
+ok()   { printf "${GREEN}  OK: %s${NC}\n" "$*"; }
 warn() { printf "${YELLOW}  ! %s${NC}\n" "$*"; }
-die()  { printf "${RED}  ✗ %s${NC}\n" "$*" >&2; exit 1; }
+die()  { printf "${RED}  FEHLER: %s${NC}\n" "$*" >&2; exit 1; }
 
 # ---------------------------------------------------------------------------
 # Vorbedingungen

@@ -5,16 +5,13 @@
       <h2>{{ $t('notFound.title') }}</h2>
       <p>{{ $t('notFound.description') }}</p>
       <router-link to="/" class="btn btn-primary">
-        <AppIcon name="home" />
         {{ $t('notFound.backHome') }}
       </router-link>
     </div>
   </div>
 </template>
 
-<script setup lang="ts">
-import AppIcon from '@/components/ui/AppIcon.vue';
-</script>
+<script setup lang="ts"></script>
 
 <style lang="scss" scoped>
 .not-found-view {

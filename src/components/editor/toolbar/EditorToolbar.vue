@@ -118,7 +118,7 @@
         :disabled="!hasContent || isExporting"
         @click="emit('download')"
       >
-        <AppIcon :name="isExporting ? 'spinner fa-spin' : 'download'" />
+        <AppIcon :name="isExporting ? 'spinner' : 'download'" />
         {{
           isExporting
             ? $t('toast.editor.exporting', 'Exportiere...')

@@ -106,7 +106,7 @@ export function useEditorDetach({
       });
       imageStore.selectImageLayer(layer.id);
     } catch (error) {
-      logger.error('❌ Ablösen vom Hintergrund fehlgeschlagen:', error);
+      logger.error('Ablösen vom Hintergrund fehlgeschlagen:', error);
       if (window.$toast) {
         window.$toast.error(t('toast.editor.detachFailed', 'Ablösen fehlgeschlagen'));
       }
@@ -147,7 +147,7 @@ export function useEditorDetach({
     try {
       img = await loadImage(flatUrl);
     } catch (error) {
-      logger.error('❌ Zurückverbinden mit dem Hintergrund fehlgeschlagen:', error);
+      logger.error('Zurückverbinden mit dem Hintergrund fehlgeschlagen:', error);
       if (window.$toast) {
         window.$toast.error(t('toast.editor.reattachFailed', 'Verbinden fehlgeschlagen'));
       }

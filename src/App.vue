@@ -186,7 +186,7 @@ watch(
     translateExternalNav(newLocale);
     // SSI-Partials über Sprachwechsel informieren (cookie-banner, footer etc.)
     dispatchLanguageChanged(newLocale);
-    logger.log('🌍 i18n locale geändert:', newLocale);
+    logger.log('i18n locale geändert:', newLocale);
   },
   { immediate: true }
 );
@@ -209,7 +209,7 @@ function handleTextSave(textData: Partial<StoreText>) {
   try {
     textModal.saveText(textData);
   } catch (error) {
-    logger.error('❌ Fehler beim Speichern:', error);
+    logger.error('Fehler beim Speichern:', error);
     if (window.$toast)
       window.$toast.error(
         t('toast.text.saveError', 'Fehler beim Speichern des Textes') + ': ' + messageOf(error)
@@ -223,7 +223,7 @@ function handleTextDelete() {
       textModal.deleteText(textModal.editingText.value.id);
     }
   } catch (error) {
-    logger.error('❌ Fehler beim Löschen:', error);
+    logger.error('Fehler beim Löschen:', error);
     if (window.$toast)
       window.$toast.error(
         t('toast.text.deleteError', 'Fehler beim Löschen des Textes') + ': ' + messageOf(error)
@@ -288,7 +288,7 @@ function syncExternalLangButtons(activeLang: string) {
 
 // Lifecycle
 onMounted(() => {
-  logger.log('🚀 Vue Bildkonverter Pro gestartet');
+  logger.log('Vue Bildkonverter Pro gestartet');
 
   // Initiale Sprache setzen (redundant durch immediate: true im Watcher, aber sicherheitshalber)
   i18n.global.locale.value = settings.locale;
@@ -343,9 +343,9 @@ onMounted(() => {
 
   // Debug-Info
   if (settings.debugMode) {
-    logger.log('📊 Debug-Modus aktiv');
-    logger.log('🎨 Theme:', settings.theme);
-    logger.log('🌐 Locale:', settings.locale);
+    logger.log('Debug-Modus aktiv');
+    logger.log('Theme:', settings.theme);
+    logger.log('Locale:', settings.locale);
   }
 });
 

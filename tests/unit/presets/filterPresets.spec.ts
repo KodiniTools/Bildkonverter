@@ -60,7 +60,7 @@ describe('defaultPresets', () => {
 
   it('ersetzt Emoji-Icons alter Presets durch sliders-h', () => {
     expect(presetIconName({ icon: 'sun' })).toBe('sun');
-    expect(presetIconName({ icon: '🌅' })).toBe('sliders-h');
+    expect(presetIconName({ icon: '\u{1F305}' })).toBe('sliders-h');
     expect(presetIconName({})).toBe('sliders-h');
   });
 });

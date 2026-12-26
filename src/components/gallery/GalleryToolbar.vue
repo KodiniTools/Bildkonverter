@@ -2,12 +2,10 @@
   <div class="toolbar">
     <div class="toolbar__group">
       <button class="tb-btn" @click="emit('upload')">
-        <AppIcon name="upload" />
         <span>{{ $t('gallery.buttons.upload') }}</span>
       </button>
       <slot name="file-input" />
       <button class="tb-btn" @click="emit('upload-folder')">
-        <AppIcon name="folder-open" />
         <span>{{ $t('gallery.buttons.uploadFolder') }}</span>
       </button>
       <slot name="folder-input" />
@@ -20,7 +18,6 @@
         :class="{ 'tb-btn--active': multiSelect }"
         @click="emit('toggle-multi-select')"
       >
-        <AppIcon :name="multiSelect ? 'times' : 'object-group'" />
         <span>{{
           multiSelect
             ? $t('gallery.buttons.cancelSelection', 'Abbrechen')
@@ -30,7 +27,6 @@
 
       <template v-if="multiSelect">
         <button class="tb-btn" @click="emit('toggle-select-all')">
-          <AppIcon :name="allSelected ? 'square' : 'check-square'" />
           <span>{{
             allSelected
               ? $t('gallery.buttons.deselectAll', 'Alle abwählen')
@@ -42,7 +38,6 @@
           class="tb-btn tb-btn--accent"
           @click="emit('create-collage')"
         >
-          <AppIcon name="layer-group" />
           <span>{{ $t('gallery.buttons.createCollage', 'Collage') }} ({{ selectedCount }})</span>
         </button>
       </template>
@@ -51,7 +46,6 @@
     <div class="toolbar__group">
       <template v-if="hasSelection && !multiSelect">
         <button class="tb-btn tb-btn--primary" @click="emit('open-editor')">
-          <AppIcon name="edit" />
           <span>{{ $t('gallery.buttons.addToEditor') }}</span>
         </button>
         <button
@@ -69,7 +63,6 @@
         :title="$t('gallery.tooltips.deleteAll')"
         @click="emit('delete-all')"
       >
-        <AppIcon name="trash-alt" />
         <span>{{ $t('gallery.buttons.deleteAll') }}</span>
       </button>
     </div>

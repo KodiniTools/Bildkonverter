@@ -19,20 +19,16 @@
           <div class="preview-modal__info">
             <h3>{{ image.name }}</h3>
             <div class="preview-modal__meta">
-              <span
-                ><AppIcon name="ruler-combined" /> {{ image.width }} × {{ image.height }}px</span
-              >
-              <span><AppIcon name="file" /> {{ formatSize(image.size) }}</span>
-              <span><AppIcon name="calendar" /> {{ formatDateTime(image.uploadedAt) }}</span>
+              <span>{{ image.width }} × {{ image.height }}px</span>
+              <span>{{ formatSize(image.size) }}</span>
+              <span>{{ formatDateTime(image.uploadedAt) }}</span>
             </div>
           </div>
           <div class="preview-modal__actions">
             <button class="btn btn-primary" @click="emit('open-editor')">
-              <AppIcon name="edit" />
               {{ $t('gallery.buttons.addToEditor', 'Im Editor öffnen') }}
             </button>
             <button class="btn btn-secondary" @click="emit('download')">
-              <AppIcon name="download" />
               {{ $t('gallery.buttons.download', 'Herunterladen') }}
             </button>
           </div>
@@ -185,10 +181,6 @@ const emit = defineEmits<{
       display: flex;
       align-items: center;
       gap: var(--ds-space-1);
-
-      .app-icon {
-        color: var(--ds-text-3);
-      }
     }
   }
 

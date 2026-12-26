@@ -1,7 +1,6 @@
 <template>
   <div class="settings-panel">
     <h3>
-      <AppIcon name="cog" />
       {{ $t('batch.settings.title') }}
     </h3>
 
@@ -83,7 +82,6 @@
         :disabled="isProcessing || !hasConvertableFiles"
         @click="emit('start')"
       >
-        <AppIcon name="play" />
         {{
           isProcessing
             ? $t('batch.processing')
@@ -99,7 +97,6 @@
         :disabled="isProcessing || !hasProcessedFiles"
         @click="emit('download-all')"
       >
-        <AppIcon name="download" />
         {{ $t('batch.downloadAll') }}
       </button>
 
@@ -109,12 +106,10 @@
         :disabled="isProcessing || !hasProcessedFiles"
         @click="emit('download-zip')"
       >
-        <AppIcon name="file-archive" />
         {{ $t('batch.downloadZip') }}
       </button>
 
       <button class="btn btn-danger" :disabled="isProcessing" @click="emit('clear')">
-        <AppIcon name="trash" />
         {{ $t('batch.clearAll') }}
       </button>
 
@@ -124,7 +119,6 @@
         :disabled="isProcessing"
         @click="emit('reset')"
       >
-        <AppIcon name="undo" />
         {{ $t('batch.resetConversion') }}
       </button>
     </div>
@@ -138,7 +132,6 @@
  * „Seitenverhältnis beibehalten“ dem ersten Bild (useBatchDimensions).
  */
 import { toRef } from 'vue';
-import AppIcon from '@/components/ui/AppIcon.vue';
 import SliderField from '@/components/ui/SliderField.vue';
 import UiSelect from '@/components/ui/UiSelect.vue';
 import UiSwitch from '@/components/ui/UiSwitch.vue';
@@ -191,10 +184,6 @@ const { onWidthInput, onHeightInput } = useBatchDimensions(
     font-weight: var(--ds-weight-semibold);
     line-height: var(--ds-leading);
     color: var(--ds-text);
-
-    .app-icon {
-      color: var(--ds-text-2);
-    }
   }
 }
 

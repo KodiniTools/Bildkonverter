@@ -243,6 +243,7 @@ const de = {
     batchLink: 'mehrere Bilder konvertieren',
     conversions: {
       title: 'Beliebte Konvertierungen',
+      to: 'zu',
       subtitle: 'Wähle dein Wunschformat – schnell und kostenlos',
     },
     faq: {
@@ -1141,7 +1142,7 @@ const de = {
     },
     confirmDelete: 'Möchten Sie "{name}" wirklich löschen?',
     confirmDeleteAll:
-      '⚠️ ACHTUNG: Möchten Sie wirklich ALLE {count} {images} aus der Galerie löschen?\n\nDieser Vorgang kann nicht rückgängig gemacht werden!',
+      'ACHTUNG: Möchten Sie wirklich ALLE {count} {images} aus der Galerie löschen?\n\nDieser Vorgang kann nicht rückgängig gemacht werden!',
     uploadError: 'Fehler beim Hochladen von {name}',
     tooltips: {
       deleteAll: 'Alle Bilder aus der Galerie löschen',

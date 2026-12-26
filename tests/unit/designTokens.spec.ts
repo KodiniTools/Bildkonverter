@@ -3,7 +3,7 @@
  *
  * Die Oberfläche läuft auf den gemeinsamen KodiniTools-Tokens (--ds-*), pixelgleich
  * zum Collage Maker. Diese Tests verhindern die Rückkehr fester Farbwerte,
- * Font-Awesome-Icons, Dark-Overrides, Gradients, Hover-Bewegung und `transition: all`
+ * Icon-Schriften, Dark-Overrides, Gradients, Hover-Bewegung und `transition: all`
  * und stellen sicher, dass Tokens, Aliase, Schrift und Leinwand-Overlays stimmen.
  */
 import { describe, expect, it } from 'vitest';

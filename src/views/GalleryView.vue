@@ -3,7 +3,6 @@
     <!-- Page Header -->
     <header class="page-header">
       <div class="page-header__title">
-        <AppIcon name="images" :size="32" />
         <div>
           <h1>{{ $t('gallery.title', 'Galerie') }}</h1>
           <p>{{ $t('gallery.subtitle', 'Verwalten Sie Ihre Bilder') }}</p>
@@ -61,7 +60,6 @@
 
     <!-- Paste Hint -->
     <div v-if="images.length === 0 || true" class="paste-hint">
-      <AppIcon name="clipboard" />
       <span>{{ $t('gallery.pasteHint', 'Bilder direkt per') }}</span>
       <kbd>Ctrl</kbd><span>+</span><kbd>V</kbd>
       <span>{{ $t('gallery.pasteHint2', 'einfügen') }}</span>
@@ -115,7 +113,6 @@ import { useConfirm } from '@/composables/useConfirm';
 import { useGalleryRename } from '@/composables/gallery/useGalleryRename';
 import { useGalleryUpload } from '@/composables/gallery/useGalleryUpload';
 import type { GalleryImage } from '@/composables/gallery/types';
-import AppIcon from '@/components/ui/AppIcon.vue';
 import HandoffReceiver from '@/components/features/HandoffReceiver.vue';
 import GalleryCard from '@/components/gallery/GalleryCard.vue';
 import GalleryEmptyState from '@/components/gallery/GalleryEmptyState.vue';
@@ -304,10 +301,6 @@ async function createCollage() {
     align-items: center;
     gap: var(--ds-space-4);
 
-    .app-icon {
-      color: var(--ds-text-2);
-    }
-
     h1 {
       font-size: var(--ds-text-2xl);
       font-weight: var(--ds-weight-bold);
@@ -345,10 +338,6 @@ async function createCollage() {
   color: var(--ds-text-2);
   margin-bottom: var(--ds-space-5);
   padding: 0 var(--ds-space-1);
-
-  .app-icon {
-    color: var(--ds-text-3);
-  }
 }
 
 // Wie UiKbd

@@ -27,7 +27,7 @@ export function useTextPosition({ selectedText, canvasWidth, canvasHeight }: Tex
     max: Math.max(1, canvasHeight.value, posY.value),
   }));
 
-  // Position beim Auswählen des Textes merken – Ziel des Rückgängig-Buttons (↺)
+  // Position beim Auswählen des Textes merken – Ziel des Rückgängig-Buttons
   const startPos = ref({ x: 0, y: 0 });
   watch(
     () => selectedText.value?.id,

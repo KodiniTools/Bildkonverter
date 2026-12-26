@@ -209,28 +209,28 @@ Unter `/pdf-zu-bild` werden die Seiten einer PDF mit [pdf.js](https://mozilla.gi
 
 | Format                                            | Editor   | Batch    | Konvertierung |
 | ------------------------------------------------- | -------- | -------- | ------------- |
-| JPEG / JPG                                        | ✅       | ✅       | ✅            |
-| PNG                                               | ✅       | ✅       | ✅            |
-| WebP                                              | ✅       | ✅       | ✅            |
-| GIF                                               | ✅       | ✅       | ✅            |
-| BMP                                               | ✅       | ✅       | ✅            |
-| SVG                                               | ✅       | ✅       | ✅            |
-| TIFF                                              | ✅ (API) | ✅ (API) | ✅ (API)      |
-| RAW (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2, PEF) | ✅ (API) | ✅ (API) | –             |
+| JPEG / JPG                                        | Ja       | Ja       | Ja            |
+| PNG                                               | Ja       | Ja       | Ja            |
+| WebP                                              | Ja       | Ja       | Ja            |
+| GIF                                               | Ja       | Ja       | Ja            |
+| BMP                                               | Ja       | Ja       | Ja            |
+| SVG                                               | Ja       | Ja       | Ja            |
+| TIFF                                              | Ja (API) | Ja (API) | Ja (API)      |
+| RAW (CR2, CR3, NEF, ARW, DNG, RAF, ORF, RW2, PEF) | Ja (API) | Ja (API) | –             |
 
 ### Ausgabe
 
 | Format | Editor   | Batch    |
 | ------ | -------- | -------- |
-| JPEG   | ✅       | ✅       |
-| PNG    | ✅       | ✅       |
-| WebP   | ✅       | ✅       |
-| AVIF   | ✅ (API) | ✅ (API) |
-| GIF    | –        | ✅       |
-| BMP    | –        | ✅       |
-| TIFF   | –        | ✅ (API) |
-| PDF    | –        | ✅       |
-| SVG    | –        | ✅ (API) |
+| JPEG   | Ja       | Ja       |
+| PNG    | Ja       | Ja       |
+| WebP   | Ja       | Ja       |
+| AVIF   | Ja (API) | Ja (API) |
+| GIF    | –        | Ja       |
+| BMP    | –        | Ja       |
+| TIFF   | –        | Ja (API) |
+| PDF    | –        | Ja       |
+| SVG    | –        | Ja (API) |
 
 > **API** = Konvertierung erfolgt serverseitig über die Backend-API. Erfordert aktive Serververbindung.
 
@@ -353,7 +353,7 @@ Liegt Python woanders, zeigt die Umgebungsvariable `VTRACER_PYTHON` darauf. Ohne
 - Undo/Redo History-Vorschau
 - KI-gestützte Filter und Bildverbesserungen
 - Progressive Web App (PWA) für Offline-Nutzung
-- RAW-Format-Unterstützung (CR2, NEF, ARW) ✅ _(implementiert, erfordert Backend)_
+- RAW-Format-Unterstützung (CR2, NEF, ARW) _(implementiert, erfordert Backend)_
 
 ---
 

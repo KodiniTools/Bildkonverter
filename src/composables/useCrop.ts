@@ -82,12 +82,12 @@ export interface UndoCropContext {
 
 // Seitenverhältnis-Presets
 export const ASPECT_RATIO_PRESETS: AspectRatioPreset[] = [
-  { id: 'free', label: 'Frei', ratio: null, icon: 'fa-expand' },
-  { id: 'circle', label: 'Kreis', ratio: 1, icon: 'fa-circle', isCircle: true },
-  { id: '1:1', label: '1:1', ratio: 1, icon: 'fa-square' },
-  { id: '4:3', label: '4:3', ratio: 4 / 3, icon: 'fa-image' },
-  { id: '16:9', label: '16:9', ratio: 16 / 9, icon: 'fa-tv' },
-  { id: '9:16', label: '9:16', ratio: 9 / 16, icon: 'fa-mobile-alt' },
+  { id: 'free', label: 'Frei', ratio: null, icon: 'expand' },
+  { id: 'circle', label: 'Kreis', ratio: 1, icon: 'circle', isCircle: true },
+  { id: '1:1', label: '1:1', ratio: 1, icon: 'square' },
+  { id: '4:3', label: '4:3', ratio: 4 / 3, icon: 'image' },
+  { id: '16:9', label: '16:9', ratio: 16 / 9, icon: 'tv' },
+  { id: '9:16', label: '9:16', ratio: 9 / 16, icon: 'mobile-alt' },
 ];
 
 /**
@@ -103,7 +103,7 @@ export function findCropPreset(id: string): AspectRatioPreset | undefined {
     id: social.id,
     label: `${social.width}×${social.height}`,
     ratio: social.ratio,
-    icon: 'fa-image',
+    icon: 'image',
     target: { width: social.width, height: social.height },
   };
 }
@@ -916,7 +916,7 @@ export function useCrop() {
         // Füge Original-Texte wieder ein (behält IDs)
         imageStore.texts.splice(0, 0, ...before.texts);
 
-        logger.log(`✅ ${imageStore.texts.length} Texte wiederhergestellt`);
+        logger.log(`${imageStore.texts.length} Texte wiederhergestellt`);
       }
       // Formen wiederherstellen
       if (imageStore && Array.isArray(before.shapes)) {
@@ -933,7 +933,7 @@ export function useCrop() {
       hasCropped.value = false;
       beforeCropImage.value = null;
 
-      logger.log('✅ Original-Bild erfolgreich wiederhergestellt');
+      logger.log('Original-Bild erfolgreich wiederhergestellt');
       if (window.$toast) {
         window.$toast.success(t('toast.crop.undoSuccess'));
       }

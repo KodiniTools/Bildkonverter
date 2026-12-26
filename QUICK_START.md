@@ -1,8 +1,8 @@
-# 🚀 Quick Start Guide - Vue Bildkonverter
+# Quick Start Guide - Vue Bildkonverter
 
-## ⚡ Schnellstart in 3 Schritten
+## Schnellstart in 3 Schritten
 
-### 1️⃣ Installation
+### 1. Installation
 
 ```bash
 cd vue-bildkonverter
@@ -23,7 +23,7 @@ npm install
 
 ---
 
-### 2️⃣ Development-Server starten
+### 2. Development-Server starten
 
 ```bash
 npm run dev
@@ -33,14 +33,14 @@ npm run dev
 
 **Features:**
 
-- ⚡ Hot Module Replacement (HMR)
-- 🔥 Instant Updates
-- 🎯 Source Maps
-- 📦 Optimierte Bundle-Größe
+- Hot Module Replacement (HMR)
+- Instant Updates
+- Source Maps
+- Optimierte Bundle-Größe
 
 ---
 
-### 3️⃣ Im Browser öffnen
+### 3. Im Browser öffnen
 
 1. Browser öffnen
 2. Zu `http://localhost:5173` navigieren
@@ -48,7 +48,7 @@ npm run dev
 
 ---
 
-## 📚 Wichtige Konzepte für Einsteiger
+## Wichtige Konzepte für Einsteiger
 
 ### Vue Composition API verstehen
 
@@ -123,7 +123,7 @@ locale.value = 'en'; // Sprache ändern
 
 ---
 
-## 🎯 Erste Schritte im Code
+## Erste Schritte im Code
 
 ### 1. Neue Komponente erstellen
 
@@ -223,7 +223,7 @@ const en = {
 
 ---
 
-## 🔧 Verfügbare Scripts
+## Verfügbare Scripts
 
 ```bash
 # Development-Server
@@ -244,7 +244,7 @@ npm run format
 
 ---
 
-## 📁 Projekt-Struktur verstehen
+## Projekt-Struktur verstehen
 
 ```
 src/
@@ -264,7 +264,7 @@ src/
 
 ---
 
-## 🎨 Styling-System
+## Styling-System
 
 ### CSS Variables verwenden
 
@@ -302,7 +302,7 @@ src/
 
 ---
 
-## 🐛 Debugging
+## Debugging
 
 ### Vue DevTools
 
@@ -329,16 +329,16 @@ npm run dev
 
 ---
 
-## 💡 Häufige Anfängerfehler
+## Häufige Anfängerfehler
 
-### ❌ FALSCH: .value vergessen
+### FALSCH: .value vergessen
 
 ```javascript
 const count = ref(0);
 count++; // FEHLER!
 ```
 
-### ✅ RICHTIG:
+### RICHTIG:
 
 ```javascript
 const count = ref(0);
@@ -347,14 +347,14 @@ count.value++; // Korrekt!
 
 ---
 
-### ❌ FALSCH: Nicht-reaktives Objekt
+### FALSCH: Nicht-reaktives Objekt
 
 ```javascript
 const user = { name: 'Max' };
 user.name = 'Maria'; // Nicht reaktiv!
 ```
 
-### ✅ RICHTIG:
+### RICHTIG:
 
 ```javascript
 const user = reactive({ name: 'Max' });
@@ -363,14 +363,14 @@ user.name = 'Maria'; // Reaktiv!
 
 ---
 
-### ❌ FALSCH: Props direkt mutieren
+### FALSCH: Props direkt mutieren
 
 ```javascript
 const props = defineProps(['title']);
 props.title = 'Neu'; // FEHLER!
 ```
 
-### ✅ RICHTIG:
+### RICHTIG:
 
 ```javascript
 const props = defineProps(['title']);
@@ -380,7 +380,7 @@ localTitle.value = 'Neu'; // Korrekt!
 
 ---
 
-## 🎓 Lernressourcen
+## Lernressourcen
 
 ### Dokumentation
 
@@ -400,7 +400,7 @@ localTitle.value = 'Neu'; // Korrekt!
 
 ---
 
-## 🆘 Hilfe bekommen
+## Hilfe bekommen
 
 ### Probleme beim Start?
 
@@ -442,7 +442,7 @@ npm install
 
 ---
 
-## 🎯 Nächste Schritte
+## Nächste Schritte
 
 Nach dem Quick Start:
 
@@ -454,8 +454,8 @@ Nach dem Quick Start:
 
 ---
 
-## ✨ Viel Erfolg!
+## Viel Erfolg!
 
 Du hast jetzt alles, was du brauchst, um mit Vue 3 zu starten.
 
-**Happy Coding! 🚀**
+**Happy Coding!**

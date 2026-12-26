@@ -5,7 +5,6 @@
       <h1>{{ $t('advisor.title') }}</h1>
       <p class="lead">{{ $t('advisor.description') }}</p>
       <p class="privacy">
-        <AppIcon name="shield-alt" :size="18" />
         {{ $t('advisor.privacy') }}
       </p>
     </section>
@@ -40,7 +39,6 @@
             class="dropzone__preview"
           />
           <template v-else>
-            <AppIcon name="upload" :size="32" />
             <span>{{ busy ? $t('advisor.analyzing') : $t('advisor.drop') }}</span>
           </template>
         </button>
@@ -94,7 +92,6 @@
         </fieldset>
 
         <UiButton v-if="image || purpose || readError" class="reset" @click="reset">
-          <template #icon><AppIcon name="undo" :size="16" /></template>
           {{ $t('advisor.reset') }}
         </UiButton>
       </div>
@@ -134,7 +131,6 @@
 
           <UiButton variant="primary" class="go" @click="openInEditor">
             {{ $t('advisor.editor') }}
-            <AppIcon name="arrow-right" :size="16" />
           </UiButton>
           <p class="go-hint muted">{{ $t('advisor.editorHint') }}</p>
           <router-link
@@ -154,7 +150,6 @@
 import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
-import AppIcon from '@/components/ui/AppIcon.vue';
 import UiButton from '@/components/ui/UiButton.vue';
 import {
   recommendFormat,
@@ -309,11 +304,6 @@ function reset(): void {
     margin: var(--ds-space-3) 0 0;
     font-size: var(--ds-text-md);
     color: var(--ds-text-2);
-
-    :deep(svg) {
-      flex-shrink: 0;
-      color: var(--ds-link);
-    }
   }
 }
 
@@ -385,10 +375,6 @@ h3 {
   transition:
     border-color var(--ds-duration) var(--ds-ease),
     background-color var(--ds-duration) var(--ds-ease);
-
-  :deep(svg) {
-    color: var(--ds-link);
-  }
 
   &:hover,
   &--drag {

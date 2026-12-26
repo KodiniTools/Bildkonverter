@@ -252,8 +252,8 @@ checkVtracerAvailable().then((available) => {
   vtracerAvailable = available;
   console.log(
     available
-      ? '✅ VTracer gefunden – farbige SVG-Vektorisierung aktiviert'
-      : `⚠️ VTracer nicht gefunden (${VTRACER_PYTHON}) – SVG-Konvertierung nicht verfügbar`
+      ? 'VTracer gefunden – farbige SVG-Vektorisierung aktiviert'
+      : `VTracer nicht gefunden (${VTRACER_PYTHON}) – SVG-Konvertierung nicht verfügbar`
   );
 });
 
@@ -261,8 +261,8 @@ checkDcrawAvailable().then((available) => {
   dcrawAvailable = available;
   console.log(
     available
-      ? '✅ dcraw gefunden – RAW-Kameraformate (CR2, NEF, ARW, DNG …) aktiviert'
-      : '⚠️ dcraw nicht gefunden – RAW-Konvertierung nicht verfügbar (apt install dcraw)'
+      ? 'dcraw gefunden – RAW-Kameraformate (CR2, NEF, ARW, DNG …) aktiviert'
+      : 'dcraw nicht gefunden – RAW-Konvertierung nicht verfügbar (apt install dcraw)'
   );
 });
 

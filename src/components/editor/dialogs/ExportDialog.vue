@@ -92,7 +92,7 @@ const emit = defineEmits<{
 const savePickerAvailable = supportsSavePicker();
 
 const confirmIcon = computed(() => {
-  if (props.isExporting) return 'spinner fa-spin';
+  if (props.isExporting) return 'spinner';
   return props.mode === 'share' ? 'share' : 'download';
 });
 </script>

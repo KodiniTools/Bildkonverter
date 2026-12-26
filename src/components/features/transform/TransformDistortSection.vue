@@ -34,7 +34,7 @@
         :aria-label="$t('transform.distort.apply')"
         @click="$emit('apply-distort')"
       >
-        <AppIcon :name="isApplyingDistort ? 'fas fa-spinner fa-spin' : 'fas fa-check'" />
+        <AppIcon :name="isApplyingDistort ? 'spinner' : 'check'" />
       </button>
     </div>
   </div>

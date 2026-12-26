@@ -8,7 +8,7 @@
         :to="{ name: 'format-conversion', params: { pair: conv.pair } }"
         class="conversion-link"
       >
-        {{ conv.from }} &rarr; {{ conv.to }}
+        {{ conv.from }} {{ $t('home.conversions.to') }} {{ conv.to }}
       </router-link>
     </div>
   </section>

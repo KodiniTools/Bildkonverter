@@ -255,7 +255,7 @@ function presetOptions(t: TemplateTranslate) {
     { value: '', label: t('editor.resize.selectPreset', 'Preset wählen...') },
     {
       value: 'none',
-      label: `↺ ${t('editor.resize.noPreset', 'Ohne Preset – Originalgröße')}${naturalSizeLabel.value}`,
+      label: `${t('editor.resize.noPreset', 'Ohne Preset – Originalgröße')}${naturalSizeLabel.value}`,
     },
     ...SOCIAL_PRESET_OPTIONS,
   ];

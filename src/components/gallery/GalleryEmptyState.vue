@@ -1,13 +1,9 @@
 <template>
   <div class="empty-state">
-    <div class="empty-state__icon">
-      <AppIcon name="images" :size="40" />
-    </div>
     <h2>{{ $t('gallery.empty.title') }}</h2>
     <p>{{ $t('gallery.empty.description') }}</p>
     <div class="empty-state__actions">
       <button class="btn btn-primary" @click="emit('upload')">
-        <AppIcon name="upload" />
         {{ $t('gallery.buttons.upload') }}
       </button>
     </div>
@@ -20,7 +16,6 @@
 
 <script setup lang="ts">
 /** Leere Galerie mit Upload-Button und Einfüge-Hinweis (aus GalleryView ausgelagert) */
-import AppIcon from '@/components/ui/AppIcon.vue';
 
 const emit = defineEmits<{ upload: [] }>();
 </script>
@@ -56,12 +51,6 @@ const emit = defineEmits<{ upload: [] }>();
   text-align: center;
   padding: var(--ds-space-16) var(--ds-space-4);
   color: var(--ds-text-2);
-
-  &__icon {
-    display: inline-flex;
-    margin-bottom: var(--ds-space-1);
-    color: var(--ds-text-3);
-  }
 
   h2 {
     margin: 0;
