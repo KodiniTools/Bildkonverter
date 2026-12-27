@@ -62,8 +62,8 @@ const props = withDefaults(
     closeLabel?: string;
     /** Eigene id, z. B. für aria-controls am auslösenden Button. */
     id?: string;
-    /** md = 440 px für Bestätigungen, lg = 720 px für Übersichten wie Tastaturkürzel. */
-    size?: 'md' | 'lg';
+    /** md = 440 px für Bestätigungen, lg = 720 px für Übersichten, xl = 1080 px für Videos. */
+    size?: 'md' | 'lg' | 'xl';
     /** Teleport-Ziel; Standard ist #overlay-root, das Portal der App mit eigenem Stacking-Context. */
     teleportTo?: string;
   }>(),
@@ -136,6 +136,10 @@ onBeforeUnmount(() => {
 
 .ui-dialog--lg {
   width: min(720px, 100%);
+}
+
+.ui-dialog--xl {
+  width: min(1080px, 100%);
 }
 
 .ui-dialog:focus {

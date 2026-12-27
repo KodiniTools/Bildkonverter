@@ -189,6 +189,12 @@ const en: LocaleMessages = {
         value: 'Free · No sign-up · No installation',
       },
     },
+    tutorial: {
+      button: 'Tutorial DE/EN',
+      title: 'Image converter: tutorial',
+      error: 'The video cannot be loaded right now.',
+      openDirect: 'Open the video directly',
+    },
     features: {
       title: 'Features at a glance',
       intro:
