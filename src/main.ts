@@ -54,4 +54,4 @@ app.mount('#app');
 
 logger.log('Vue Bildkonverter Pro erfolgreich geladen');
 logger.log('Environment:', import.meta.env.MODE);
-logger.log('Version:', import.meta.env.VITE_APP_VERSION || '3.0.0');
+logger.log('Version:', import.meta.env.VITE_APP_VERSION || '3.1.0');
