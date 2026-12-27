@@ -41,7 +41,7 @@
     <section class="version-section">
       <div class="version-info">
         <h3>{{ $t('about.version.title') }}</h3>
-        <p class="version-number">v3.0.0</p>
+        <p class="version-number">v3.1.0</p>
         <p class="version-date">
           {{ $t('about.version.releaseDate') }}: {{ new Date().toLocaleDateString() }}
         </p>

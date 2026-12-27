@@ -1,6 +1,6 @@
 {
   "name": "vue-bildkonverter",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Moderne Bildkonverter-Anwendung mit Vue 3 und i18n",
   "type": "module",
   "scripts": {

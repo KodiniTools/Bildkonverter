@@ -4,7 +4,7 @@
 
 **Bildkonverter Pro** ist eine Vue 3 Single-Page-Application für browserbasierte Bildbearbeitung und -konvertierung. Alle Verarbeitungsschritte laufen clientseitig (Canvas API); für Sonderformate (TIFF, RAW, AVIF, SVG-Export) gibt es eine optionale Backend-API.
 
-- **Paketname:** `vue-bildkonverter` (v3.0.0)
+- **Paketname:** `vue-bildkonverter` (v3.1.0)
 - **Base URL (Produktion):** `/bildkonverter/`
 - **Dev-Server:** `http://localhost:5173`
 - **Backend-API (Produktion):** `/bildkonverter/api`
