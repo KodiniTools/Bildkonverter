@@ -190,6 +190,12 @@ const de = {
         value: 'Kostenlos · Ohne Registrierung · Keine Installation',
       },
     },
+    tutorial: {
+      button: 'Tutorial DE/EN',
+      title: 'Bildkonverter: Tutorial',
+      error: 'Das Video lässt sich gerade nicht laden.',
+      openDirect: 'Video direkt öffnen',
+    },
     features: {
       title: 'Funktionen im Überblick',
       intro:

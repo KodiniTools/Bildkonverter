@@ -51,6 +51,18 @@
           <p>{{ $t(`home.features.${feature.key}.description`) }}</p>
         </div>
       </div>
+
+      <div class="action-buttons action-buttons--center tutorial-action">
+        <button
+          type="button"
+          class="btn btn-primary btn-large"
+          aria-haspopup="dialog"
+          @click="tutorialOpen = true"
+        >
+          {{ $t('home.tutorial.button') }}
+        </button>
+      </div>
+      <TutorialVideoDialog :open="tutorialOpen" @close="tutorialOpen = false" />
     </section>
 
     <!-- Anleitung in drei Schritten -->
@@ -144,8 +156,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import TutorialVideoDialog from '@/components/home/TutorialVideoDialog.vue';
 import { splitHeroTitle } from '@/utils/heroTitle';
 import { formatConversions, type FormatConversion } from '@/router';
 
@@ -157,6 +170,8 @@ const heroTitle = computed(() => splitHeroTitle(t('home.title')));
 
 // Hero-Bild liegt in public/ und wird daher über BASE_URL (/bildkonverter/) adressiert
 const heroImage = `${import.meta.env.BASE_URL}landingpage-bildkonverter-bild.webp`;
+
+const tutorialOpen = ref(false);
 
 // Funktionskarten (Texte unter home.features.<key>)
 const features = [
@@ -533,6 +548,10 @@ const moreTools = [
 
 .action-buttons--center {
   justify-content: center;
+}
+
+.tutorial-action {
+  margin-top: var(--ds-space-8);
 }
 
 // Beliebte Konvertierungen
